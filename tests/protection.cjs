@@ -1,0 +1,46 @@
+const fs=require('fs'),vm=require('vm'),{createCanvas,loadImage}=require('@napi-rs/canvas');
+const source=fs.readFileSync('FotoFusion.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const elements=new Map();const document={getElementById(id){if(!elements.has(id))elements.set(id,{classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return elements.get(id)},createElement(tag){if(tag==='canvas')return createCanvas(1,1);return {}},querySelectorAll(){return []},addEventListener(){}};
+const context=vm.createContext({document,window:{addEventListener(){}},console,setTimeout,clearTimeout,localStorage:{getItem(){return null},setItem(){}},createImageBitmap:async file=>{const im=await loadImage(file);im.close=()=>{};return im},Image:class {},URL,Float32Array,Uint8Array,Math,Promise,requestAnimationFrame:cb=>cb()});
+vm.runInContext(source+'\n;globalThis.test={app,statsFrom,selectPhotos,makeLayout,compose,targetSize,cropFor,tileBounds,weight1,gridLayout,planPlacement,normalizeRegion,activeRegions,detectRegions,annotateRegions};',context);
+const {app,statsFrom,makeLayout,compose,planPlacement,tileBounds,normalizeRegion,activeRegions,detectRegions,selectPhotos}=context.test;
+(async()=>{
+const files=fs.readdirSync('test_photos').map(f=>'test_photos/'+f).sort(),photos=[];
+for(const f of files){const im=await loadImage(f),stats=statsFrom(im);photos.push({id:photos.length+1,name:f,file:f,w:im.width,h:im.height,thumb:'',enabled:true,manual:false,focus:stats.focus,auto:stats.focus,mean:stats.mean,quality:stats.quality,regionsAuto:[],regionsManual:[]})}
+const settings={seed:123,mode:'mix',variation:60,blend:40,best:true,maxPhotos:100,protection:'strict',protectMargin:8,useAutoRegions:true,colorMatch:false};
+let tested=0,fallback=0;
+for(let n of [1,2,8,25,100]){app.photos=Array.from({length:n},(_,i)=>({...photos[i%photos.length],id:i+1,regionsManual:[{x:0,y:.02,w:.18,h:.4,kind:'manual',label:'Linkes Motiv'},{x:.85,y:.65,w:.15,h:.35,kind:'manual',label:'Rechtes Motiv'}]}));app.main=1;for(const mode of ['mix','hero','equal','rows']){const s={...settings,mode};const tiles=makeLayout(s,2400,1600);if(tiles.length!==n)throw Error('wrong tile count');const sum=tiles.reduce((v,t)=>v+t.w*t.h,0);if(Math.abs(sum-1)>1e-8)throw Error('bad area: '+sum);
+ for(const t of tiles){const b=tileBounds(t,2400,1600,s.blend),plan=planPlacement(t.p,b,s);tested++;fallback+=plan.fallback?1:0;if(plan.clipped)throw Error('Strict clipped '+JSON.stringify(plan));for(const r of plan.projected){const c=plan.core;if(r.x<c.x-1e-4||r.y<c.y-1e-4||r.x+r.w>c.x+c.w+1e-4||r.y+r.h>c.y+c.h+1e-4)throw Error('region out of core')}}
+ console.log('Geometry',n,mode,'pass')
+}}
+console.log('strict plans',tested,'fallback:',fallback);
+let q=photos[0];q.regionsManual=[{x:0,y:0,w:1,h:1,kind:'manual',label:'full'}];q.regionsAuto=[{x:.3,y:.3,w:.2,h:.2,kind:'guess',label:'guess'}];
+if(activeRegions(q,settings).length!==1)throw Error('automatic guess did not yield to manual');
+const tile={p:q,x:0,y:0,w:.2,h:1},b=tileBounds(tile,1200,800,55),strict=planPlacement(q,b,settings),prefer=planPlacement(q,b,{...settings,protection:'prefer'});
+if(strict.clipped!==0||!strict.fallback||prefer.clipped!==0||!prefer.fallback)throw Error('different protection modes not respected');
+app.photos=photos;photos[7].regionsManual=[{x:.2,y:.2,w:.3,h:.3,kind:'manual',priority:1,label:'test'}];app.main=1;
+if(!selectPhotos({...settings,maxPhotos:2}).some(p=>p.id===photos[7].id))throw Error('manual marked photo excluded when limit allows it');
+const im=await loadImage(files[0]);app.aiObject={detect:async(c)=>[{bbox:[c.width*.05,c.height*.1,c.width*.3,c.height*.6],class:'dog',score:.94},{bbox:[c.width*.52,c.height*.05,c.width*.3,c.height*.9],class:'person',score:.87}]};app.aiFace={estimateFaces:async(c)=>[{topLeft:[c.width*.6,c.height*.08],bottomRight:[c.width*.7,c.height*.23],probability:[.90]}]};const detected=await detectRegions(im,{x:.5,y:.5});if(!detected.some(r=>r.kind==='animal'&&r.label==='Hund')||!detected.some(r=>r.kind==='face')||!detected.some(r=>r.kind==='person'))throw Error('AI mapping failed');console.log('Simulated AI detection mapping:',detected.map(r=>r.kind+':'+r.label));
+// A face only recognized on the extra person crop, not in the entire photo.
+let calls=0;app.aiFace={estimateFaces:async c=>++calls===1?[]:[{topLeft:[c.width*.4,c.height*.2],bottomRight:[c.width*.6,c.height*.4],probability:[.9]}]};
+const extra=await detectRegions(im,{x:.5,y:.5},{faceScan:'person',headFallback:true});if(calls<2||!extra.some(r=>r.kind==='face'&&r.label.includes('Personenausschnitt')))throw Error('extra face pass failed');
+app.aiFace={estimateFaces:async()=>[]};const heads=await detectRegions(im,{x:.5,y:.5},{faceScan:'intensive',headFallback:true});if(!heads.some(r=>r.kind==='head'))throw Error('head fallback failed');
+const p1=photos[7],only=activeRegions({...p1,regionsAuto:extra},{...settings,protection:'off'});if(only.length!==1||only[0].priority!==1)throw Error('manual P1 off mode failed');
+if(selectPhotos({...settings,maxPhotos:1})[0].id!==p1.id)throw Error('P1 not first');
+const chosen=activeRegions({...p1,regionsAuto:extra},{...settings,prioPerson:0,prioAnimal:1,prioFace:3});if(chosen.some(r=>r.kind==='person')||!chosen.some(r=>r.kind==='animal'&&r.priority===1)||!chosen.some(r=>r.kind==='face'&&r.priority===3))throw Error('priority settings failed');
+console.log('PASS extra face passes, head estimate, configurable priorities, manual P1');
+app.aiObject=null;app.aiFace=null;const guessed=await detectRegions(im,{x:.5,y:.5});if(guessed[0]?.kind!=='guess')throw Error('fallback missing');
+// Encode solid test photos then confirm protected pixel actually remains its photo's color even at 55% blend.
+for(const [name,col] of [['red','#f00000'],['blue','#0000f0']]){const c=createCanvas(400,400);const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,400,400);fs.writeFileSync('test_'+name+'.png',c.toBuffer('image/png'))}
+const red={...photos[0],file:'test_red.png',w:400,h:400,regionsAuto:[],regionsManual:[],regionsAuto:[{x:.82,y:.25,w:.18,h:.5,kind:'person',label:'Person'},{x:.85,y:.25,w:.1,h:.1,kind:'face',label:'Gesicht'}],focus:{x:.5,y:.5},mean:[240,0,0]};
+const blue={...photos[1],file:'test_blue.png',w:400,h:400,regionsAuto:[],regionsManual:[],focus:{x:.5,y:.5},mean:[0,0,240]};
+let tiles=[{p:red,x:0,y:0,w:.5,h:1},{p:blue,x:.5,y:0,w:.5,h:1}];
+const out=await compose(tiles,600,400,{...settings,blend:55},()=>{},()=>true),report=out.protectionReport,r=report.regions[0],pixel=out.getContext('2d').getImageData(Math.floor(r.x+r.w*.5),Math.floor(r.y+r.h*.5),1,1).data;
+console.log('Protected pixel',Array.from(pixel),report);if(pixel[0]<230||pixel[2]>10)throw Error('protected pixel contaminated by neighbor');
+for(const a of report.regions)for(let y=Math.ceil(a.y);y<Math.floor(a.y+a.h);y++)for(let x=Math.ceil(a.x);x<Math.floor(a.x+a.w);x++){const px=out.getContext('2d').getImageData(x,y,1,1).data;if(px[0]<230||px[2]>10)throw Error('protected region contamination at '+x+','+y);}
+console.log('PASS entire protected person and face rectangles at 55% blend');
+fs.writeFileSync('test_v2_protection.png',out.toBuffer('image/png'));
+// Representative render with multiple manual boxes, inspect geometric fallback with real images.
+app.photos=photos.slice(0,8).map((p,i)=>({...p,regionsAuto:[...p.regionsAuto||[]],regionsManual:i%2===0?[{x:.04,y:.05,w:.18,h:.35,kind:'manual',label:'Left'},{x:.72,y:.15,w:.24,h:.4,kind:'manual',label:'Right'}]:[]}));app.main=1;
+tiles=makeLayout({...settings,maxPhotos:8},1200,800);const c=await compose(tiles,1200,800,{...settings,blend:24},()=>{},()=>true);if(c.protectionReport.clipped)throw Error('render clipped');fs.writeFileSync('test_v2_collage.png',c.toBuffer('image/png'));console.log('Render',c.width,c.height,'protected',c.protectionReport.regions.length,'fallback',c.protectionReport.fallback);console.log('PASS');
+})().catch(e=>{console.error(e);process.exit(1)});

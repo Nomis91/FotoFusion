@@ -1,0 +1,4 @@
+node_modules/
+test_photos/
+test_*.png
+test_*.zip

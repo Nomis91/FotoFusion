@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),{createCanvas,loadImage}=require('@napi-rs/canvas');
+const html=fs.readFileSync('FotoFusion.html','utf8'),source=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const E=new Map();
+const document={documentElement:{outerHTML:html.replace(/^<!doctype html>/i,'')},getElementById(id){if(!E.has(id))E.set(id,{textContent:id==='ffPackData'?'{}':'',classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return E.get(id)},createElement(t){if(t==='canvas')return createCanvas(1,1);return{}},querySelectorAll(){return[]},addEventListener(){}};
+const context=vm.createContext({document,window:{addEventListener(){}},console,setTimeout,clearTimeout,localStorage:{getItem(){return null},setItem(){}},Image:class{},URL,Blob,TextEncoder,Uint8Array,Float32Array,Uint32Array,DataView,Math,Promise,btoa,atob,AbortController,navigator:{onLine:true,userAgent:'test'},requestAnimationFrame:cb=>cb()});
+vm.runInContext(source+'\n;globalThis.test={makeZip,htmlWithAssets,unpackModel,encodeB64,decodeB64,getDiagnostics,app,collectAssets,registerOfflineModels,loadComponent};',context);
+(async()=>{const t=context.test;const bytes=Uint8Array.from([1,2,3,4,255]);const model={manifest:{modelTopology:{node:[]},weightsManifest:[{paths:['a','b'],weights:[{name:'a',shape:[1],dtype:'float32'}]}],format:'graph-model'},shards:[t.encodeB64(bytes.subarray(0,2)),t.encodeB64(bytes.subarray(2))],source:'https://example.test/model.json'};
+const unpack=t.unpackModel(model);if([...new Uint8Array(unpack.weightData)].join(',')!=='1,2,3,4,255'||unpack.weightSpecs.length!==1)throw Error('model unpack failed');
+const assets={libs:{tf:'window.tf={};',cocoSsd:'window.cocoSsd={};',blazeface:'window.blazeface={}; // <'+ '/script>'},models:{object:model,face:model}};
+const h=t.htmlWithAssets(assets,{blend:24});if(!h.includes('ffPackData')||!h.includes('\\u003c/script>'))throw Error('safe embed failed');
+const raw=h.match(/<script id="ffPackData" type="application\/json">([\s\S]*?)<\/script>/)[1],parsed=JSON.parse(raw);if(parsed.models.object.shards.length!==2||parsed.settings.blend!==24||parsed.libs.blazeface!==assets.libs.blazeface)throw Error('round trip failure');
+const zip=t.makeZip([['FotoFusion.html',h],['Anleitung.txt','Überblendung'],['Komponenten.json',JSON.stringify({models:2})]]);
+fs.writeFileSync('test_pack.zip',Buffer.from(await zip.arrayBuffer()));console.log('PASS model reconstruction, HTML embedding, ZIP creation:',zip.size);})();
