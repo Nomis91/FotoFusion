@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.7.0
+- Geschwungene Fotoübergänge als Standard, gerade Übergänge weiterhin auswählbar. Schutzbereiche laufen mit abgerundeter weicher Maske aus.
+- Curved photo transitions by default, with straight transitions still available. Protection masks now have rounded feathering.
+
 ## 2.6.8
 - „Neu mischen“ zeigt sofort einen Ladebalken bis zur fertigen Vorschau.
 - Shuffle shows a progress bar immediately, until the preview is ready.

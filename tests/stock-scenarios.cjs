@@ -131,6 +131,10 @@ async function transitions(page,n){
  await rememberLayout(page);
  await openGroup(page,'layout');
  await range(page,'blend','End');
+ await page.locator('#blendShape').selectOption('straight');
+ await ready(page,n);
+ await rememberLayout(page);
+ await page.locator('#blendShape').selectOption('organic');
  await range(page,'variation','End');
  await page.locator('#colorMatch').check();
  await openGroup(page,'protection');
@@ -141,7 +145,7 @@ async function transitions(page,n){
  await page.locator('#ratio').selectOption(n===10?'2:3':n===20?'1:1':n===30?'16:9':'3:4');
  await ready(page,n);
  const result=await page.evaluate(()=>({s:readSettings(),w:$('canvas').width,h:$('canvas').height}));
- assert.equal(result.s.blend,55);assert.equal(result.s.protectMargin,0);
+ assert.equal(result.s.blendShape,'organic');assert.equal(result.s.blend,55);assert.equal(result.s.protectMargin,0);
  assert.equal(result.s.colorMatch,true);
  const preview=await page.locator('#canvas').boundingBox();
  const stage=await page.locator('.stage').boundingBox();

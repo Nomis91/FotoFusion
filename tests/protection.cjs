@@ -34,6 +34,17 @@ if(Math.abs(seam[0]-seam[4])>12||Math.abs(seam[0]-seam[6])>2)throw Error('Unequa
 const hard=await compose(tilesForBlend,240,100,{blend:0,protection:'off'},()=>{},()=>true);
 const edge=hard.getContext('2d').getImageData(59,50,2,1).data;
 if(edge[0]!==255||edge[6]!==255)throw Error('Zero blend did not preserve a hard edge');
+const curve=await compose(tilesForBlend,240,100,{blend:40,blendShape:'organic',protection:'off'},()=>{},()=>true);
+const reds=curve.getContext('2d').getImageData(60,0,1,100).data.filter((_,i)=>i%4===0);
+if(Math.max(...reds)-Math.min(...reds)<70)throw Error('The curved seam stayed straight');
+const junction=[
+ {p:solidPhoto('#f99'),x:0,y:0,w:.5,h:1},
+ {p:solidPhoto('#9f9'),x:.5,y:0,w:.5,h:.45},
+ {p:solidPhoto('#99f'),x:.5,y:.45,w:.5,h:.55}
+];
+const joined=await compose(junction,240,160,{blend:55,blendShape:'organic',protection:'off'},()=>{},()=>true);
+const joint=joined.getContext('2d').getImageData(0,0,240,160).data;
+if(joint.some((pixel,i)=>i%4!==3&&pixel<150))throw Error('A curved T-junction exposed the background');
 console.log('Large export, analysis modes and transition symmetry pass');
 
 function maxChannelStep(data){
@@ -46,7 +57,7 @@ function maxChannelStep(data){
 const largeMark={x:0,y:0,w:1,h:1,kind:'manual',priority:1};
 const guardedTiles=[{...solidPhoto('#f00'),regionsManual:[largeMark]},{...solidPhoto('#00f'),regionsManual:[largeMark]}]
  .map((p,i)=>({p,x:i*.5,y:0,w:.5,h:1}));
-const maxBlend={blend:55,protection:'strict',protectMargin:0,fillMode:'dark'};
+const maxBlend={blend:55,blendShape:'organic',protection:'strict',protectMargin:0,fillMode:'dark'};
 const guarded=await compose(guardedTiles,240,120,maxBlend,()=>{},()=>true);
 const gc=guarded.getContext('2d');
 const cut=maxChannelStep(gc.getImageData(85,60,70,1).data);
