@@ -32,14 +32,14 @@ jobs:
           const {tmpdir}=require('node:os');
           const {join}=require('node:path');
           const {BEFORE='',AFTER,GH_REPO}=process.env;
-          
+
           const git=(...args)=>execFileSync('git',args);
           const gh=(...args)=>execFileSync('gh',args,{encoding:'utf8'});
           const commits=(!BEFORE||/^0+$/.test(BEFORE))
             ? [AFTER]
             : git('rev-list','--reverse','--topo-order',BEFORE+'..'+AFTER).toString().trim().split(/\s+/).filter(Boolean);
           const work=mkdtempSync(join(tmpdir(),'fotofusion-release-'));
-          
+
           try{
             for(const sha of commits){
               const tag='commit-'+sha;
@@ -49,20 +49,28 @@ jobs:
                 console.log('Release '+tag+' already exists');
                 continue;
               }
-          
-              const asset=join(work,'FotoFusion.html');
-              writeFileSync(asset,git('show',sha+':FotoFusion.html'));
-              const {version}=JSON.parse(git('show',sha+':package.json'));
+
+              const {name,version}=JSON.parse(git('show',sha+':package.json'));
+              const brand=name==='mosaumio'?'Mosaumio':'FotoFusion';
+              const file=brand+'.html';
+              const asset=join(work,file);
+              const source=git('show',sha+':'+file);
+              const marker='<meta id="ffReleaseBuild" name="mosaumio-release" content="">';
+              const html=source.toString('utf8');
+              const releaseAsset=html.includes(marker)
+                ? html.replace(marker,marker.replace('content=""','content="'+sha+'"'))
+                : source;
+              writeFileSync(asset,releaseAsset);
               const notes=join(work,'notes.md');
               writeFileSync(notes,git('log','-1','--format=%B',sha));
-          
+
               const latest=gh('api','repos/'+GH_REPO+'/git/ref/heads/main','--jq','.object.sha').trim()===sha;
               if(existing.status===0){
                 gh('release','upload',tag,asset,'--clobber');
                 gh('release','edit',tag,'--draft=false','--latest='+latest);
               }else{
                 gh('release','create',tag,asset,'--target',sha,
-                  '--title','FotoFusion '+version+' ('+sha.slice(0,7)+')',
+                  '--title',brand+' '+version+' ('+sha.slice(0,7)+')',
                   '--notes-file',notes,'--latest='+latest);
               }
               console.log('Published '+tag);

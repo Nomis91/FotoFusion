@@ -1,13 +1,63 @@
-# FotoFusion
-Portable Collage-Anwendung als einzelne HTML-Datei. Lokal im aktuellen Chrome oder Edge öffnen. KI-Modelle bei Bedarf aktivieren und mit Pack & Go für Offline-Nutzung einbetten.
+# Mosaumio
 
-## Entwicklung mit Codex
-Diesen Ordner als Workspace öffnen. `npm install` installiert nur die Entwicklungsabhängigkeit für Canvas-Tests, nicht für die Anwendung. `npm test` erzeugt synthetische Testbilder und prüft Platzierung, Schutzmasken, simulierte KI-Ausgaben sowie Pack & Go.
+**Portable Fotocollagen mit Motivschutz und weichen Übergängen.**
 
-## Aktueller Stand
-Die Oberflächensprache lässt sich oben zwischen Deutsch und Englisch umschalten.
-Beide Seitenleisten lassen sich in der Werkzeugleiste ein- und ausblenden. Die Einstellungsgruppen sind einzeln aufklappbar.
+**Portable photo collages with subject protection and soft blending.**
 
-FotoFusion bietet einen KI-Modus und einen Kontrastmodus für die automatische Motivwahl. Die Fotoleiste lässt sich links, unten, rechts oder oben platzieren. Der Bildexport unterstützt bis zu 8.000 Pixel Kantenlänge bei höchstens 24 Megapixeln.
+[Deutsch](#deutsch) · [English](#english) · [Projektstruktur / Project layout](#projektstruktur--project-layout)
 
-Manuelle Motivmarkierungen stehen in beiden Modi zur Verfügung. Die KI-Erkennung wurde mit simulierten Ausgaben getestet.
+## Deutsch
+
+Mosaumio läuft als einzelne HTML-Datei im Browser. Du kannst Motive per KI oder Bildkontrast erkennen lassen, wichtige Bereiche von Hand schützen und die Collage als JPG, PNG oder WebP mit bis zu 24 Megapixeln exportieren.
+
+1. [Mosaumio.html](Mosaumio.html) herunterladen und lokal in Chrome oder Edge öffnen.
+2. Fotos hinzufügen, Collage-Stil wählen und bei Bedarf den Motivschutz anpassen.
+3. Über **Bild exportieren** die Collage speichern. Über **Projekt speichern** bleiben auch Originale, Einstellungen und Markierungen bearbeitbar.
+
+Ältere Projektdateien mit der Endung `.fotofusion` lassen sich weiterhin öffnen.
+
+Die Fotos werden lokal verarbeitet. Die optionale KI lädt beim ersten Aktivieren öffentliche Modelldateien. **Pack & Go** kann sie für den Offline-Betrieb in die HTML-Datei einbetten. Hilfe, Diagnose und der Sprachschalter befinden sich direkt in der Anwendung.
+
+**Updates** meldet eine neuere GitHub-Version. Der Download startet erst auf Klick und speichert eine separate HTML-Datei. Ein Offline-Paket prüft Updates nur, wenn du den Update-Dialog öffnest oder dort erneut prüfst.
+
+## English
+
+Mosaumio runs as a single HTML file in your browser. Detect subjects using AI or local contrast, protect important areas by hand, and export your collage as JPG, PNG, or WebP at up to 24 megapixels.
+
+1. Download [Mosaumio.html](Mosaumio.html) and open it locally in Chrome or Edge.
+2. Add photos, choose a collage style, and adjust subject protection as needed.
+3. Select **Export image** to save the collage. **Save project** keeps the original photos, settings, and marks editable.
+
+You can still open older project files with the `.fotofusion` extension.
+
+Photos are processed locally. The optional AI downloads public model files when first enabled. **Pack & Go** can embed them in the HTML file for offline use. Help, diagnostics, and the language selector are built into the app.
+
+**Updates** offers newer GitHub releases. The download starts only after you click and saves a separate HTML file. An offline bundle checks for updates only when you open the update dialog or check again from there.
+
+## Projektstruktur / Project layout
+
+| Pfad / Path | Inhalt / Purpose |
+| --- | --- |
+| [Mosaumio.html](Mosaumio.html) | Anwendung und integrierte Hilfe / App and built-in help |
+| [assets/brand/](assets/brand/) | Logoentwürfe / Logo concepts |
+| [CHANGELOG.md](CHANGELOG.md) | Versionsverlauf / Version history |
+| [tests/](tests/) | Synthetische Testbilder, Motivschutz und Pack-&-Go-Prüfungen / Synthetic fixtures, subject protection, and Pack & Go tests |
+| [package.json](package.json) | Befehle und Abhängigkeit für Tests / Test commands and dependency |
+| [AGENTS.md](AGENTS.md) | Hinweise für Änderungen am Projekt / Project maintenance notes |
+
+### Automatische Releases / Automatic releases
+
+Jeder neue Commit auf `main` erhält ein GitHub-Release mit der passenden `Mosaumio.html`. Der Tag beginnt mit `commit-` und enthält die vollständige Commit-ID. Bei Bedarf lässt sich der Workflow **Release each commit** für den aktuellen Stand von `main` erneut starten.
+
+Each new commit on `main` gets a GitHub release containing its own `Mosaumio.html`. The tag starts with `commit-` and includes the full commit ID. You can also run the **Release each commit** workflow manually for the current tip of `main`.
+
+### Entwicklung / Development
+
+```sh
+npm install
+npm test
+```
+
+Node.js und npm werden nur für die Tests benötigt. Generierte Testdateien liegen in `tests/.artifacts/` und werden von Git ignoriert. Die KI-Tests verwenden simulierte Modellausgaben.
+
+Node.js and npm are only needed for tests. Generated files go to `tests/.artifacts/` and are ignored by Git. AI tests use simulated model output.

@@ -1,5 +1,7 @@
+const {join}=require('node:path');
+const {appFile,artifact,fixtureDir}=require('./support/paths.cjs');
 const fs=require('fs'),vm=require('vm'),{createCanvas,loadImage}=require('@napi-rs/canvas');
-const source=fs.readFileSync('FotoFusion.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync(appFile,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const elements=new Map();const document={getElementById(id){if(!elements.has(id))elements.set(id,{classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return elements.get(id)},createElement(tag){if(tag==='canvas')return createCanvas(1,1);return {}},querySelectorAll(){return []},addEventListener(){}};
 const context=vm.createContext({document,window:{addEventListener(){}},console,setTimeout,clearTimeout,localStorage:{getItem(){return null},setItem(){}},createImageBitmap:async file=>{const im=await loadImage(file);im.close=()=>{};return im},Image:class {},URL,Float32Array,Uint8Array,Math,Promise,requestAnimationFrame:cb=>cb()});
 vm.runInContext(source+'\n;globalThis.test={app,statsFrom,selectPhotos,makeLayout,compose,targetSize,cropFor,tileBounds,weight1,gridLayout,planPlacement,normalizeRegion,activeRegions,detectRegions,annotateRegions};',context);
@@ -34,7 +36,63 @@ const edge=hard.getContext('2d').getImageData(59,50,2,1).data;
 if(edge[0]!==255||edge[6]!==255)throw Error('Zero blend did not preserve a hard edge');
 console.log('Large export, analysis modes and transition symmetry pass');
 
-const files=fs.readdirSync('test_photos').map(f=>'test_photos/'+f).sort(),photos=[];
+function maxChannelStep(data){
+ let largest=0;
+ for(let i=4;i<data.length;i+=4)for(let k=0;k<3;k++){
+  largest=Math.max(largest,Math.abs(data[i+k]-data[i+k-4]));
+ }
+ return largest;
+}
+const largeMark={x:0,y:0,w:1,h:1,kind:'manual',priority:1};
+const guardedTiles=[{...solidPhoto('#f00'),regionsManual:[largeMark]},{...solidPhoto('#00f'),regionsManual:[largeMark]}]
+ .map((p,i)=>({p,x:i*.5,y:0,w:.5,h:1}));
+const maxBlend={blend:55,protection:'strict',protectMargin:0,fillMode:'dark'};
+const guarded=await compose(guardedTiles,240,120,maxBlend,()=>{},()=>true);
+const gc=guarded.getContext('2d');
+const cut=maxChannelStep(gc.getImageData(85,60,70,1).data);
+if(cut>35)throw Error('Large enabled protection caused a hard seam: '+cut);
+const guardedRegions=guarded.protectionReport.regions;
+for(const [i,r] of guardedRegions.entries()){
+ const pixel=gc.getImageData(Math.floor(r.x+r.w/2),Math.floor(r.y+r.h/2),1,1).data;
+ if(pixel[i*2]!==255||pixel[2-i*2]!==0)throw Error('The protected subject was blended');
+}
+const filled=await compose([{p:guardedTiles[0].p,x:0,y:0,w:1,h:1}],220,120,maxBlend,()=>{},()=>true);
+const fillStep=maxChannelStep(filled.getContext('2d').getImageData(25,60,60,1).data);
+if(fillStep>35)throw Error('The foreground ended in a hard edge against the fill: '+fillStep);
+
+vm.runInContext(`
+(()=>{
+ const previousOpen=openFocus,previousCommit=commitFocus;
+ const dialog=$('focusDialog'),oldHidden=dialog.hidden,committed=[];
+ app.photos=[{id:1},{id:2},{id:3}];
+ app.focusNav=[1,3];
+ app.focusPhoto=app.photos[0];
+ openFocus=(photo,nav)=>{app.focusPhoto=photo;if(nav.join(',')!=='1,3')throw Error('Filtered order changed')};
+ commitFocus=()=>committed.push(app.focusPhoto.id);
+ const press=(key,tagName='DIV')=>{
+  let prevented=false;
+  handleFocusNavigation({key,target:{tagName},preventDefault(){prevented=true}});
+  return prevented;
+ };
+ try{
+  dialog.hidden=false;
+  if(!press('ArrowRight')||app.focusPhoto.id!==3)throw Error('Right arrow did not navigate');
+  press('ArrowRight');
+  if(dialog.hidden||committed.length!==1)throw Error('Keyboard navigation exceeded the list');
+  if(press('ArrowLeft','INPUT')||app.focusPhoto.id!==3)throw Error('An input lost its arrow keys');
+  if(!press('ArrowLeft')||app.focusPhoto.id!==1||committed.join(',')!=='1,3')throw Error('Left arrow did not save and navigate');
+  dialog.hidden=true;
+  if(press('ArrowRight'))throw Error('Arrow keys affected a closed editor');
+ }finally{
+  openFocus=previousOpen;commitFocus=previousCommit;dialog.hidden=oldHidden;
+  app.photos=[];app.focusNav=null;app.focusPhoto=null;
+ }
+})()
+`,context);
+console.log('PASS large protected transitions, background fills, and keyboard navigation');
+
+
+const files=fs.readdirSync(fixtureDir).map(file=>join(fixtureDir,file)).sort(),photos=[];
 for(const f of files){const im=await loadImage(f),stats=statsFrom(im);photos.push({id:photos.length+1,name:f,file:f,w:im.width,h:im.height,thumb:'',enabled:true,manual:false,focus:stats.focus,auto:stats.focus,mean:stats.mean,quality:stats.quality,regionsAuto:[],regionsManual:[]})}
 const settings={seed:123,mode:'mix',variation:60,blend:40,best:true,maxPhotos:100,protection:'strict',protectMargin:8,useAutoRegions:true,colorMatch:false};
 let tested=0,fallback=0;
@@ -60,16 +118,16 @@ const chosen=activeRegions({...p1,regionsAuto:extra},{...settings,prioPerson:0,p
 console.log('PASS extra face passes, head estimate, configurable priorities, manual P1');
 app.aiObject=null;app.aiFace=null;const guessed=await detectRegions(im,{x:.5,y:.5});if(guessed[0]?.kind!=='guess')throw Error('fallback missing');
 // Encode solid test photos then confirm protected pixel actually remains its photo's color even at 55% blend.
-for(const [name,col] of [['red','#f00000'],['blue','#0000f0']]){const c=createCanvas(400,400);const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,400,400);fs.writeFileSync('test_'+name+'.png',c.toBuffer('image/png'))}
-const red={...photos[0],file:'test_red.png',w:400,h:400,regionsAuto:[],regionsManual:[],regionsAuto:[{x:.82,y:.25,w:.18,h:.5,kind:'person',label:'Person'},{x:.85,y:.25,w:.1,h:.1,kind:'face',label:'Gesicht'}],focus:{x:.5,y:.5},mean:[240,0,0]};
-const blue={...photos[1],file:'test_blue.png',w:400,h:400,regionsAuto:[],regionsManual:[],focus:{x:.5,y:.5},mean:[0,0,240]};
+for(const [name,col] of [['red','#f00000'],['blue','#0000f0']]){const c=createCanvas(400,400);const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,400,400);fs.writeFileSync(artifact('test_'+name+'.png'),c.toBuffer('image/png'))}
+const red={...photos[0],file:artifact('test_red.png'),w:400,h:400,regionsAuto:[],regionsManual:[],regionsAuto:[{x:.82,y:.25,w:.18,h:.5,kind:'person',label:'Person'},{x:.85,y:.25,w:.1,h:.1,kind:'face',label:'Gesicht'}],focus:{x:.5,y:.5},mean:[240,0,0]};
+const blue={...photos[1],file:artifact('test_blue.png'),w:400,h:400,regionsAuto:[],regionsManual:[],focus:{x:.5,y:.5},mean:[0,0,240]};
 let tiles=[{p:red,x:0,y:0,w:.5,h:1},{p:blue,x:.5,y:0,w:.5,h:1}];
 const out=await compose(tiles,600,400,{...settings,blend:55},()=>{},()=>true),report=out.protectionReport,r=report.regions[0],pixel=out.getContext('2d').getImageData(Math.floor(r.x+r.w*.5),Math.floor(r.y+r.h*.5),1,1).data;
 console.log('Protected pixel',Array.from(pixel),report);if(pixel[0]<230||pixel[2]>10)throw Error('protected pixel contaminated by neighbor');
 for(const a of report.regions)for(let y=Math.ceil(a.y);y<Math.floor(a.y+a.h);y++)for(let x=Math.ceil(a.x);x<Math.floor(a.x+a.w);x++){const px=out.getContext('2d').getImageData(x,y,1,1).data;if(px[0]<230||px[2]>10)throw Error('protected region contamination at '+x+','+y);}
 console.log('PASS entire protected person and face rectangles at 55% blend');
-fs.writeFileSync('test_v2_protection.png',out.toBuffer('image/png'));
+fs.writeFileSync(artifact('test_v2_protection.png'),out.toBuffer('image/png'));
 // Representative render with multiple manual boxes, inspect geometric fallback with real images.
 app.photos=photos.slice(0,8).map((p,i)=>({...p,regionsAuto:[...p.regionsAuto||[]],regionsManual:i%2===0?[{x:.04,y:.05,w:.18,h:.35,kind:'manual',label:'Left'},{x:.72,y:.15,w:.24,h:.4,kind:'manual',label:'Right'}]:[]}));app.main=1;
-tiles=makeLayout({...settings,maxPhotos:8},1200,800);const c=await compose(tiles,1200,800,{...settings,blend:24},()=>{},()=>true);if(c.protectionReport.clipped)throw Error('render clipped');fs.writeFileSync('test_v2_collage.png',c.toBuffer('image/png'));console.log('Render',c.width,c.height,'protected',c.protectionReport.regions.length,'fallback',c.protectionReport.fallback);console.log('PASS');
+tiles=makeLayout({...settings,maxPhotos:8},1200,800);const c=await compose(tiles,1200,800,{...settings,blend:24},()=>{},()=>true);if(c.protectionReport.clipped)throw Error('render clipped');fs.writeFileSync(artifact('test_v2_collage.png'),c.toBuffer('image/png'));console.log('Render',c.width,c.height,'protected',c.protectionReport.regions.length,'fallback',c.protectionReport.fallback);console.log('PASS');
 })().catch(e=>{console.error(e);process.exit(1)});

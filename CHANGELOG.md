@@ -1,4 +1,23 @@
-# Änderungen
+# Änderungen / Changelog
+
+## 2.6.0 – 2026-12-20
+- Prüft GitHub auf eine neuere Version und bietet den Download der Einzeldatei an. Pack & Go prüft nur auf Anfrage.
+- Checks GitHub for updates and offers a download of the standalone HTML file. Pack & Go checks only on request.
+
+## 2.5.1 – 2026-12-20
+- Weiche Übergänge an großen Schutzbereichen und an der Hintergrundfüllung.
+- Pfeiltasten wechseln im Motiveditor zwischen Fotos und übernehmen die Markierungen.
+- Smoother transitions around large protected areas and background fill. Use the arrow keys to apply marks and switch photos in the subject editor.
+
+## 2.5 – 2026-12-20
+- Neuer Name Mosaumio. Ältere FotoFusion-Projektdateien können weiterhin geöffnet werden.
+- New name Mosaumio. Existing FotoFusion project files can still be opened.
+
+## 2.4.1 – 2026-12-20
+- Zweisprachige Projektbeschreibung und Tests mit separatem Ausgabeordner.
+- Bilingual project description and a dedicated folder for generated test files.
+- GitHub Actions erstellt ein Release für jeden neuen Commit auf `main`. / GitHub Actions publishes one release per new commit on `main`.
+
 ## 2.4 – 2026-12-20
 - Deutsch und Englisch für Oberfläche, Hilfe, Meldungen und Offline-Anleitung.
 ## 2.3.1 – 2026-12-20

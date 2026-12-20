@@ -1,1 +1,12 @@
-{"name":"fotofusion","version":"2.4.0","private":true,"description":"Portable Foto-Collage mit KI-Motivschutz","scripts":{"test":"node tests/fixtures.cjs && node tests/protection.cjs && node tests/pack.cjs"},"devDependencies":{"@napi-rs/canvas":"0.1.100"}}
+{
+  "name": "mosaumio",
+  "version": "2.6.0",
+  "private": true,
+  "description": "Portable Fotocollagen mit Motivschutz / Portable photo collages with subject protection",
+  "scripts": {
+    "test": "node tests/fixtures.cjs && node tests/protection.cjs && node tests/pack.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
