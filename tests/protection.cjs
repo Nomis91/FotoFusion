@@ -101,6 +101,18 @@ for(let n of [1,2,8,25,100]){app.photos=Array.from({length:n},(_,i)=>({...photos
  console.log('Geometry',n,mode,'pass')
 }}
 console.log('strict plans',tested,'fallback:',fallback);
+const variations=Array.from({length:11},(_,i)=>({...photos[i%photos.length],id:i+1}));
+app.photos=variations;app.main=11;
+for(const mode of ['mix','hero','equal','rows'])for(const [w,h] of [[1200,800],[800,1200]])for(let seed=1;seed<=10;seed++){
+ const tiles=makeLayout({...settings,mode,seed,variation:100},w,h);
+ const main=tiles.find(t=>t.p.id===11),area=main.w*main.h;
+ const largestOther=Math.max(...tiles.filter(t=>t!==main).map(t=>t.w*t.h));
+ if(area<.35||area<largestOther*1.15)throw Error('Starred photo not prominent: '+[mode,seed,area,largestOther]);
+}
+variations[0].regionsManual=[{x:.2,y:.2,w:.3,h:.3,kind:'manual',priority:1}];
+if(!selectPhotos({...settings,maxPhotos:1}).some(p=>p.id===11))throw Error('Image limit excluded the starred photo');
+console.log('PASS featured photo across 80 shuffles and a competing priority 1 photo');
+
 let q=photos[0];q.regionsManual=[{x:0,y:0,w:1,h:1,kind:'manual',label:'full'}];q.regionsAuto=[{x:.3,y:.3,w:.2,h:.2,kind:'guess',label:'guess'}];
 if(activeRegions(q,settings).length!==1)throw Error('automatic guess did not yield to manual');
 const tile={p:q,x:0,y:0,w:.2,h:1},b=tileBounds(tile,1200,800,55),strict=planPlacement(q,b,settings),prefer=planPlacement(q,b,{...settings,protection:'prefer'});

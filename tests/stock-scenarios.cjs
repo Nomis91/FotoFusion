@@ -1,0 +1,229 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const {join}=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const {loadImage}=require('@napi-rs/canvas');
+const {appFile,artifact}=require('./support/paths.cjs');
+
+const sizes=[10,20,30,50];
+const variants=[
+ ['favorite','Favorit und zehnmal mischen'],
+ ['protection','Motive markieren, Pfeiltasten und Kontrastanalyse'],
+ ['transitions','Übergänge, Zuschnitt und Format ändern'],
+ ['panels','Suche, Fotoleiste, Sprache und Raster'],
+ ['export','Export und Projekt erneut öffnen']
+];
+const inputDir=artifact('stock');
+
+async function fetchStock(url){
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const response=await fetch(url,{signal:AbortSignal.timeout(20000)});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return response;
+  }catch(error){
+   if(attempt===2)throw new Error('Stockfoto-Quelle nicht erreichbar: '+url,{cause:error});
+   await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
+  }
+ }
+}
+
+async function preparePhotos(){
+ const creditsFile=join(inputDir,'credits.json');
+ const previous=await fs.readFile(creditsFile,'utf8').then(JSON.parse,error=>{
+  if(error.code==='ENOENT')return null;
+  throw error;
+ });
+ if(previous?.length===50){
+  const files=previous.map(item=>join(inputDir,item.file));
+  if((await Promise.all(files.map(file=>fs.stat(file).catch(()=>null)))).every(item=>item?.size>0))return files;
+ }
+ const list=await (await fetchStock('https://picsum.photos/v2/list?page=1&limit=50')).json();
+ assert.equal(list.length,50,'Expected 50 distinct stock photos');
+ assert.equal(new Set(list.map(item=>item.id)).size,50);
+ await fs.mkdir(inputDir,{recursive:true});
+ const credits=[];
+ for(let i=0;i<list.length;i+=6){
+  credits.push(...await Promise.all(list.slice(i,i+6).map(async (item,offset)=>{
+   assert.match(item.id,/^\d+$/);
+   const scale=640/Math.max(item.width,item.height);
+   const url='https://picsum.photos/id/'+item.id+'/'+Math.round(item.width*scale)+'/'+Math.round(item.height*scale);
+   const file='stock-'+String(i+offset+1).padStart(3,'0')+'.jpg';
+   const response=await fetchStock(url);
+   const bytes=Buffer.from(await response.arrayBuffer());
+   assert.equal(bytes.readUInt16BE(0),0xffd8,'Expected a JPEG from Lorem Picsum');
+   await fs.writeFile(join(inputDir,file),bytes);
+   return {file,author:item.author,source:item.url,download:url};
+  })));
+ }
+ await fs.writeFile(creditsFile,JSON.stringify(credits,null,2)+'\n');
+ return credits.map(item=>join(inputDir,item.file));
+}
+
+async function ready(page,n){
+ await page.waitForFunction(count=>{
+  const used=document.getElementById('usedCount').textContent;
+  return app.photos.length===count&&used.startsWith(count+' ')&&
+   /^(Collage bereit|Collage ready)/.test(document.getElementById('status').textContent)
+   &&app.layout?.length===count&&app.layout!==window.previousLayout;
+ },n,{timeout:60000});
+}
+async function rememberLayout(page){await page.evaluate(()=>{window.previousLayout=app.layout})}
+async function openGroup(page,name){
+ const item=page.locator('[data-settings-group="'+name+'"]');
+ if(await item.getAttribute('open')===null)await item.locator('summary').click();
+}
+async function range(page,id,key){
+ const control=page.locator('#'+id);
+ await control.focus();
+ await control.press(key);
+}
+async function checkFavorite(page){
+ assert.equal(await page.evaluate(()=>{
+  const main=app.layout.find(tile=>tile.p.id===app.main);
+  return !!main&&main.w*main.h>=.35&&app.layout.every(tile=>tile===main||tile.w*tile.h<main.w*main.h);
+ }),true,'The starred photo must remain visibly larger');
+}
+async function favorite(page,n){
+ await page.locator('.photo').nth(Math.floor(n/3)).getByRole('button',{name:/^Hauptmotiv:/}).click();
+ for(let i=0;i<10;i++){
+  await rememberLayout(page);
+  await page.locator('#shuffle').click();
+  await ready(page,n);
+  await checkFavorite(page);
+ }
+}
+async function protection(page,n){
+ await openGroup(page,'analysis');
+ await page.locator('#analysisMode').selectOption('contrast');
+ await page.locator('#autoFocus').click();
+ await ready(page,n);
+ await page.locator('.photo img').first().click();
+ await page.locator('#p1Draw').click();
+ const image=page.locator('#focusImg');
+ await image.evaluate(img=>img.decode());
+ const box=await image.boundingBox();
+ assert.ok(box?.width>50&&box.height>50);
+ await page.mouse.move(box.x+box.width*.08,box.y+box.height*.12);
+ await page.mouse.down();
+ await page.mouse.move(box.x+box.width*.9,box.y+box.height*.88,{steps:8});
+ await page.mouse.up();
+ await page.keyboard.press('ArrowRight');
+ await page.waitForFunction(()=>document.getElementById('focusTitle').textContent.startsWith('2 / '));
+ await page.keyboard.press('ArrowLeft');
+ await page.waitForFunction(()=>document.getElementById('focusTitle').textContent.startsWith('1 / '));
+ assert.equal(await page.evaluate(()=>app.photos[0].regionsManual[0]?.priority),1);
+ await page.locator('#doneFocus').click();
+ await openGroup(page,'protection');
+ await page.locator('#showRegions').check();
+ await ready(page,n);
+}
+async function transitions(page,n){
+ await rememberLayout(page);
+ await openGroup(page,'layout');
+ await range(page,'blend','End');
+ await range(page,'variation','End');
+ await page.locator('#colorMatch').check();
+ await openGroup(page,'protection');
+ await page.locator('#protection').selectOption(n>=30?'prefer':'strict');
+ await page.locator('#fillMode').selectOption('dark');
+ await range(page,'protectMargin','Home');
+ await openGroup(page,'size');
+ await page.locator('#ratio').selectOption(n===10?'2:3':n===20?'1:1':n===30?'16:9':'3:4');
+ await ready(page,n);
+ const result=await page.evaluate(()=>({s:readSettings(),w:$('canvas').width,h:$('canvas').height}));
+ assert.equal(result.s.blend,55);assert.equal(result.s.protectMargin,0);
+ assert.equal(result.s.colorMatch,true);
+ if(n===10||n===50)assert.ok(result.h>result.w);
+ else if(n===20)assert.equal(result.w,result.h);
+ else assert.ok(result.w>result.h);
+}
+async function panels(page,n){
+ const search=page.locator('#photoSearch');
+ await search.fill('stock-001');
+ assert.equal(await page.locator('.photo').count(),1);
+ await page.locator('#selectNone').click();
+ assert.equal(await page.locator('.photo').first().locator('input[type=checkbox]').isChecked(),false);
+ await page.locator('#selectAll').click();
+ await search.fill('');
+ assert.equal(await page.locator('.photo').count(),n);
+ const dock=['top','right','bottom','left'][sizes.indexOf(n)];
+ await page.locator('#photoDock').selectOption(dock);
+ assert.equal(await page.locator('#workspace').getAttribute('data-photos'),dock);
+ for(const [button,panel] of [['togglePhotos','photoSidebar'],['toggleSettings','settingsSidebar']]){
+  await page.locator('#'+button).click();
+  assert.equal(await page.locator('#'+panel).isHidden(),true);
+  await page.locator('#'+button).click();
+  assert.equal(await page.locator('#'+panel).isVisible(),true);
+ }
+ await page.locator('#language').selectOption('en');
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ assert.equal(await page.locator('#togglePhotos').innerText(),'Photo panel');
+ await rememberLayout(page);
+ await page.locator('[data-mode="rows"]').click();
+ await ready(page,n);
+}
+async function exportProject(page,n){
+ await openGroup(page,'export');
+ const type=['jpeg','png','webp','jpeg'][sizes.indexOf(n)];
+ await page.locator('#format').selectOption(type);
+ await page.locator('.photo').nth(1).getByRole('button',{name:/^Hauptmotiv:/}).click();
+ await ready(page,n);
+ const imageEvent=page.waitForEvent('download',{timeout:90000});
+ await page.locator('#exportTop').click();
+ const image=await imageEvent,ext=type==='jpeg'?'jpg':type;
+ assert.ok(image.suggestedFilename().endsWith('.'+ext));
+ const imageFile=artifact('stock-'+n+'.'+ext);
+ await image.saveAs(imageFile);
+ const decoded=await loadImage(imageFile);
+ assert.equal(decoded.width,1200);assert.equal(decoded.height,800);
+ const projectEvent=page.waitForEvent('download',{timeout:90000});
+ await page.locator('#saveProject').click();
+ const project=await projectEvent,projectFile=artifact('stock-'+n+'.mosaumio');
+ await project.saveAs(projectFile);
+ const saved=JSON.parse(await fs.readFile(projectFile,'utf8'));
+ assert.equal(saved.photos.length,n);assert.equal(saved.mainIndex,1);
+ await rememberLayout(page);
+ page.once('dialog',dialog=>dialog.accept());
+ await page.locator('#project').setInputFiles(projectFile);
+ await ready(page,n);
+ assert.equal(await page.evaluate(()=>app.photos.find(p=>p.id===app.main).name),'stock-002.jpg');
+}
+const cases={favorite,protection,transitions,panels,export:exportProject};
+
+async function run(){
+ const photos=await preparePhotos();
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ const report=[];
+ try{
+  for(const n of sizes)for(const [id,title] of variants){
+   const context=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:1000}});
+   const errors=[],start=Date.now();
+   const page=await context.newPage();
+   page.on('pageerror',error=>errors.push(error.message));
+   try{
+    await context.route('https://api.github.com/**',route=>route.fulfill({status:404}));
+    await page.goto(pathToFileURL(appFile).href);
+    await openGroup(page,'size');
+    await page.locator('#resolution').selectOption('1200');
+    await page.locator('#maxPhotos').fill(String(n));
+    await page.locator('#files').setInputFiles(photos.slice(0,n));
+    await ready(page,n);
+    await cases[id](page,n);
+    assert.deepEqual(errors,[]);
+    report.push({n,id,title,status:'pass',seconds:(Date.now()-start)/1000});
+    console.log('PASS '+n+' '+title);
+   }catch(error){
+    report.push({n,id,title,status:'fail',error:error.message,seconds:(Date.now()-start)/1000});
+    console.error('FAIL '+n+' '+title+' '+error.message);
+   }finally{await context.close()}
+  }
+ }finally{
+  await browser.close();
+  await fs.writeFile(artifact('stock-scenarios-report.json'),JSON.stringify(report,null,2)+'\n');
+ }
+ assert.ok(report.every(s=>s.status==='pass'),report.filter(s=>s.status==='fail').length+' of 20 scenarios failed');
+}
+
+if(require.main===module)run().catch(error=>{console.error(error);process.exitCode=1});

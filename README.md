@@ -61,3 +61,9 @@ npm test
 Node.js und npm werden nur für die Tests benötigt. Generierte Testdateien liegen in `tests/.artifacts/` und werden von Git ignoriert. Die KI-Tests verwenden simulierte Modellausgaben.
 
 Node.js and npm are only needed for tests. Generated files go to `tests/.artifacts/` and are ignored by Git. AI tests use simulated model output.
+
+### Stockfoto-Szenarien / Stock photo scenarios
+
+`npm run test:stock` prüft 20 Bedienabläufe in Chrome. Für 10, 20, 30 und 50 Bilder gibt es jeweils fünf Fälle: Favorit und Mischen, Motivschutz und Tastatur, Übergänge und Format, Suche und Seitenleisten sowie Export und Projektdatei. Die Fotos kommen von [Lorem Picsum](https://picsum.photos/) und bleiben in der ignorierten Testablage. GitHub Actions speichert den Bericht und die Quellenliste.
+
+`npm run test:stock` runs 20 Chrome scenarios, five for each photo count (10, 20, 30, and 50). It covers shuffling with a favorite, subject protection and keyboard navigation, blending and format, search and sidebars, and exporting and reopening a project. Photos from [Lorem Picsum](https://picsum.photos/) stay in the ignored test directory. GitHub Actions saves the report and photo credits.

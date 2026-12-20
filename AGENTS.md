@@ -5,4 +5,5 @@
 - Fotos bleiben lokal. Keine persönlichen Fotos in Tests, Git oder Logs.
 - Bei Änderungen Versionsnummer und CHANGELOG.md pflegen; npm test ausführen.
 - KI-Mock-Tests nicht mit echter Modellgenauigkeit verwechseln.
-- Keine externe Veröffentlichung oder GitHub-Uploads ohne neuen ausdrücklichen Auftrag.
+- Änderungen nach erfolgreicher Prüfung automatisch committen und auf `main` in `Nomis91/FotoFusion` übertragen, wie vom Eigentümer beauftragt.
+- Für Browser-Szenarien öffentliche Stockfotos verwenden. Bilder nur in der ignorierten Testablage erstellen; Quellen im Testbericht festhalten.

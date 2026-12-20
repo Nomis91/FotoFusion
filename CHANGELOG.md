@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.1 – 2026-12-20
+- Das Sternbild bleibt beim Mischen in jedem Collage-Stil das größte Bild.
+- The starred photo remains the largest when shuffling in any layout style.
+
 ## 2.6.0 – 2026-12-20
 - Prüft GitHub auf eine neuere Version und bietet den Download der Einzeldatei an. Pack & Go prüft nur auf Anfrage.
 - Checks GitHub for updates and offers a download of the standalone HTML file. Pack & Go checks only on request.

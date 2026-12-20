@@ -20,7 +20,7 @@ if(t.readSettings().language!=='en')throw Error('Offline language setting missin
 const oldBuild='a'.repeat(40),newBuild='b'.repeat(40);
 const tag='commit-'+newBuild;
 const download='https://github.com/Nomis91/FotoFusion/releases/download/'+tag+'/Mosaumio.html';
-const latest={tag_name:tag,name:'Mosaumio 2.6.1 (bbbbbbb)',assets:[{name:'Mosaumio.html',state:'uploaded',browser_download_url:download}]};
+const latest={tag_name:tag,name:'Mosaumio 2.6.2 (bbbbbbb)',assets:[{name:'Mosaumio.html',state:'uploaded',browser_download_url:download}]};
 const requests=[];
 let comparison='ahead';
 context.fetch=async (url,options)=>{
@@ -32,12 +32,12 @@ await t.checkUpdates();
 if(E.get('updatesBtn').textContent!=='Update available'||E.get('downloadUpdate').hidden||E.get('downloadUpdate').href!==download)throw Error('Update download was not offered');
 if(requests.length!==1||!requests[0].endsWith('/releases/latest'))throw Error('Update was downloaded before user approval');
 if((await t.findUpdate(undefined,'2.7.0',oldBuild)).state!=='current')throw Error('A downgrade was offered');
-if((await t.findUpdate(undefined,'2.6.1',newBuild)).state!=='current')throw Error('The installed build was offered again');
-if((await t.findUpdate(undefined,'2.6.1',oldBuild)).state!=='available'||!requests.at(-1).endsWith('/compare/'+oldBuild+'...'+newBuild))throw Error('A newer commit with the same version was not offered');
+if((await t.findUpdate(undefined,'2.6.2',newBuild)).state!=='current')throw Error('The installed build was offered again');
+if((await t.findUpdate(undefined,'2.6.2',oldBuild)).state!=='available'||!requests.at(-1).endsWith('/compare/'+oldBuild+'...'+newBuild))throw Error('A newer commit with the same version was not offered');
 comparison='behind';
-if((await t.findUpdate(undefined,'2.6.1',oldBuild)).state!=='current')throw Error('An older commit was offered');
+if((await t.findUpdate(undefined,'2.6.2',oldBuild)).state!=='current')throw Error('An older commit was offered');
 latest.assets[0].browser_download_url='https://example.test/Mosaumio.html';
-if((await t.findUpdate(undefined,'2.6.0')).state!=='noAsset')throw Error('Untrusted download URL was accepted');
+if((await t.findUpdate(undefined,'2.6.1')).state!=='noAsset')throw Error('Untrusted download URL was accepted');
 const count=requests.length;
 context.navigator.onLine=false;
 await t.checkUpdates();
