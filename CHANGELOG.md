@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.6
+- Fotoleiste und Einstellungen über Ziehgriffe skalieren. Bei oben oder unten angedockter Fotoleiste lässt sich die Höhe ändern.
+- Drag the panel dividers to resize them. The photo panel height can be adjusted when docked at the top or bottom.
+
 ## 2.6.5
 - Hilfeblasen bleiben beim Scrollen an ihrer Einstellung ausgerichtet.
 - Setting tooltips remain anchored while scrolling.

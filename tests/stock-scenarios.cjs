@@ -143,6 +143,19 @@ async function transitions(page,n){
  else if(n===20)assert.equal(result.w,result.h);
  else assert.ok(result.w>result.h);
 }
+async function dragPanel(page,gripId,panelId,axis,delta){
+ const grip=page.locator('#'+gripId),panel=page.locator('#'+panelId);
+ await grip.scrollIntoViewIfNeeded();
+ const before=(await panel.boundingBox())[axis],box=await grip.boundingBox();
+ const x=box.x+box.width/2,y=box.y+box.height/2;
+ await page.mouse.move(x,y);
+ await page.mouse.down();
+ await page.mouse.move(x+(axis==='width'?delta:0),y+(axis==='height'?delta:0),{steps:6});
+ await page.mouse.up();
+ const after=(await panel.boundingBox())[axis];
+ assert.ok(after>before+20,panelId+' did not grow: '+before+' to '+after);
+ return after;
+}
 async function panels(page,n){
  const search=page.locator('#photoSearch');
  await search.fill('stock-001');
@@ -155,6 +168,12 @@ async function panels(page,n){
  const dock=['top','right','bottom','left'][sizes.indexOf(n)];
  await page.locator('#photoDock').selectOption(dock);
  assert.equal(await page.locator('#workspace').getAttribute('data-photos'),dock);
+ const axis=dock==='top'||dock==='bottom'?'height':'width';
+ await dragPanel(page,'photosResizer','photoSidebar',axis,dock==='left'||dock==='top'?44:-44);
+ const settingsWidth=await dragPanel(page,'settingsResizer','settingsSidebar','width',dock==='right'?44:-44);
+ await page.locator('#settingsResizer').press(dock==='right'?'ArrowRight':'ArrowLeft');
+ assert.ok((await page.locator('#settingsSidebar').boundingBox()).width>settingsWidth);
+
  for(const [button,panel] of [['togglePhotos','photoSidebar'],['toggleSettings','settingsSidebar']]){
   await page.locator('#'+button).click();
   assert.equal(await page.locator('#'+panel).isHidden(),true);
@@ -202,6 +221,13 @@ async function panels(page,n){
  await rememberLayout(page);
  await page.locator('[data-mode="rows"]').click();
  await ready(page,n);
+ if(n===50){
+  const before=await page.locator('#photoSidebar').boundingBox();
+  await page.reload();
+  const after=await page.locator('#photoSidebar').boundingBox();
+  assert.ok(Math.abs(after.width-before.width)<2,'Photo panel width was not restored after reload');
+ }
+
 }
 async function exportProject(page,n){
  await openGroup(page,'export');
