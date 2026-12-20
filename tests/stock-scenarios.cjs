@@ -96,6 +96,18 @@ async function favorite(page,n){
  await rememberLayout(page);
  await page.locator('.photo').nth(Math.floor(n/3)).getByRole('button',{name:/^Hauptmotiv:/}).click();
  await ready(page,n);
+ if(n===10){
+  for(const [keys,expected] of [[['Home','ArrowRight','ArrowRight','ArrowRight','ArrowRight'],.20],[['End'],.80]]){
+   await rememberLayout(page);
+   for(const key of keys)await range(page,'mainSize',key);
+   await ready(page,n);
+   const area=await page.evaluate(()=>{const t=app.layout.find(t=>t.p.id===app.main);return t.w*t.h});
+   assert.ok(Math.abs(area-expected)<1e-8,'Main photo size did not match the selected area');
+  }
+  await rememberLayout(page);
+  await range(page,'mainSize','Home');
+  await ready(page,n);
+ }
  const layout=await previewTiles(page),main=await page.evaluate(()=>app.main);
  const fixed=[layout.find(tile=>tile.id===main),layout.find(tile=>tile.id!==main)];
  await page.locator('#pinPreview').click();

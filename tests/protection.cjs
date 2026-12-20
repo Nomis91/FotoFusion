@@ -157,6 +157,13 @@ for(const mode of ['mix','hero','equal','rows'])for(const [w,h] of [[1200,800],[
 variations[0].regionsManual=[{x:.2,y:.2,w:.3,h:.3,kind:'manual',priority:1}];
 if(!selectPhotos({...settings,maxPhotos:1}).some(p=>p.id===11))throw Error('Image limit excluded the starred photo');
 console.log('PASS featured photo across 80 shuffles and a competing priority 1 photo');
+for(const mode of ['mix','hero'])for(const mainSize of [20,80]){
+ const result=makeLayout({...settings,mode,mainSize},1200,800);
+ const main=result.find(tile=>tile.p.id===app.main);
+ if(Math.abs(main.w*main.h-mainSize/100)>1e-8)throw Error('Main photo ignored the chosen size');
+ if(Math.abs(result.reduce((area,t)=>area+t.w*t.h,0)-1)>1e-8)throw Error('Main size left a gap in the collage');
+}
+
 
 let q=photos[0];q.regionsManual=[{x:0,y:0,w:1,h:1,kind:'manual',label:'full'}];q.regionsAuto=[{x:.3,y:.3,w:.2,h:.2,kind:'guess',label:'guess'}];
 if(activeRegions(q,settings).length!==1)throw Error('automatic guess did not yield to manual');

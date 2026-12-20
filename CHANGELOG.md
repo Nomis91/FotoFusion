@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.8.3
+- Die Größe des Hauptbilds lässt sich als Anteil der gesamten Collage einstellen.
+- The main photo can be sized as a share of the entire collage.
+
 ## 2.8.2
 - Fotos bleiben proportional und werden an Übergängen nicht mehr gespiegelt. Die automatische Anordnung braucht weniger Füllfläche und die Überblendungen fallen ruhiger aus.
 - Photos keep their aspect ratio without mirrored seams. Automatic layouts favor less background fill and softer transitions.
