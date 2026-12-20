@@ -80,15 +80,18 @@ function portraitPhoto(n){
  return {file:c.toBuffer('image/png'),name:'portrait-'+n,w:60,h:108,focus:{x:.5,y:.5},mean:[128,128,128],
   regionsAuto:[{x:0,y:0,w:1,h:1,kind:'person',priority:2}]};
 }
+const {reflectedPhotoAxis}=vm.runInContext('({reflectedPhotoAxis})',context);
+const reflections=reflectedPhotoAxis(80,40,120,230,60).filter(segment=>segment.dir);
+if(reflections.length!==2||reflections.some(segment=>Math.abs(segment.size/segment.span-40/120)>1e-8||segment.size>9))throw Error('A reflected edge stretched or filled a wide gap');
 const aiTiles=[0,1].map(n=>({p:portraitPhoto(n),x:n*.5,y:0,w:.5,h:1}));
 const aiBlend=await compose(aiTiles,320,120,{...maxBlend,analysisMode:'ai',fillMode:'blur',avoidGhosts:true},()=>{},()=>true);
 const tc=aiBlend.getContext('2d'),aiPixels=tc.getImageData(0,0,320,120).data;
 if(aiBlend.protectionReport.fallback!==2)throw Error('No AI fallback was exercised');
-if(aiPixels.some((value,idx)=>idx%4===2&&value!==35))throw Error('A gray fill replaced photographic content');
+if(aiPixels.some((value,idx)=>idx%4===2&&Math.abs(value-35)>3))throw Error('A gray fill replaced photographic content');
 const mix=tc.getImageData(160,60,1,1).data;
 if(mix[0]<65||mix[1]<65)throw Error('Photos did not blend into each other near the seam');
 const color=tc.getImageData(10,30,1,1).data,other=tc.getImageData(10,90,1,1).data;
-if(other[0]-color[0]<30)throw Error('The continuation lost the original photo texture');
+if(other[0]-color[0]<8)throw Error('The continuation lost the original photo texture');
 console.log('PASS AI fallback retains photographic edges and blends without gray fill');
 
 

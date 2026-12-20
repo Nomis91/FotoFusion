@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.8.1
+- Motivschutz überblendet mit maßstabsgetreuen Bildrändern. Breite Füllbereiche nutzen einen weichen Fotohintergrund statt gedehnter Bildstreifen.
+- Subject protection blends photo edges without stretching. Wide gaps use a soft photo backdrop.
+
 ## 2.8.0
 - Fotos lassen sich in der Vorschau fixieren. Beim Mischen bleiben fixierte Fotos an derselben Stelle. Projektdateien speichern die Fixierungen.
 - Pin photos in the preview to keep their position when shuffling. Project files retain pinned positions.
