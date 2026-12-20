@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.7
+- Mehr Spielraum beim Ziehen einer horizontal angedockten Fotoleiste.
+- More room to resize the photo panel when docked horizontally.
+
 ## 2.6.6
 - Fotoleiste und Einstellungen über Ziehgriffe skalieren. Bei oben oder unten angedockter Fotoleiste lässt sich die Höhe ändern.
 - Drag the panel dividers to resize them. The photo panel height can be adjusted when docked at the top or bottom.
