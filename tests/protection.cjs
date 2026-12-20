@@ -57,7 +57,7 @@ function maxChannelStep(data){
 const largeMark={x:0,y:0,w:1,h:1,kind:'manual',priority:1};
 const guardedTiles=[{...solidPhoto('#f00'),regionsManual:[largeMark]},{...solidPhoto('#00f'),regionsManual:[largeMark]}]
  .map((p,i)=>({p,x:i*.5,y:0,w:.5,h:1}));
-const maxBlend={blend:55,blendShape:'organic',protection:'strict',protectMargin:0,fillMode:'dark'};
+const maxBlend={blend:55,blendShape:'organic',protection:'strict',protectMargin:0,fillMode:'photo'};
 const guarded=await compose(guardedTiles,240,120,maxBlend,()=>{},()=>true);
 const gc=guarded.getContext('2d');
 const cut=maxChannelStep(gc.getImageData(85,60,70,1).data);
@@ -70,6 +70,27 @@ for(const [i,r] of guardedRegions.entries()){
 const filled=await compose([{p:guardedTiles[0].p,x:0,y:0,w:1,h:1}],220,120,maxBlend,()=>{},()=>true);
 const fillStep=maxChannelStep(filled.getContext('2d').getImageData(25,60,60,1).data);
 if(fillStep>35)throw Error('The foreground ended in a hard edge against the fill: '+fillStep);
+function portraitPhoto(n){
+ const c=createCanvas(60,108),ctx=c.getContext('2d');
+ for(let y=0;y<108;y++){
+  const value=155+Math.round(y*.8);
+  ctx.fillStyle=n===0?'rgb('+value+',25,35)':'rgb(25,'+value+',35)';
+  ctx.fillRect(0,y,60,1);
+ }
+ return {file:c.toBuffer('image/png'),name:'portrait-'+n,w:60,h:108,focus:{x:.5,y:.5},mean:[128,128,128],
+  regionsAuto:[{x:0,y:0,w:1,h:1,kind:'person',priority:2}]};
+}
+const aiTiles=[0,1].map(n=>({p:portraitPhoto(n),x:n*.5,y:0,w:.5,h:1}));
+const aiBlend=await compose(aiTiles,320,120,{...maxBlend,analysisMode:'ai',fillMode:'blur',avoidGhosts:true},()=>{},()=>true);
+const tc=aiBlend.getContext('2d'),aiPixels=tc.getImageData(0,0,320,120).data;
+if(aiBlend.protectionReport.fallback!==2)throw Error('No AI fallback was exercised');
+if(aiPixels.some((value,idx)=>idx%4===2&&value!==35))throw Error('A gray fill replaced photographic content');
+const mix=tc.getImageData(160,60,1,1).data;
+if(mix[0]<65||mix[1]<65)throw Error('Photos did not blend into each other near the seam');
+const color=tc.getImageData(10,30,1,1).data,other=tc.getImageData(10,90,1,1).data;
+if(other[0]-color[0]<30)throw Error('The continuation lost the original photo texture');
+console.log('PASS AI fallback retains photographic edges and blends without gray fill');
+
 
 vm.runInContext(`
 (()=>{

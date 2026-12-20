@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.7.3
+- Motivschutz führt Bildränder bis in die Überblendung weiter und verwendet keine einfarbigen Füllflächen.
+- Subject protection extends photo edges into the blend instead of adding flat background areas.
+
 ## 2.7.2
 - Beim Update kann das aktuelle Projekt direkt im neuen Tab geöffnet werden. Die Übergabe erfolgt lokal.
 - Updates can open the current project in a new tab using a local handoff.
