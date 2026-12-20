@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.2 – 2026-12-20
+- Der Sprachschalter aktualisiert die gesamte Oberfläche. 20 Browser-Szenarien prüfen typische Bedienabläufe mit Stockfotos.
+- The language selector updates the whole interface. Twenty stock-photo browser scenarios exercise common workflows.
+
 ## 2.6.1 – 2026-12-20
 - Das Sternbild bleibt beim Mischen in jedem Collage-Stil das größte Bild.
 - The starred photo remains the largest when shuffling in any layout style.
