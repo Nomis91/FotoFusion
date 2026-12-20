@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.4
+- Kopierbarer Debug-Bericht für GitHub-Issues und zweisprachige Kontext-Hilfe für alle Einstellungen.
+- Copyable debug report for GitHub issues and bilingual contextual help for every setting.
+
 ## 2.6.3
 - Favoriten respektieren den Collage-Stil. Die Vorschau nutzt den verfügbaren Platz, und XXL-Exporte behalten 8.000 Pixel Kantenlänge.
 - Favorites respect the layout style. The preview uses the available space, and XXL exports retain their 8,000-pixel long edge.

@@ -161,9 +161,42 @@ async function panels(page,n){
   await page.locator('#'+button).click();
   assert.equal(await page.locator('#'+panel).isVisible(),true);
  }
+ const blend=page.locator('#blend'),bubble=page.locator('#settingHelpBubble');
+ await blend.hover();
+ await bubble.waitFor({state:'visible'});
+ assert.match(await bubble.innerText(),/klare Kanten/);
+ const covered=await page.locator('#settingsSidebar').evaluate(sidebar=>
+  Array.from(sidebar.querySelectorAll('input,select,button:not(.setting-help-toggle),summary')).every(el=>
+   !!document.getElementById(el.getAttribute('aria-describedby'))));
+ assert.equal(covered,true,'An option or group is missing its help');
  await page.locator('#language').selectOption('en');
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
  assert.equal(await page.locator('#togglePhotos').innerText(),'Photo panel');
+ const help=page.locator('.setting-help-row').filter({has:page.locator('label[for="blend"]')}).locator('button');
+ await help.focus();
+ await bubble.waitFor({state:'visible'});
+ assert.match(await bubble.innerText(),/edges are sharp/);
+ await page.keyboard.press('Escape');
+ await bubble.waitFor({state:'hidden'});
+ await help.click();
+ await bubble.waitFor({state:'visible'});
+ await page.keyboard.press('Escape');
+ await page.locator('#helpBtn').click();
+ await page.locator('.issue-debug summary').click();
+ await page.locator('#createIssueDebug').click();
+ const debug=page.locator('#issueDebugText');
+ const report=await debug.inputValue();
+ assert.match(report,/Steps to reproduce/);
+ assert.doesNotMatch(report,/stock-001|data:image/);
+ const payload=JSON.parse(report.split(String.fromCharCode(96).repeat(3)+'json')[1].split(String.fromCharCode(96).repeat(3))[0]);
+ assert.equal(payload.photos.total,n);
+ assert.equal(payload.render.export.width,1200);
+ assert.equal(payload.settings.language,'en');
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText(text){window.testCopiedDebug=text;return Promise.resolve()}}}));
+ await page.locator('#copyIssueDebug').click();
+ await page.waitForFunction(()=>window.testCopiedDebug===document.getElementById('issueDebugText').value);
+ await page.locator('#helpClose').click();
+
  await rememberLayout(page);
  await page.locator('[data-mode="rows"]').click();
  await ready(page,n);
