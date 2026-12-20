@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.7.1
+- Die Oberfläche bleibt im Browserfenster. Leisten und Dialoge scrollen bei Bedarf intern.
+- The interface stays inside the browser viewport, with independent scrolling in panels and dialogs.
+
 ## 2.7.0
 - Geschwungene Fotoübergänge als Standard, gerade Übergänge weiterhin auswählbar. Schutzbereiche laufen mit abgerundeter weicher Maske aus.
 - Curved photo transitions by default, with straight transitions still available. Protection masks now have rounded feathering.

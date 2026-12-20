@@ -149,7 +149,7 @@ async function transitions(page,n){
  assert.equal(result.s.colorMatch,true);
  const preview=await page.locator('#canvas').boundingBox();
  const stage=await page.locator('.stage').boundingBox();
- const expectedWidth=Math.min(stage.width,(1000-148)*result.w/result.h);
+ const expectedWidth=Math.min(stage.width,stage.height*result.w/result.h);
  assert.ok(Math.abs(preview.width-expectedWidth)<3,'Preview did not fill the available space');
  if(n===10||n===50)assert.ok(result.h>result.w);
  else if(n===20)assert.equal(result.w,result.h);
@@ -233,12 +233,36 @@ async function panels(page,n){
  await rememberLayout(page);
  await page.locator('[data-mode="rows"]').click();
  await ready(page,n);
+ // Open every section, then verify scrolling stays inside the panels.
+ await page.locator('#settingsSidebar summary').evaluateAll(summaries=>summaries.forEach(s=>{s.parentElement.open=true}));
+ await page.setViewportSize(n===20||n===30?{width:390,height:740}:{width:1250,height:650});
+ await page.waitForFunction(()=>document.querySelector('#workspace').getBoundingClientRect().bottom<=window.innerHeight+1);
+ const result=await page.evaluate(()=>{
+  const settings=document.querySelector('#settingsSidebar .resizable-panel-body');
+  settings.scrollTop=100;
+  const settingsScrolled=settings.scrollTop>0;
+  settings.scrollTop=0;
+  const photos=document.querySelector('#photoSidebar .resizable-panel-body');
+  photos.scrollTop=100;
+  window.scrollTo(0,100);
+  const root=document.scrollingElement;
+  return {settingsScrolled,photosScrolled:photos.scrollTop>0,top:window.scrollY,contentHeight:root.scrollHeight,viewport:root.clientHeight};
+ });
+ assert.equal(result.settingsScrolled,true,'Settings should scroll inside the panel');
+ assert.equal(result.photosScrolled,true,'Photos should scroll inside their panel');
+ assert.equal(result.top,0,'The page scrolled');
+ assert.ok(result.contentHeight<=result.viewport+1,'The page exceeds the viewport');
+ await page.locator('#helpBtn').click();
+ const dialog=await page.locator('#helpDialog .dialog').boundingBox();
+ assert.ok(dialog.y>=0&&dialog.y+dialog.height<=(n===20||n===30?740:650)+1,'Help dialog exceeds the viewport');
+ await page.locator('#helpClose').click();
  if(n===50){
   const before=await page.locator('#photoSidebar').boundingBox();
   await page.reload();
   const after=await page.locator('#photoSidebar').boundingBox();
   assert.ok(Math.abs(after.width-before.width)<2,'Photo panel width was not restored after reload');
  }
+
 
 }
 async function exportProject(page,n){
