@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.0
+- Im Fixiermodus lassen sich Fotos verschieben und über einen Eckgriff skalieren. Andere Fixierungen bleiben erhalten.
+- Move and resize photos in pin mode without changing the other pinned positions.
+
 ## 2.8.3
 - Die Größe des Hauptbilds lässt sich als Anteil der gesamten Collage einstellen.
 - The main photo can be sized as a share of the entire collage.

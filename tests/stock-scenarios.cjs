@@ -137,8 +137,45 @@ async function favorite(page,n){
  assert.equal(changed,true,'No free photos moved');
  await clickPreviewTile(page,fixed[0]);
  assert.equal(await page.locator('.preview-pin').count(),1);
+ await rememberLayout(page);
  await page.locator('#clearPins').click();
  assert.equal(await page.locator('.preview-pin').count(),0);
+ if(n===10){
+  await ready(page,n);
+  const candidates=(await previewTiles(page)).filter(tile=>tile.w>.13&&tile.h>.13);
+  assert.ok(candidates.length>=2);
+  const [tile,other]=candidates;
+  await clickPreviewTile(page,tile);await clickPreviewTile(page,other);
+  const delta=await page.evaluate(tile=>{
+   const options=[[.035,0],[-.035,0],[0,.035],[0,-.035]];
+   return options.find(([x,y])=>{const r=proposedPin(tile,x,y,'move');return (r.x!==tile.x||r.y!==tile.y)&&canPlacePin(tile.id,r)});
+  },tile);
+  assert.ok(delta,'No test movement available');
+  const box=await page.locator('#canvas').boundingBox();
+  const x=box.x+(tile.x+tile.w/2)*box.width,y=box.y+(tile.y+tile.h/2)*box.height;
+  await rememberLayout(page);
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+delta[0]*box.width,y+delta[1]*box.height,{steps:7});await page.mouse.up();
+  await ready(page,n);
+  const moved=(await previewTiles(page)).find(item=>item.id===tile.id);
+  assert.notDeepEqual([moved.x,moved.y],[tile.x,tile.y]);
+  assert.deepEqual([moved.w,moved.h],[tile.w,tile.h]);
+  const name=await page.evaluate(id=>app.photos.find(p=>p.id===id).name,tile.id);
+  const handle=page.getByRole('button',{name:'Fotogröße ändern: '+name});
+  const grip=await handle.boundingBox();
+  await rememberLayout(page);
+  await page.mouse.move(grip.x+grip.width/2,grip.y+grip.height/2);
+  await page.mouse.down();await page.mouse.move(grip.x+grip.width/2-20,grip.y+grip.height/2-20,{steps:6});await page.mouse.up();
+  await ready(page,n);
+  const end=await previewTiles(page),resized=end.find(item=>item.id===tile.id);
+  assert.ok(resized.w<moved.w&&resized.h<moved.h);
+  assert.deepEqual([resized.x,resized.y],[moved.x,moved.y]);
+  assert.deepEqual(end.find(item=>item.id===other.id),other);
+  await rememberLayout(page);await page.locator('#shuffle').click();await ready(page,n);
+  const again=await previewTiles(page);
+  assert.deepEqual(again.find(item=>item.id===tile.id),resized);
+  assert.deepEqual(again.find(item=>item.id===other.id),other);
+ }
+
 }
 async function protection(page,n){
  await openGroup(page,'analysis');
