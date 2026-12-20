@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.3
+- Favoriten respektieren den Collage-Stil. Die Vorschau nutzt den verfügbaren Platz, und XXL-Exporte behalten 8.000 Pixel Kantenlänge.
+- Favorites respect the layout style. The preview uses the available space, and XXL exports retain their 8,000-pixel long edge.
+
 ## 2.6.2 – 2026-12-20
 - Der Sprachschalter aktualisiert die gesamte Oberfläche. 20 Browser-Szenarien prüfen typische Bedienabläufe mit Stockfotos.
 - The language selector updates the whole interface. Twenty stock-photo browser scenarios exercise common workflows.

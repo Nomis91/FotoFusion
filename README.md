@@ -8,7 +8,7 @@
 
 ## Deutsch
 
-Mosaumio läuft als einzelne HTML-Datei im Browser. Du kannst Motive per KI oder Bildkontrast erkennen lassen, wichtige Bereiche von Hand schützen und die Collage als JPG, PNG oder WebP mit bis zu 24 Megapixeln exportieren.
+Mosaumio läuft als einzelne HTML-Datei im Browser. Du kannst Motive per KI oder Bildkontrast erkennen lassen, wichtige Bereiche von Hand schützen und die Collage als JPG, PNG oder WebP mit bis zu 8.000 Pixeln pro Seite exportieren.
 
 1. [Mosaumio.html](Mosaumio.html) herunterladen und lokal in Chrome oder Edge öffnen.
 2. Fotos hinzufügen, Collage-Stil wählen und bei Bedarf den Motivschutz anpassen.
@@ -22,7 +22,7 @@ Die Fotos werden lokal verarbeitet. Die optionale KI lädt beim ersten Aktiviere
 
 ## English
 
-Mosaumio runs as a single HTML file in your browser. Detect subjects using AI or local contrast, protect important areas by hand, and export your collage as JPG, PNG, or WebP at up to 24 megapixels.
+Mosaumio runs as a single HTML file in your browser. Detect subjects using AI or local contrast, protect important areas by hand, and export your collage as JPG, PNG, or WebP at up to 8,000 pixels per side.
 
 1. Download [Mosaumio.html](Mosaumio.html) and open it locally in Chrome or Edge.
 2. Add photos, choose a collage style, and adjust subject protection as needed.

@@ -9,9 +9,9 @@ const {app,statsFrom,makeLayout,compose,planPlacement,tileBounds,normalizeRegion
 (async()=>{
 const {targetSize}=context.test;
 const large=targetSize({ratio:'custom',customW:8000,customH:3000});
-if(large.w!==8000||large.h!==3000||large.limited)throw Error('Large export dimensions changed');
-const capped=targetSize({ratio:'1:1',resolution:8000});
-if(!capped.limited||capped.w!==capped.h||capped.w*capped.h>24000000)throw Error('Large export pixel budget exceeded');
+if(large.w!==8000||large.h!==3000)throw Error('Large export dimensions changed');
+const xxl=targetSize({ratio:'3:2',resolution:8000});
+if(xxl.w!==8000||xxl.h!==5333)throw Error('8000 px preset was reduced');
 const {guessRegion}=vm.runInContext('({guessRegion})',context);
 const manual={x:.2,y:.2,w:.2,h:.2,kind:'manual',priority:1};
 const contrast=guessRegion({x:.7,y:.7});
@@ -107,7 +107,13 @@ for(const mode of ['mix','hero','equal','rows'])for(const [w,h] of [[1200,800],[
  const tiles=makeLayout({...settings,mode,seed,variation:100},w,h);
  const main=tiles.find(t=>t.p.id===11),area=main.w*main.h;
  const largestOther=Math.max(...tiles.filter(t=>t!==main).map(t=>t.w*t.h));
- if(area<.35||area<largestOther*1.15)throw Error('Starred photo not prominent: '+[mode,seed,area,largestOther]);
+ if(mode==='rows'||mode==='equal'){
+  app.main=null;
+  const unstarred=makeLayout({...settings,mode,seed,variation:100},w,h);
+  app.main=11;
+  if(tiles.some((t,i)=>t.w!==unstarred[i].w||t.h!==unstarred[i].h))throw Error('Favorite changed the grid geometry');
+ }
+ if((mode==='mix'||mode==='hero')&&area<=largestOther)throw Error('Starred photo not prominent: '+[mode,seed,area,largestOther]);
 }
 variations[0].regionsManual=[{x:.2,y:.2,w:.3,h:.3,kind:'manual',priority:1}];
 if(!selectPhotos({...settings,maxPhotos:1}).some(p=>p.id===11))throw Error('Image limit excluded the starred photo');

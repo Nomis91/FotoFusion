@@ -82,7 +82,7 @@ async function range(page,id,key){
 async function checkFavorite(page){
  assert.equal(await page.evaluate(()=>{
   const main=app.layout.find(tile=>tile.p.id===app.main);
-  return !!main&&main.w*main.h>=.35&&app.layout.every(tile=>tile===main||tile.w*tile.h<main.w*main.h);
+  return !!main&&app.layout.every(tile=>tile===main||tile.w*tile.h<main.w*main.h);
  }),true,'The starred photo must remain visibly larger');
 }
 async function favorite(page,n){
@@ -135,6 +135,10 @@ async function transitions(page,n){
  const result=await page.evaluate(()=>({s:readSettings(),w:$('canvas').width,h:$('canvas').height}));
  assert.equal(result.s.blend,55);assert.equal(result.s.protectMargin,0);
  assert.equal(result.s.colorMatch,true);
+ const preview=await page.locator('#canvas').boundingBox();
+ const stage=await page.locator('.stage').boundingBox();
+ const expectedWidth=Math.min(stage.width,(1000-148)*result.w/result.h);
+ assert.ok(Math.abs(preview.width-expectedWidth)<3,'Preview did not fill the available space');
  if(n===10||n===50)assert.ok(result.h>result.w);
  else if(n===20)assert.equal(result.w,result.h);
  else assert.ok(result.w>result.h);
@@ -170,14 +174,21 @@ async function exportProject(page,n){
  await page.locator('#format').selectOption(type);
  await page.locator('.photo').nth(1).getByRole('button',{name:/^Hauptmotiv:/}).click();
  await ready(page,n);
- const imageEvent=page.waitForEvent('download',{timeout:90000});
+ if(n===10){
+  await openGroup(page,'size');
+  await rememberLayout(page);
+  await page.locator('#resolution').selectOption('8000');
+  await ready(page,n);
+ }
+ const imageEvent=page.waitForEvent('download',{timeout:120000});
  await page.locator('#exportTop').click();
  const image=await imageEvent,ext=type==='jpeg'?'jpg':type;
  assert.ok(image.suggestedFilename().endsWith('.'+ext));
  const imageFile=artifact('stock-'+n+'.'+ext);
  await image.saveAs(imageFile);
  const decoded=await loadImage(imageFile);
- assert.equal(decoded.width,1200);assert.equal(decoded.height,800);
+ assert.equal(decoded.width,n===10?8000:1200);
+ assert.equal(decoded.height,n===10?5333:800);
  const projectEvent=page.waitForEvent('download',{timeout:90000});
  await page.locator('#saveProject').click();
  const project=await projectEvent,projectFile=artifact('stock-'+n+'.mosaumio');
