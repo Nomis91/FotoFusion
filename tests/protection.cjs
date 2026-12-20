@@ -5,6 +5,35 @@ const context=vm.createContext({document,window:{addEventListener(){}},console,s
 vm.runInContext(source+'\n;globalThis.test={app,statsFrom,selectPhotos,makeLayout,compose,targetSize,cropFor,tileBounds,weight1,gridLayout,planPlacement,normalizeRegion,activeRegions,detectRegions,annotateRegions};',context);
 const {app,statsFrom,makeLayout,compose,planPlacement,tileBounds,normalizeRegion,activeRegions,detectRegions,selectPhotos}=context.test;
 (async()=>{
+const {targetSize}=context.test;
+const large=targetSize({ratio:'custom',customW:8000,customH:3000});
+if(large.w!==8000||large.h!==3000||large.limited)throw Error('Large export dimensions changed');
+const capped=targetSize({ratio:'1:1',resolution:8000});
+if(!capped.limited||capped.w!==capped.h||capped.w*capped.h>24000000)throw Error('Large export pixel budget exceeded');
+const {guessRegion}=vm.runInContext('({guessRegion})',context);
+const manual={x:.2,y:.2,w:.2,h:.2,kind:'manual',priority:1};
+const contrast=guessRegion({x:.7,y:.7});
+const modePhoto={regionsAuto:[{...manual,kind:'face'}],regionsContrast:[contrast],regionsManual:[]};
+if(activeRegions(modePhoto,{analysisMode:'contrast'})[0]?.kind!=='guess'||activeRegions(modePhoto,{analysisMode:'ai'})[0]?.kind!=='face')throw Error('Analysis modes mixed automatic results');
+if(activeRegions({...modePhoto,regionsManual:[manual]},{analysisMode:'contrast'})[0]?.kind!=='manual')throw Error('Contrast mode lost manual protection');
+
+function solidPhoto(color){
+ const c=createCanvas(8,8),ctx=c.getContext('2d');
+ ctx.fillStyle=color;ctx.fillRect(0,0,8,8);
+ return {file:c.toBuffer('image/png'),name:color,w:8,h:8,focus:{x:.5,y:.5},mean:[0,0,0]};
+}
+const tilesForBlend=[
+ {p:solidPhoto('#f00'),x:0,y:0,w:.25,h:1},
+ {p:solidPhoto('#00f'),x:.25,y:0,w:.75,h:1}
+];
+const blended=await compose(tilesForBlend,240,100,{blend:40,protection:'off'},()=>{},()=>true);
+const seam=blended.getContext('2d').getImageData(59,50,2,1).data;
+if(Math.abs(seam[0]-seam[4])>12||Math.abs(seam[0]-seam[6])>2)throw Error('Unequal tiles produced an asymmetric seam');
+const hard=await compose(tilesForBlend,240,100,{blend:0,protection:'off'},()=>{},()=>true);
+const edge=hard.getContext('2d').getImageData(59,50,2,1).data;
+if(edge[0]!==255||edge[6]!==255)throw Error('Zero blend did not preserve a hard edge');
+console.log('Large export, analysis modes and transition symmetry pass');
+
 const files=fs.readdirSync('test_photos').map(f=>'test_photos/'+f).sort(),photos=[];
 for(const f of files){const im=await loadImage(f),stats=statsFrom(im);photos.push({id:photos.length+1,name:f,file:f,w:im.width,h:im.height,thumb:'',enabled:true,manual:false,focus:stats.focus,auto:stats.focus,mean:stats.mean,quality:stats.quality,regionsAuto:[],regionsManual:[]})}
 const settings={seed:123,mode:'mix',variation:60,blend:40,best:true,maxPhotos:100,protection:'strict',protectMargin:8,useAutoRegions:true,colorMatch:false};

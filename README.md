@@ -5,7 +5,9 @@ Portable Collage-Anwendung als einzelne HTML-Datei. Lokal im aktuellen Chrome od
 Diesen Ordner als Workspace öffnen. `npm install` installiert nur die Entwicklungsabhängigkeit für Canvas-Tests, nicht für die Anwendung. `npm test` erzeugt synthetische Testbilder und prüft Platzierung, Schutzmasken, simulierte KI-Ausgaben sowie Pack & Go.
 
 ## Aktueller Stand
-2.2: Mehrstufige Gesichtssuche, konfigurierbare Motivprioritäten, manuelle Prio 1, Randverstärkung, Vermeidung von Doppelbildern. Echte Modellgenauigkeit auf Originalfotos ist noch nicht geprüft.
+Die Oberflächensprache lässt sich oben zwischen Deutsch und Englisch umschalten.
+Beide Seitenleisten lassen sich in der Werkzeugleiste ein- und ausblenden. Die Einstellungsgruppen sind einzeln aufklappbar.
 
-## Nächster Codex-Auftrag
-Übernimm dieses Projekt 2.2. Lies AGENTS.md. Entwickle gezielt eine robuste Version 2.3: prüfe Motivprioritäten insbesondere bei mehreren Prio-1-Motiven und bei starken Überblendungen, verbessere konkret gefundene Schwächen und ergänze Regressionstests. Erhalte sämtliche Funktionen, Einzel-HTML, Hilfe und Offline-Pack & Go. Aktualisiere die Version und CHANGELOG.md, führe npm test aus. Keine Veröffentlichung ohne ausdrücklichen Auftrag.
+FotoFusion bietet einen KI-Modus und einen Kontrastmodus für die automatische Motivwahl. Die Fotoleiste lässt sich links, unten, rechts oder oben platzieren. Der Bildexport unterstützt bis zu 8.000 Pixel Kantenlänge bei höchstens 24 Megapixeln.
+
+Manuelle Motivmarkierungen stehen in beiden Modi zur Verfügung. Die KI-Erkennung wurde mit simulierten Ausgaben getestet.

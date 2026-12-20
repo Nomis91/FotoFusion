@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.48 system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--accent);background:#2b3542}button:disabled{opacity:.42;cursor:not-allowed}button.primary{background:#a6d9fc;color:#102334;border-color:#a6d9fc;font-weight:700}button.primary:hover{background:#d1ebfd}button.small{font-size:12px;padding:5px 8px}button.on{border-color:var(--accent);color:var(--accent)}button.danger:hover{border-color:#e88484;color:#ffb5b5}input[type=range]{width:100%;accent-color:var(--accent)}input[type=number]{background:#14191f;border:1px solid var(--line);border-radius:7px;padding:7px;width:100%;min-width:0}input[type=checkbox]{accent-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .top{display:flex;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid var(--line);padding:12px 20px;background:#1a1e24;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;letter-spacing:-.7px}.brandmark{width:32px;height:32px;position:relative;display:grid;place-items:center}.brandmark:before,.brandmark:after{content:'';position:absolute;width:22px;height:16px;border:2px solid #a6d9fc;border-radius:4px;transform:rotate(-18deg);background:#315c7b;left:1px;top:3px}.brandmark:after{transform:rotate(15deg);background:#79b9dd;left:8px;top:13px;border-color:#d0f0ff;opacity:.85}
-.top .spacer{flex:1}.top .actions{display:flex;gap:7px;flex-wrap:wrap}.work{display:grid;grid-template-columns:270px minmax(320px,1fr) 300px;min-height:calc(100vh - 65px)}.sidebar{background:var(--panel);padding:16px;min-width:0}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}h2{font-size:15px;margin:0 0 12px;letter-spacing:-.1px}.sub{color:var(--muted);font-size:12px}.photo-tools{display:flex;gap:7px;flex-wrap:wrap}.drop{border:1px dashed #68798c;background:#1e2833;border-radius:11px;text-align:center;padding:18px 9px;margin:13px 0;cursor:pointer;transition:background .15s}.drop.active,.drop:hover{background:#253e53;border-color:var(--accent)}.drop strong{display:block;color:#bce4ff}.drop .plus{font-size:29px;font-weight:300;color:#a6d9fc;line-height:1}.photo-summary{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px}.photo-list{display:flex;flex-direction:column;gap:7px;max-height:calc(100vh - 250px);overflow:auto;padding-right:2px}.photo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:9px;padding:7px;border:1px solid var(--line);border-radius:9px;background:#202630}.photo.off{opacity:.48}.photo.main{border-color:#98d2ff}.photo img{width:56px;height:46px;object-fit:cover;border-radius:5px;cursor:crosshair;background:#111}.photo .name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:650}.photo .details{font-size:10px;color:var(--muted)}.mini-actions{display:flex;gap:4px;align-items:center;margin-top:3px}.mini-actions button{padding:2px 6px;font-size:11px;line-height:1.6;border-radius:5px}.mini-actions label{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}.mini-actions .remove{margin-left:auto}.middle{min-width:0;background:#111419;display:flex;flex-direction:column;min-height:650px}.toolbar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:#1b2027;flex-wrap:wrap}.toolbar .spacer{flex:1}.view{flex:1;display:grid;place-items:center;min-height:410px;padding:24px;position:relative;background-image:radial-gradient(#303641 0.8px,transparent 0.8px);background-size:18px 18px;overflow:auto}.preview-wrap{width:100%;max-width:1450px;display:grid;justify-items:center;align-content:center;gap:12px}.stage{position:relative;display:grid;place-items:center;width:100%;max-width:100%;min-height:280px}.stage canvas{display:block;max-width:100%;max-height:min(67vh,1000px);width:auto;height:auto;box-shadow:0 14px 40px #0009;border:1px solid #5b6673;background:#101217;object-fit:contain;cursor:zoom-in}.stage canvas[hidden]{display:none}.empty{text-align:center;max-width:440px;padding:25px 20px;color:var(--muted)}.empty h1{color:var(--text);font-size:24px;margin:20px 0 8px;letter-spacing:-.7px}.empty button{margin-top:11px}.empty-art{width:172px;height:104px;position:relative;margin:0 auto}.empty-art span{position:absolute;width:98px;height:77px;border:2px solid #b5c8da;border-radius:8px;background:linear-gradient(155deg,#52697d,#263746);left:0;top:7px;transform:rotate(-13deg);box-shadow:0 5px 16px #0005}.empty-art span:nth-child(2){left:36px;top:18px;transform:rotate(7deg);background:linear-gradient(155deg,#6e8ca2,#314658)}.empty-art span:nth-child(3){left:70px;top:4px;transform:rotate(15deg);background:linear-gradient(155deg,#87b1bc,#415c75)}.empty-art span:before{content:'';position:absolute;inset:auto 10px 10px;height:38px;clip-path:polygon(0 100%,30% 20%,49% 60%,67% 0,100% 100%);background:#c2d7e5a0}.statusbar{min-height:46px;background:#1b2027;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;color:var(--muted);font-size:12px}.progress{height:3px;background:#25323f;display:none}.progress.show{display:block}.progress div{height:100%;background:#a6d9fc;width:0;transition:width .12s}.group{border-bottom:1px solid var(--line);padding:0 0 17px;margin:0 0 17px}.group:last-child{border-bottom:0}.group h2{margin-bottom:13px}.field{margin:11px 0}.field label,.field-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#c5cfdb;gap:7px;margin:0 0 6px}.field select{width:100%}.field output{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mode{display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 5px;font-size:12px}.mode.active{border-color:var(--accent);background:#25394b;color:#dbf0ff}.layout-icon{width:42px;height:27px;display:grid;gap:2px;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}.layout-icon i{display:block;background:currentColor;opacity:.65;border-radius:2px}.layout-icon.mix i:nth-child(1){grid-column:span 2}.layout-icon.hero i:nth-child(1){grid-column:span 2;grid-row:span 2}.layout-icon.equal{grid-template-columns:1fr 1fr 1fr}.layout-icon.rows{grid-template-columns:1fr 1fr}.right label.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#c5cfdb;margin:10px 0}.right .wide{width:100%;margin-top:6px}.tip{font-size:11px;color:var(--muted);line-height:1.5}.alert{color:var(--warn);font-size:12px;min-height:16px}.overlay{position:fixed;inset:0;background:#000b;z-index:100;display:grid;place-items:center;padding:14px}.overlay[hidden]{display:none}.dialog{width:min(650px,100%);max-height:94vh;overflow:auto;border:1px solid #576373;border-radius:14px;background:#20262e;box-shadow:0 24px 80px #000b;padding:20px}.dialog-top{display:flex;gap:15px;align-items:center;justify-content:space-between}.dialog-top h2{margin:0;font-size:17px}.focus-frame{position:relative;margin:15px auto;display:flex;justify-content:center;align-items:center;max-height:62vh}.focus-frame img{display:block;max-width:100%;max-height:62vh;object-fit:contain;cursor:crosshair}.focus-frame .target{pointer-events:none;position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border:2px solid #fff;box-shadow:0 0 0 2px #1c6fa9,0 0 10px #000;border-radius:50%;background:#72bcff44}.dialog .buttons{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.zoom-view{width:min(97vw,1600px);height:auto;max-height:95vh;overflow:auto;background:#111;padding:14px}.zoom-view img{display:block;margin:auto;max-width:100%;max-height:84vh;object-fit:contain}.zoom-view button{margin-bottom:10px}.hidden{display:none!important}.sr{position:absolute;left:-10000px}
+.top .spacer{flex:1}.top .actions{display:flex;gap:7px;flex-wrap:wrap}.work{display:grid;grid-template-columns:270px minmax(320px,1fr) 300px;min-height:calc(100vh - 65px)}.sidebar{background:var(--panel);padding:16px;min-width:0}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}h2{font-size:15px;margin:0 0 12px;letter-spacing:-.1px}.sub{color:var(--muted);font-size:12px}.photo-tools{display:flex;gap:7px;flex-wrap:wrap}.drop{border:1px dashed #68798c;background:#1e2833;border-radius:11px;text-align:center;padding:18px 9px;margin:13px 0;cursor:pointer;transition:background .15s}.drop.active,.drop:hover{background:#253e53;border-color:var(--accent)}.drop strong{display:block;color:#bce4ff}.drop .plus{font-size:29px;font-weight:300;color:#a6d9fc;line-height:1}.photo-summary{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px}.photo-list{display:flex;flex-direction:column;gap:7px;max-height:calc(100vh - 250px);overflow:auto;padding-right:2px}.photo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:9px;padding:7px;border:1px solid var(--line);border-radius:9px;background:#202630}.photo.off{opacity:.48}.photo.main{border-color:#98d2ff}.photo img{width:56px;height:46px;object-fit:cover;border-radius:5px;cursor:crosshair;background:#111}.photo .name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:650}.photo .details{font-size:10px;color:var(--muted)}.mini-actions{display:flex;gap:4px;align-items:center;margin-top:3px}.mini-actions button{padding:2px 6px;font-size:11px;line-height:1.6;border-radius:5px}.mini-actions label{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}.mini-actions .remove{margin-left:auto}.middle{min-width:0;background:#111419;display:flex;flex-direction:column;min-height:650px}.toolbar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:#1b2027;flex-wrap:wrap}.toolbar .spacer{flex:1}.view{flex:1;display:grid;place-items:center;min-height:410px;padding:24px;position:relative;background-image:radial-gradient(#303641 0.8px,transparent 0.8px);background-size:18px 18px;overflow:auto}.preview-wrap{width:100%;max-width:1450px;display:grid;justify-items:center;align-content:center;gap:12px}.stage{position:relative;display:grid;place-items:center;width:100%;max-width:100%;min-height:280px}.stage canvas{display:block;max-width:100%;max-height:min(67vh,1000px);width:auto;height:auto;box-shadow:0 14px 40px #0009;border:1px solid #5b6673;background:#101217;object-fit:contain;cursor:zoom-in}.stage canvas[hidden]{display:none}.empty{text-align:center;max-width:440px;padding:25px 20px;color:var(--muted)}.empty h1{color:var(--text);font-size:24px;margin:20px 0 8px;letter-spacing:-.7px}.empty button{margin-top:11px}.empty-art{width:172px;height:104px;position:relative;margin:0 auto}.empty-art span{position:absolute;width:98px;height:77px;border:2px solid #b5c8da;border-radius:8px;background:linear-gradient(155deg,#52697d,#263746);left:0;top:7px;transform:rotate(-13deg);box-shadow:0 5px 16px #0005}.empty-art span:nth-child(2){left:36px;top:18px;transform:rotate(7deg);background:linear-gradient(155deg,#6e8ca2,#314658)}.empty-art span:nth-child(3){left:70px;top:4px;transform:rotate(15deg);background:linear-gradient(155deg,#87b1bc,#415c75)}.empty-art span:before{content:'';position:absolute;inset:auto 10px 10px;height:38px;clip-path:polygon(0 100%,30% 20%,49% 60%,67% 0,100% 100%);background:#c2d7e5a0}.statusbar{min-height:46px;background:#1b2027;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;color:var(--muted);font-size:12px}.progress{height:3px;background:#25323f;display:none}.progress.show{display:block}.progress div{height:100%;background:#a6d9fc;width:0;transition:width .12s}.field{margin:11px 0}.field label,.field-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#c5cfdb;gap:7px;margin:0 0 6px}.field select{width:100%}.field output{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mode{display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 5px;font-size:12px}.mode.active{border-color:var(--accent);background:#25394b;color:#dbf0ff}.layout-icon{width:42px;height:27px;display:grid;gap:2px;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}.layout-icon i{display:block;background:currentColor;opacity:.65;border-radius:2px}.layout-icon.mix i:nth-child(1){grid-column:span 2}.layout-icon.hero i:nth-child(1){grid-column:span 2;grid-row:span 2}.layout-icon.equal{grid-template-columns:1fr 1fr 1fr}.layout-icon.rows{grid-template-columns:1fr 1fr}.right label.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#c5cfdb;margin:10px 0}.right .wide{width:100%;margin-top:6px}.tip{font-size:11px;color:var(--muted);line-height:1.5}.alert{color:var(--warn);font-size:12px;min-height:16px}.overlay{position:fixed;inset:0;background:#000b;z-index:100;display:grid;place-items:center;padding:14px}.overlay[hidden]{display:none}.dialog{width:min(650px,100%);max-height:94vh;overflow:auto;border:1px solid #576373;border-radius:14px;background:#20262e;box-shadow:0 24px 80px #000b;padding:20px}.dialog-top{display:flex;gap:15px;align-items:center;justify-content:space-between}.dialog-top h2{margin:0;font-size:17px}.focus-frame{position:relative;margin:15px auto;display:flex;justify-content:center;align-items:center;max-height:62vh}.focus-frame img{display:block;max-width:100%;max-height:62vh;object-fit:contain;cursor:crosshair}.focus-frame .target{pointer-events:none;position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border:2px solid #fff;box-shadow:0 0 0 2px #1c6fa9,0 0 10px #000;border-radius:50%;background:#72bcff44}.dialog .buttons{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.zoom-view{width:min(97vw,1600px);height:auto;max-height:95vh;overflow:auto;background:#111;padding:14px}.zoom-view img{display:block;margin:auto;max-width:100%;max-height:84vh;object-fit:contain}.zoom-view button{margin-bottom:10px}.hidden{display:none!important}.sr{position:absolute;left:-10000px}
 @media(max-width:1050px){.work{grid-template-columns:226px minmax(270px,1fr) 255px}.sidebar{padding:13px}.view{padding:16px}.top{padding:10px 13px}.mode-grid{gap:5px}.middle{min-height:580px}}@media(max-width:800px){.work{grid-template-columns:1fr 1fr}.middle{grid-row:1;grid-column:1/-1;min-height:430px}.left,.right{border-top:1px solid var(--line);border-right:0;border-left:0}.right{border-left:1px solid var(--line)}.photo-list{max-height:480px}.view{min-height:320px;padding:12px}.stage canvas{max-height:58vh}.top .spacer{display:none}.top{gap:9px}.top .actions{margin-left:auto}.toolbar{padding:10px}.stage{min-height:230px}}@media(max-width:490px){.work{grid-template-columns:1fr}.middle{grid-column:1}.right{border-left:0}.left{order:1}.right{order:2}.photo-list{max-height:350px}.top .actions{width:100%;margin:0}.top .actions button{flex:1}.statusbar{font-size:11px}.sidebar{padding:13px}.view{min-height:260px}.toolbar .spacer{display:none}.toolbar button{flex:1}.empty h1{font-size:20px}.empty-art{transform:scale(.8);margin-bottom:-10px}}
 
 .version{font-size:12px;color:#a6afbe;font-weight:600;letter-spacing:0;margin-left:2px}.batch-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}.batch-tools button{font-size:11px;padding:5px 6px}.filter-tools{display:flex;flex-direction:column;gap:6px;margin:8px 0 11px}.filter-tools input{width:100%;border:1px solid var(--line);border-radius:8px;background:#14191f;padding:8px;font-size:12px}.filter-tools select{font-size:12px;width:100%;padding:7px}.photo .details{line-height:1.55}.photo .details.marked{color:#8edfc3}.mini-actions{flex-wrap:wrap}.mini-actions button{white-space:nowrap}.mini-actions label{white-space:nowrap}.region-dialog{width:min(920px,100%)}.focus-frame{max-height:56vh;user-select:none;-webkit-user-select:none;touch-action:none}.focus-frame img{max-height:56vh;user-select:none;-webkit-user-drag:none;touch-action:none}.region-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}.region-box{position:absolute;border:2px solid #79d4ff;background:#49a9d318;box-shadow:0 0 0 1px #0006;pointer-events:none}.region-box.manual{border-color:#79ebbd;background:#56c69520}.region-box.guess{border-color:#ffca76;border-style:dashed;background:#ffd18a0c}.region-box.drawing{border-color:white;border-style:dashed}.region-box span{position:absolute;left:0;top:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:650;color:#101a24;background:#a4dcff;padding:1px 5px}.region-box.manual span{background:#94efcd}.region-box.guess span{background:#ffd28a}.region-tools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.region-tools button{font-size:12px}.region-list{display:flex;flex-wrap:wrap;gap:6px;max-height:112px;overflow:auto;margin:8px 0 13px}.region-chip{display:flex;align-items:center;gap:5px;border:1px solid #638299;border-radius:6px;padding:3px 4px 3px 7px;font-size:11px;background:#243744;color:#c5e8ff}.region-chip.manual{border-color:#5bb394;background:#203d37;color:#b9f5d9}.region-chip.guess{border-color:#b99761;background:#3c3425;color:#ffddaa}.region-chip button{padding:1px 5px;font-size:12px;line-height:1.3}.region-dialog .buttons{justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}.region-dialog .buttons>div{display:flex;flex-wrap:wrap;gap:6px}.region-note{font-size:12px;color:var(--muted);margin:7px 0}.model-status{font-size:11px;line-height:1.45;color:var(--muted);margin:7px 0}.model-status.ready{color:#9fe4c3}.model-status.error{color:var(--warn)}.legend{display:flex;flex-wrap:wrap;gap:9px;font-size:11px;color:var(--muted);margin:7px 0}.legend b{font-weight:500;display:flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border:2px solid #79d4ff;border-radius:2px}.legend .manual i{border-color:#79ebbd}.legend .guess i{border-color:#ffca76;border-style:dashed}.photo-list{max-height:calc(100vh - 350px)}@media(max-width:800px){.photo-list{max-height:450px}}@media(max-width:490px){.photo-list{max-height:330px}.region-dialog{padding:12px}.region-dialog .buttons>div{width:100%}.region-dialog .buttons>div button{flex:1}.focus-frame{max-height:44vh}.focus-frame img{max-height:44vh}}
@@ -16,16 +16,62 @@ button,input,select{font:inherit;color:inherit}button,select{border:1px solid va
 .help-dialog{width:min(940px,100%);max-height:92vh}.help-body{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(220px,.7fr);gap:18px;margin-top:12px}.help-body h3{margin:12px 0 7px;font-size:14px}.help-body details{border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#1a222b;padding:9px 11px}.help-body summary{cursor:pointer;font-weight:650;font-size:13px}.help-body details p,.help-body li{font-size:12px;color:#c5cfdb;line-height:1.55}.help-search{border:1px solid var(--line);border-radius:8px;background:#14191f;padding:9px;color:var(--text);width:100%;margin-bottom:7px}.diag-box{border:1px solid var(--line);border-radius:10px;padding:12px;background:#1a222b}.diag-box dl{margin:0;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.diag-box dt{color:var(--muted)}.diag-box dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}.diag-box pre{max-height:220px;white-space:pre-wrap;overflow:auto;background:#11171d;padding:8px;font-size:11px;border-radius:6px;color:#b9d1e6}.pack-summary{border:1px solid var(--line);border-radius:9px;background:#18222c;padding:12px;margin:12px 0;font-size:13px}.pack-status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:12px}.pack-status.error{color:var(--warn)}.pack-check{display:flex;gap:8px;align-items:flex-start;margin:12px 0}.pack-progress{height:6px;border-radius:6px;background:#11171d;overflow:hidden}.pack-progress>div{height:100%;background:#a6d9fc;transition:width .2s;width:0%}.offline-indicator{color:#9fe4c3;font-size:11px;font-weight:500}.help-body button{margin:6px 3px 0 0}@media(max-width:650px){.help-body{grid-template-columns:1fr}.help-dialog{padding:12px}}
 
 .prio-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.prio-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#c5cfdb}.prio-grid select{width:100%;font-size:12px;padding:7px}.prio-help{color:var(--muted);font-size:11px;line-height:1.45}.region-box.p1{border-color:#ffbe72!important;border-width:3px;background:#ffb36b25}.region-box.p1 span{background:#ffbe72!important;color:#221605}.region-chip.p1{border-color:#ffbe72;background:#4a3421;color:#ffe4c1}.region-tools button.p1-active{background:#ffbe72;color:#28180c;border-color:#ffc988;font-weight:700}.prio-mode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.prio-mode .sub{font-size:11px}.photo .details .p1-text{color:#ffbe72;font-weight:700}
+/* Reclaim the space from hidden sidebars in every dock position. */
+.work{--photos-width:270px;--settings-width:300px;grid-template-columns:var(--photos-width) minmax(0,1fr) var(--settings-width);grid-template-areas:"photos preview settings"}
+.work>.left{grid-area:photos;order:0}
+.work>.middle{grid-area:preview}
+.work>.right{grid-area:settings;order:0}
+.work>.sidebar[hidden]{display:none}
+.work[data-photos="right"]{grid-template-columns:var(--settings-width) minmax(0,1fr) var(--photos-width);grid-template-areas:"settings preview photos"}
+.work[data-photos="right"]>.left{border-right:0;border-left:1px solid var(--line)}
+.work[data-photos="right"]>.right{border-left:0;border-right:1px solid var(--line)}
+.work:is([data-photos="top"],[data-photos="bottom"]){grid-template-columns:minmax(0,1fr) var(--settings-width);grid-template-rows:auto 1fr}
+.work[data-photos="top"]{grid-template-areas:"photos photos" "preview settings"}
+.work[data-photos="bottom"]{grid-template-areas:"preview settings" "photos photos";grid-template-rows:1fr auto}
+.work:is([data-photos="top"],[data-photos="bottom"])>.left{border:0;border-block:1px solid var(--line)}
+.work:is([data-photos="top"],[data-photos="bottom"]) .photo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));max-height:230px}
+.photo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.photo-heading h2{margin:0}
+.panel-toggles{display:flex;gap:6px;flex-wrap:wrap}
+.panel-toggles button[aria-expanded="true"]{border-color:var(--accent)}
+.settings-group{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;padding:0 10px}
+.settings-group summary{padding:10px 0;cursor:pointer;font-size:13px;font-weight:650}
+.settings-group[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.settings-group[open]{padding-bottom:10px}
+@media(max-width:1050px){.work{--photos-width:226px;--settings-width:255px}}
+@media(max-width:800px){
+ .work:not([data-photos="right"]){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"preview preview" "photos settings"}
+ .work[data-photos="top"]{grid-template-areas:"photos photos" "preview preview" "settings settings";grid-template-rows:auto 1fr auto}
+ .work[data-photos="bottom"]{grid-template-areas:"preview preview" "settings settings" "photos photos";grid-template-rows:1fr auto auto}
+ .work[data-photos="right"]{--photos-width:minmax(0,36%);grid-template-columns:minmax(0,1fr) var(--photos-width);grid-template-areas:"preview photos" "settings photos"}
+}
+@media(max-width:490px){
+ .work:not([data-photos="right"]){grid-template-columns:minmax(0,1fr);grid-template-areas:"preview" "photos" "settings"}
+ .work[data-photos="top"]{grid-template-areas:"photos" "preview" "settings"}
+ .work[data-photos="bottom"]{grid-template-areas:"preview" "settings" "photos"}
+ .work[data-photos="right"] .photo-heading{flex-wrap:wrap}
+ .work[data-photos="right"] .photo,.work[data-photos="right"] :is(.batch-tools,.filter-tools){grid-template-columns:minmax(0,1fr)}
+}
+.work:has(>.left[hidden]){grid-template-columns:minmax(0,1fr) var(--settings-width);grid-template-areas:"preview settings";grid-template-rows:auto}
+.work:has(>.right[hidden]){grid-template-columns:var(--photos-width) minmax(0,1fr);grid-template-areas:"photos preview";grid-template-rows:auto}
+.work[data-photos="right"]:has(>.right[hidden]){grid-template-columns:minmax(0,1fr) var(--photos-width);grid-template-areas:"preview photos"}
+.work[data-photos="top"]:has(>.right[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"photos" "preview";grid-template-rows:auto 1fr}
+.work[data-photos="bottom"]:has(>.right[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"preview" "photos";grid-template-rows:1fr auto}
+@media(max-width:800px){
+ .work:has(>.left[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"preview" "settings"}
+ .work:has(>.right[hidden]):not([data-photos="right"],[data-photos="top"],[data-photos="bottom"]){grid-template-columns:minmax(0,1fr);grid-template-areas:"preview" "photos"}
+}
+.work:has(>.left[hidden]):has(>.right[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"preview";grid-template-rows:auto}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><div class="brandmark" aria-hidden="true"></div>FotoFusion <span class="version">2.2</span></div><div class="spacer"></div>
-  <div class="actions"><button id="helpBtn" title="Anleitung, Diagnose und Fehlerbehebung">? Hilfe</button><button id="packBtn" title="Portable Offline-ZIP erstellen">Pack &amp; Go</button><button id="openProject">Projekt öffnen</button><button id="saveProject" disabled>Projekt speichern</button><button id="exportTop" class="primary" disabled>Bild exportieren</button></div>
+  <div class="brand"><div class="brandmark" aria-hidden="true"></div>FotoFusion <span class="version">2.4</span></div><div class="spacer"></div>
+  <div class="actions"><select id="language" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select><button id="helpBtn" title="Anleitung, Diagnose und Fehlerbehebung">? Hilfe</button><button id="packBtn" title="Portable Offline-ZIP erstellen">Pack &amp; Go</button><button id="openProject">Projekt öffnen</button><button id="saveProject" disabled>Projekt speichern</button><button id="exportTop" class="primary" disabled>Bild exportieren</button></div>
 </header>
-<main class="work">
-<aside class="sidebar left">
-  <h2>Fotos</h2>
+<main class="work" id="workspace">
+<aside class="sidebar left" id="photoSidebar" aria-label="Fotoleiste">
+  <div class="photo-heading"><h2>Fotos</h2><select id="photoDock" aria-label="Position der Fotoleiste"><option value="left">Links</option><option value="bottom">Unten</option><option value="right">Rechts</option><option value="top">Oben</option></select></div>
   <div class="photo-tools"><button id="addFiles">Fotos hinzufügen</button><button id="addFolder" title="Einen Ordner mit Bildern auswählen">Ordner</button></div>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Fotos auswählen oder hierher ziehen"><div class="plus">+</div><strong>Fotos hierher ziehen</strong><span class="sub">JPG, PNG, WebP, AVIF …</span></div>
   <label class="check" style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)"><input id="skipDuplicates" type="checkbox" checked> Doppelte Dateien überspringen</label><div id="importNote" class="tip" role="status"></div><div class="photo-summary"><span id="photoCount" class="sub">Keine Fotos</span><button class="small danger" id="clear" disabled>Alle entfernen</button></div>
@@ -38,7 +84,7 @@ button,input,select{font:inherit;color:inherit}button,select{border:1px solid va
   <input id="project" type="file" accept=".json,.fotofusion,application/json" hidden>
 </aside>
 <section class="middle">
-  <div class="toolbar"><button id="shuffle" disabled>↻ Neu mischen</button><button id="autoFocus" disabled>Motive analysieren</button><div class="spacer"></div><span class="sub" id="usedCount">0 Fotos verwendet</span><button id="editPreview" disabled title="Ein Foto direkt in der Collage anklicken und bearbeiten">Motiv anklicken</button><button id="zoom" disabled>Vollbild-Vorschau</button></div>
+  <div class="toolbar"><div class="panel-toggles"><button id="togglePhotos" aria-controls="photoSidebar" aria-expanded="true">Fotoleiste</button><button id="toggleSettings" aria-controls="settingsSidebar" aria-expanded="true">Einstellungen</button></div><button id="shuffle" disabled>↻ Neu mischen</button><button id="autoFocus" disabled>Motive analysieren</button><div class="spacer"></div><button id="stopScan" class="danger" hidden>Analyse stoppen</button><span class="sub" id="usedCount">0 Fotos verwendet</span><button id="editPreview" disabled title="Ein Foto direkt in der Collage anklicken und bearbeiten">Motiv anklicken</button><button id="zoom" disabled>Vollbild-Vorschau</button></div>
   <div class="progress" id="progress"><div id="bar"></div></div>
   <div class="view" id="view">
     <div class="preview-wrap"><div class="stage">
@@ -48,8 +94,8 @@ button,input,select{font:inherit;color:inherit}button,select{border:1px solid va
   </div>
   <div class="statusbar"><span id="status" role="status" aria-live="polite">Bereit. Fotos hinzufügen, um zu beginnen.</span><span>Lokale Bildverarbeitung</span></div>
 </section>
-<aside class="sidebar right">
-  <div class="group"><h2>Collage-Stil</h2>
+<aside class="sidebar right" id="settingsSidebar" aria-label="Einstellungen">
+  <details class="settings-group" data-settings-group="layout" open><summary>Collage-Stil</summary>
     <div class="mode-grid" id="modes">
       <button class="mode active" data-mode="mix"><span class="layout-icon mix"><i></i><i></i><i></i><i></i><i></i></span>Automatisch</button>
       <button class="mode" data-mode="hero"><span class="layout-icon hero"><i></i><i></i><i></i></span>Hauptmotiv</button>
@@ -62,34 +108,38 @@ button,input,select{font:inherit;color:inherit}button,select{border:1px solid va
     <label class="check"><input id="best" type="checkbox" checked> Vielfältige, scharfe Fotos bevorzugen</label>
     <label class="check"><input id="colorMatch" type="checkbox"> Farben sanft angleichen</label>
     <div class="tip">Die Übergänge werden pro Bild weich gewichtet. Auf 0 % erhältst du eine Collage mit klaren Kanten.</div>
-  </div>
-  <div class="group"><h2>Motivschutz</h2>
+  </details>
+  <details class="settings-group" data-settings-group="analysis"><summary>Motivanalyse</summary>
+    <div class="field"><label for="analysisMode">Motivanalyse</label><select id="analysisMode"><option value="ai">KI-Modus</option><option value="contrast">Kontrastmodus</option></select></div><div id="contrastStatus" class="tip" hidden>Motivschätzung anhand des lokalen Bildkontrasts. Manuelle Markierungen haben Vorrang.</div><div class="field"><label for="faceScan">Gesichtserkennung</label><select id="faceScan"><option value="fast">Schnell – gesamtes Foto</option><option value="person" selected>Erweitert – zusätzlich Personenausschnitte</option><option value="intensive">Intensiv – zusätzlich überlappende Bildteile</option></select></div>
+    <label class="check"><input id="headFallback" type="checkbox" checked> Kopfbereich schützen, wenn Gesicht nicht erkannt</label>
+    <div class="field"><label for="scanScope">Analyseumfang</label><select id="scanScope"><option value="all">Alle Fotos</option><option value="enabled">Nur ausgewählte</option><option value="filtered">Aktuell gefilterte Fotos</option></select></div><button id="loadAI" class="wide">KI-Personen &amp; Tiere aktivieren</button>
+    <div id="aiStatus" class="model-status">Offline: verfügbare Browser-Gesichtserkennung und Kontrastanalyse. Für gezielte Tier-/Objekterkennung KI-Modelle einmal in dieser Sitzung laden (Internet nötig).</div>
+  </details>
+  <details class="settings-group" data-settings-group="protection"><summary>Motivschutz und Zuschnitt</summary>
     <div class="field"><label for="protection">Zuschnitt und Motivschutz</label><select id="protection"><option value="strict" selected>Vollständig erhalten (empfohlen)</option><option value="prefer">Motive bevorzugen</option><option value="off">Freier Zuschnitt</option></select></div>
     <label class="check"><input id="useAutoRegions" type="checkbox" checked> Automatisch gefundene Bereiche schützen</label>
     <label class="check"><input id="showRegions" type="checkbox"> Schutzbereiche in Vorschau anzeigen</label>
-    <div class="field"><label for="faceScan">Gesichtserkennung</label><select id="faceScan"><option value="fast">Schnell – gesamtes Foto</option><option value="person" selected>Erweitert – zusätzlich Personenausschnitte</option><option value="intensive">Intensiv – zusätzlich überlappende Bildteile</option></select></div>
-    <label class="check"><input id="headFallback" type="checkbox" checked> Kopfbereich schützen, wenn Gesicht nicht erkannt</label>
-    <h2 style="margin-top:15px;margin-bottom:5px">Motiv-Prioritäten</h2><div class="prio-help">P1/P2 sind auch im bevorzugten Zuschnitt vollständig geschützt. Manuell P1 hat absoluten Vorrang. „Aus“ schließt die Kategorie vom Schutz aus.</div>
-    <div class="prio-grid"><label for="prioFace">Gesichter / Köpfe<select id="prioFace"><option value="1" selected>P1 – Sehr hoch</option><option value="2">P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioPerson">Personen<select id="prioPerson"><option value="1">P1 – Sehr hoch</option><option value="2" selected>P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioAnimal">Tiere<select id="prioAnimal"><option value="1">P1 – Sehr hoch</option><option value="2" selected>P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioObject">Objekte<select id="prioObject"><option value="1">P1 – Sehr hoch</option><option value="2">P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4" selected>P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioGuess">Kontrast-Schätzung<select id="prioGuess"><option value="1">P1 – Sehr hoch</option><option value="2">P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5" selected>P5 – Gering</option><option value="0">Aus</option></select></label></div>
     <div class="field"><label for="subjectPad">Motiv-Randverstärkung <output id="subjectPadValue">15 %</output></label><input id="subjectPad" type="range" min="0" max="40" value="15" step="1"></div>
-    <label class="check"><input id="avoidGhosts" type="checkbox" checked> Keine Motiv-Doppelbilder im Füllhintergrund</label>
     <div class="field"><label for="protectMargin">Sicherheitsrand <output id="marginValue">8 %</output></label><input id="protectMargin" type="range" min="0" max="25" value="8" step="1"></div>
-    <div class="field"><label for="scanScope">Analyseumfang</label><select id="scanScope"><option value="all">Alle Fotos</option><option value="enabled">Nur ausgewählte</option><option value="filtered">Aktuell gefilterte Fotos</option></select></div><button id="stopScan" class="wide danger" hidden>Analyse stoppen</button><button id="loadAI" class="wide">KI-Personen &amp; Tiere aktivieren</button>
-    <div id="aiStatus" class="model-status">Offline: verfügbare Browser-Gesichtserkennung und Kontrastanalyse. Für gezielte Tier-/Objekterkennung KI-Modelle einmal in dieser Sitzung laden (Internet nötig).</div>
+    <label class="check"><input id="avoidGhosts" type="checkbox" checked> Keine Motiv-Doppelbilder im Füllhintergrund</label>
     <div class="field"><label for="fillMode">Hintergrund bei Motiverhalt</label><select id="fillMode"><option value="blur">Unscharfes Foto</option><option value="color">Passende Farbe</option><option value="dark">Dunkel</option></select></div><div class="tip">Manuelle Bereiche werden vorrangig geschützt. Bei Bedarf wird das Foto verkleinert und freie Fläche passend gefüllt (standardmäßig ohne Motiv-Doppelbilder). Schutzrahmen erscheinen nicht im Export.</div>
-  </div>
-  <div class="group"><h2>Format</h2>
+  </details>
+  <details class="settings-group" data-settings-group="priority"><summary>Motivprioritäten</summary>
+    <div class="prio-help">P1/P2 sind auch im bevorzugten Zuschnitt vollständig geschützt. Manuell P1 hat absoluten Vorrang. „Aus“ schließt die Kategorie vom Schutz aus.</div>
+    <div class="prio-grid"><label for="prioFace">Gesichter / Köpfe<select id="prioFace"><option value="1" selected>P1 – Sehr hoch</option><option value="2">P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioPerson">Personen<select id="prioPerson"><option value="1">P1 – Sehr hoch</option><option value="2" selected>P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioAnimal">Tiere<select id="prioAnimal"><option value="1">P1 – Sehr hoch</option><option value="2" selected>P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioObject">Objekte<select id="prioObject"><option value="1">P1 – Sehr hoch</option><option value="2">P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4" selected>P4 – Niedrig</option><option value="5">P5 – Gering</option><option value="0">Aus</option></select></label><label for="prioGuess">Kontrast-Schätzung<select id="prioGuess"><option value="1">P1 – Sehr hoch</option><option value="2">P2 – Hoch</option><option value="3">P3 – Normal</option><option value="4">P4 – Niedrig</option><option value="5" selected>P5 – Gering</option><option value="0">Aus</option></select></label></div>
+  </details>
+  <details class="settings-group" data-settings-group="size"><summary>Format und Auflösung</summary>
     <div class="field"><label for="ratio">Seitenverhältnis</label><select id="ratio"><option value="3:2">3:2 – Querformat</option><option value="4:3">4:3 – Foto</option><option value="16:9">16:9 – Breitbild</option><option value="1:1">1:1 – Quadrat</option><option value="2:3">2:3 – Hochformat</option><option value="3:4">3:4 – Hochformat</option><option value="9:16">9:16 – Hochformat</option><option value="custom">Benutzerdefiniert</option></select></div>
-    <div class="field" id="presetField"><label for="resolution">Lange Bildkante</label><select id="resolution"><option value="1200">1.200 px – Schnell</option><option value="2400" selected>2.400 px – Standard</option><option value="3600">3.600 px – Hoch</option><option value="4000">4.000 px – Druck</option><option value="4800">4.800 px – Sehr hoch*</option></select></div>
-    <div class="pair hidden" id="customField"><div class="field"><label for="customW">Breite (px)</label><input id="customW" type="number" min="100" max="6000" value="3000"></div><div class="field"><label for="customH">Höhe (px)</label><input id="customH" type="number" min="100" max="6000" value="2000"></div></div>
+    <div class="field" id="presetField"><label for="resolution">Lange Bildkante</label><select id="resolution"><option value="1200">1.200 px – Schnell</option><option value="2400" selected>2.400 px – Standard</option><option value="3600">3.600 px – Hoch</option><option value="4000">4.000 px – Druck</option><option value="4800">4.800 px – Sehr hoch</option><option value="6000">6.000 px – XL</option><option value="8000">8.000 px – XXL</option></select></div>
+    <div class="pair hidden" id="customField"><div class="field"><label for="customW">Breite (px)</label><input id="customW" type="number" min="100" max="8000" value="3000"></div><div class="field"><label for="customH">Höhe (px)</label><input id="customH" type="number" min="100" max="8000" value="2000"></div></div>
     <span id="sizeLabel" class="sub"></span><div class="alert" id="sizeWarning"></div>
-  </div>
-  <div class="group"><h2>Export</h2>
+  </details>
+  <details class="settings-group" data-settings-group="export"><summary>Datei und Export</summary>
     <div class="field"><label for="format">Dateiformat</label><select id="format"><option value="jpeg">JPG – kompakt</option><option value="png">PNG – verlustfrei</option><option value="webp">WebP – kompakt</option></select></div>
     <div class="field" id="qualityField"><label for="quality">Qualität <output id="qualityValue">95 %</output></label><input id="quality" type="range" min="50" max="100" value="95"></div>
     <button class="primary wide" id="export" disabled>Collage exportieren</button>
-    <div class="tip">*Auflösung wird aus Speichergründen auf höchstens 12 Megapixel begrenzt. Projektdateien enthalten alle Originalbilder und Einstellungen.</div>
-  </div>
+    <div class="tip">Auflösung wird aus Speichergründen auf höchstens 24 Megapixel begrenzt. Projektdateien enthalten alle Originalbilder und Einstellungen.</div>
+  </details>
 </aside>
 </main>
 <div class="overlay" id="focusDialog" hidden>
@@ -106,14 +156,14 @@ button,input,select{font:inherit;color:inherit}button,select{border:1px solid va
 <div class="overlay" id="zoomDialog" hidden><div class="dialog zoom-view"><button id="closeZoom">Vorschau schließen</button><img id="zoomImg" alt="Collage in großer Vorschau"></div></div>
 
 <div class="overlay" id="helpDialog" hidden><div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
- <div class="dialog-top"><h2 id="helpTitle">FotoFusion 2.2 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
+ <div class="dialog-top"><h2 id="helpTitle">FotoFusion 2.4 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
  <div class="help-body"><section><input id="helpSearch" class="help-search" type="search" placeholder="Hilfe durchsuchen …" aria-label="Hilfe durchsuchen">
  <h3>Schnellstart</h3>
  <details open><summary>1. Fotos importieren und Collage erstellen</summary><p>Fotos oder einen Ordner hinzufügen. Wähle den Stil und die gewünschte Anzahl Fotos, danach „Neu mischen“. Mit Stern markierst du ein Hauptmotiv. Das Bildlimit bestimmt, wie viele ausgewählte Fotos tatsächlich verwendet werden.</p></details>
- <details><summary>2. Automatische KI-Motiverkennung</summary><p>„KI-Personen &amp; Tiere aktivieren“ lädt TensorFlow.js, COCO-SSD und BlazeFace. Starte danach „Motive analysieren“. Die KI-Klassen sind begrenzt; nicht jedes Tier, jeder Mensch oder jedes Gesicht wird erkannt. Die gelben Kontrastbereiche sind nur Schätzungen.</p></details>
+ <details><summary>2. Automatische KI-Motiverkennung</summary><p>Der Kontrastmodus schätzt Motive ohne Modell-Downloads. Im KI-Modus lädt „KI-Personen &amp; Tiere aktivieren“ TensorFlow.js, COCO-SSD und BlazeFace. Starte danach „Motive analysieren“. Die KI-Klassen sind begrenzt; nicht jedes Tier, jeder Mensch oder jedes Gesicht wird erkannt. Die gelben Kontrastbereiche sind nur Schätzungen.</p></details>
  <details><summary>Motivprioritäten und Gesichter</summary><p>Gesichter und Personen erhalten standardmäßig P1 bzw. P2. In „Motive bevorzugen“ bleiben P1/P2 vollständig sichtbar; P3–P5 dürfen bei Platzmangel beschnitten werden. Im strengen Modus sind alle eingeschalteten Kategorien geschützt. Für entfernte Gesichter nutze „Intensiv“ und starte die Analyse neu. Geschätzte Kopfbereiche sind keine echten Gesichtserkennungen. Eine manuelle Prio-1-Markierung bleibt auch bei freiem Zuschnitt geschützt und das Foto wird bevorzugt aufgenommen.</p></details><details><summary>3. Schutzbereiche manuell korrigieren</summary><p>Ein Foto anklicken oder „Motive“ wählen. Ziehe um jedes wichtige Motiv ein Rechteck. Mehrere Bereiche sind möglich; „Ganzes Bild schützen“ erhält das gesamte Foto. Strg+Z entfernt die letzte Markierung, Strg+Enter übernimmt und wechselt zum nächsten Foto. Schutzrahmen lassen sich in der Vorschau einblenden.</p></details>
  <details><summary>4. Collage exportieren und Projekt sichern</summary><p>Format, Auflösung und Dateiformat bestimmen und „Bild exportieren“ wählen. „Projekt speichern“ sichert Fotos, Einstellungen und Markierungen in einer .fotofusion-Datei. Diese später über „Projekt öffnen“ laden. Ein exportiertes JPG enthält keine Projektinformationen.</p></details>
- <h3>Troubleshooting</h3>
+ <h3>Fehlerbehebung</h3>
  <details><summary>KI startet nicht / Download fehlgeschlagen</summary><p>Die normale HTML-Datei lokal in einem aktuellen Chrome oder Edge öffnen und auf „KI-Personen &amp; Tiere aktivieren“ klicken. Die erste Aktivierung benötigt Internetzugriff auf jsDelivr und die Google-Modellspeicher. Eine eingeschränkte Dateivorschau kann Downloads oder Dialoge blockieren. Bei erneutem Fehler die Diagnose herunterladen; lokal öffnen und erneut versuchen. Für echte Offline-Nutzung Pack &amp; Go erstellen.</p></details>
  <details><summary>KI meldet aktiv, erkennt aber keine Gesichter oder Tiere</summary><p>Kontrolliere, ob Personen-/Objektmodell und Gesichtserkennung geladen sind. Setze „Analyseumfang“ auf Alle Fotos und starte „Motive analysieren“. Nutze „Schutzbereiche in Vorschau anzeigen“. Kleine, verdeckte oder weit entfernte Motive können fehlen; markiere sie manuell. Die Diagnose zählt erkannte und geschätzte Regionen getrennt.</p></details>
  <details><summary>Motiv abgeschnitten oder überblendet</summary><p>Stelle Motivschutz auf „Vollständig erhalten“, aktiviere automatisch gefundene Bereiche und erhöhe den Sicherheitsrand. Markiere wichtige Bereiche manuell. Prüfe, ob das Bild tatsächlich im Bildlimit enthalten ist. Bei breiten oder hohen Motiven kann Hintergrundfüllung erforderlich sein. „Freier Zuschnitt“ deaktiviert den automatischen Motivschutz; manuell markierte Prio-1-Bereiche bleiben geschützt.</p></details>
@@ -126,7 +176,7 @@ button,input,select{font:inherit;color:inherit}button,select{border:1px solid va
  </div></div>
 <div class="overlay" id="packDialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="packTitle"><div class="dialog-top"><h2 id="packTitle">Pack &amp; Go – Offline-ZIP</h2><button id="packClose">Schließen</button></div>
  <p class="sub">Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.</p>
- <div class="pack-summary"><strong>Enthalten</strong><ul><li>FotoFusion 2.2 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
+ <div class="pack-summary"><strong>Enthalten</strong><ul><li>FotoFusion 2.4 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
  <label class="pack-check"><input id="packIncludeProject" type="checkbox"> <span>Aktuelles Projekt einschließlich aller Originalfotos und Markierungen mitnehmen <span id="packPhotoCount" class="sub"></span></span></label>
  <p class="tip">Nur öffentliche KI-Dateien werden aus dem Cache bzw. Internet geladen; Fotos werden niemals hochgeladen. Auf dem Zielgerät ZIP entpacken und FotoFusion.html öffnen. Bei großen Fotoprojekten am PC exportieren.</p>
  <div class="pack-progress"><div id="packBar"></div></div><p id="packStatus" class="pack-status" role="status">Bereit.</p><div class="buttons"><button id="packStart" class="primary">Offline-ZIP erstellen</button></div></div></div>
@@ -134,9 +184,428 @@ button,input,select{font:inherit;color:inherit}button,select{border:1px solid va
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const FF_VERSION='2.2';
+const FF_VERSION='2.4';
 const FF_EMBEDDED=(()=>{try{return JSON.parse($('ffPackData').textContent||'{}')}catch{return {}}})();
 const FF_SOURCE=document.documentElement?'<!doctype html>\n'+document.documentElement.outerHTML:'';
+const ENGLISH_UI={
+ "FotoFusion 2 – Automatische Fotocollagen mit Motivschutz": "FotoFusion 2 – Automatic photo collages with subject protection",
+ "? Hilfe": "? Help",
+ "Projekt öffnen": "Open project",
+ "Projekt speichern": "Save project",
+ "Bild exportieren": "Export image",
+ "Fotos": "Photos",
+ "Links": "Left",
+ "Unten": "Bottom",
+ "Rechts": "Right",
+ "Oben": "Top",
+ "Fotos hinzufügen": "Add photos",
+ "Ordner": "Folder",
+ "Fotos hierher ziehen": "Drop photos here",
+ "Doppelte Dateien überspringen": "Skip duplicate files",
+ "Keine Fotos": "No photos",
+ "Alle entfernen": "Remove all",
+ "Stern = Hauptbild. Klick auf ein Foto oder „Motive“, um Schutzbereiche zu bearbeiten.": "Star = main photo. Select a photo or “Subjects” to edit protected areas.",
+ "Alle wählen": "Select all",
+ "Alle abwählen": "Deselect all",
+ "Alle Fotos": "All photos",
+ "Ausgewählte Fotos": "Selected photos",
+ "Manuell markierte Fotos": "Manually marked photos",
+ "Ohne manuelle Markierung": "Without manual marks",
+ "Erkannte Personen / Tiere / Objekte": "Detected people / animals / objects",
+ "Fotoleiste": "Photo panel",
+ "Einstellungen": "Settings",
+ "↻ Neu mischen": "↻ Shuffle",
+ "Motive analysieren": "Analyze subjects",
+ "Analyse stoppen": "Stop analysis",
+ "0 Fotos verwendet": "0 photos used",
+ "Motiv anklicken": "Select a subject",
+ "Vollbild-Vorschau": "Full-screen preview",
+ "Aus Fotos wird eine Collage.": "Turn your photos into a collage.",
+ "Wähle deine Bilder aus. FotoFusion findet automatisch eine Anordnung und verbindet die Bilder mit weichen Übergängen.": "Choose your photos. FotoFusion arranges them automatically and blends the edges.",
+ "Fotos auswählen": "Select photos",
+ "Bereit. Fotos hinzufügen, um zu beginnen.": "Ready. Add photos to get started.",
+ "Lokale Bildverarbeitung": "Local image processing",
+ "Collage-Stil": "Collage style",
+ "Automatisch": "Automatic",
+ "Hauptmotiv": "Main subject",
+ "Gleichmäßig": "Equal tiles",
+ "Fotogitter": "Photo grid",
+ "Weiche Übergänge": "Soft transitions",
+ "Größenvariation": "Size variation",
+ "Maximale Bildanzahl": "Maximum photo count",
+ "Vielfältige, scharfe Fotos bevorzugen": "Prefer diverse, sharp photos",
+ "Farben sanft angleichen": "Gently match colors",
+ "Die Übergänge werden pro Bild weich gewichtet. Auf 0 % erhältst du eine Collage mit klaren Kanten.": "Photos blend softly at their edges. Set this to 0% for sharp edges.",
+ "Motivanalyse": "Subject analysis",
+ "KI-Modus": "AI mode",
+ "Kontrastmodus": "Contrast mode",
+ "Motivschätzung anhand des lokalen Bildkontrasts. Manuelle Markierungen haben Vorrang.": "Estimate subjects using local contrast. Manual marks take priority.",
+ "Gesichtserkennung": "Face detection",
+ "Schnell – gesamtes Foto": "Fast – whole photo",
+ "Erweitert – zusätzlich Personenausschnitte": "Enhanced – also scan detected people",
+ "Intensiv – zusätzlich überlappende Bildteile": "Intensive – also scan overlapping image sections",
+ "Kopfbereich schützen, wenn Gesicht nicht erkannt": "Protect the head area if no face is detected",
+ "Analyseumfang": "Analysis scope",
+ "Nur ausgewählte": "Selected only",
+ "Aktuell gefilterte Fotos": "Currently filtered photos",
+ "KI-Personen & Tiere aktivieren": "Enable AI for people & animals",
+ "Offline: verfügbare Browser-Gesichtserkennung und Kontrastanalyse. Für gezielte Tier-/Objekterkennung KI-Modelle einmal in dieser Sitzung laden (Internet nötig).": "Offline: uses browser face detection when available, plus contrast analysis. Load the AI models once per session to detect animals and objects (internet required).",
+ "Motivschutz und Zuschnitt": "Subject protection and cropping",
+ "Zuschnitt und Motivschutz": "Cropping and subject protection",
+ "Vollständig erhalten (empfohlen)": "Keep subjects fully visible (recommended)",
+ "Motive bevorzugen": "Prioritize subjects",
+ "Freier Zuschnitt": "Unrestricted crop",
+ "Automatisch gefundene Bereiche schützen": "Protect automatically detected areas",
+ "Schutzbereiche in Vorschau anzeigen": "Show protected areas in preview",
+ "Motiv-Randverstärkung": "Subject padding",
+ "Sicherheitsrand": "Safety margin",
+ "Keine Motiv-Doppelbilder im Füllhintergrund": "Prevent duplicate subjects in background fill",
+ "Hintergrund bei Motiverhalt": "Background fill for protected subjects",
+ "Unscharfes Foto": "Blurred photo",
+ "Passende Farbe": "Matching color",
+ "Dunkel": "Dark",
+ "Manuelle Bereiche werden vorrangig geschützt. Bei Bedarf wird das Foto verkleinert und freie Fläche passend gefüllt (standardmäßig ohne Motiv-Doppelbilder). Schutzrahmen erscheinen nicht im Export.": "Manual regions take priority. FotoFusion can scale a photo down and fill the remaining space, avoiding duplicate subjects by default. Protection outlines are omitted from exports.",
+ "Motivprioritäten": "Subject priorities",
+ "P1/P2 sind auch im bevorzugten Zuschnitt vollständig geschützt. Manuell P1 hat absoluten Vorrang. „Aus“ schließt die Kategorie vom Schutz aus.": "P1/P2 remain fully protected in “Prioritize subjects” mode. Manual P1 takes precedence. “Off” excludes the category from protection.",
+ "Gesichter / Köpfe": "Faces / heads",
+ "P1 – Sehr hoch": "P1 – Very high",
+ "P2 – Hoch": "P2 – High",
+ "P3 – Normal": "P3 – Normal",
+ "P4 – Niedrig": "P4 – Low",
+ "P5 – Gering": "P5 – Very low",
+ "Aus": "Off",
+ "Personen": "People",
+ "Tiere": "Animals",
+ "Objekte": "Objects",
+ "Kontrast-Schätzung": "Contrast estimate",
+ "Format und Auflösung": "Format and resolution",
+ "Seitenverhältnis": "Aspect ratio",
+ "3:2 – Querformat": "3:2 – Landscape",
+ "4:3 – Foto": "4:3 – Photo",
+ "16:9 – Breitbild": "16:9 – Widescreen",
+ "1:1 – Quadrat": "1:1 – Square",
+ "2:3 – Hochformat": "2:3 – Portrait",
+ "3:4 – Hochformat": "3:4 – Portrait",
+ "9:16 – Hochformat": "9:16 – Portrait",
+ "Benutzerdefiniert": "Custom",
+ "Lange Bildkante": "Long edge",
+ "1.200 px – Schnell": "1,200 px – Fast",
+ "2.400 px – Standard": "2,400 px – Standard",
+ "3.600 px – Hoch": "3,600 px – High",
+ "4.000 px – Druck": "4,000 px – Print",
+ "4.800 px – Sehr hoch": "4,800 px – Very high",
+ "6.000 px – XL": "6,000 px – XL",
+ "8.000 px – XXL": "8,000 px – XXL",
+ "Breite (px)": "Width (px)",
+ "Höhe (px)": "Height (px)",
+ "Datei und Export": "File and export",
+ "Dateiformat": "File format",
+ "JPG – kompakt": "JPG – compact",
+ "PNG – verlustfrei": "PNG – lossless",
+ "WebP – kompakt": "WebP – compact",
+ "Qualität": "Quality",
+ "Collage exportieren": "Export collage",
+ "Auflösung wird aus Speichergründen auf höchstens 24 Megapixel begrenzt. Projektdateien enthalten alle Originalbilder und Einstellungen.": "Resolution is capped at 24 megapixels to limit memory use. Project files include all original photos and settings.",
+ "Motive schützen": "Protect subjects",
+ "Abbrechen": "Cancel",
+ "Ziehe mit Maus oder Finger ein Rechteck über jedes Gesicht, Tier oder wichtige Detail. Ein kurzer Klick setzt den Fokuspunkt.": "Draw a rectangle around each face, animal, or important detail. Click or tap briefly to set the focus point.",
+ "Normal markieren": "Mark as normal",
+ "★ Prio 1 markieren": "★ Mark as priority 1",
+ "Prio 1 bleibt auch bei freiem Zuschnitt geschützt.": "Priority 1 is protected even with unrestricted cropping.",
+ "Ganzes Bild schützen": "Protect whole photo",
+ "Letzte Markierung entfernen": "Remove last mark",
+ "Manuelle löschen": "Clear manual marks",
+ "Auto-Fokus": "Auto focus",
+ "Manuell": "Manual",
+ "Erkannt": "Detected",
+ "Heuristik": "Estimate",
+ "Strg + Enter: übernehmen & weiter · Strg + Z: letzte Markierung entfernen": "Ctrl + Enter: Apply & next · Ctrl + Z: Remove last mark",
+ "← Vorheriges": "← Previous",
+ "Übernehmen & weiter →": "Apply & next →",
+ "Übernehmen": "Apply",
+ "Vorschau schließen": "Close preview",
+ "FotoFusion 2.4 – Hilfe & Diagnose": "FotoFusion 2.4 – Help & diagnostics",
+ "Schließen": "Close",
+ "Schnellstart": "Quick start",
+ "1. Fotos importieren und Collage erstellen": "1. Import photos and create a collage",
+ "2. Automatische KI-Motiverkennung": "2. Automatic AI subject detection",
+ "Motivprioritäten und Gesichter": "Subject priorities and faces",
+ "3. Schutzbereiche manuell korrigieren": "3. Edit protected areas manually",
+ "4. Collage exportieren und Projekt sichern": "4. Export the collage and save the project",
+ "KI startet nicht / Download fehlgeschlagen": "AI won't start / download failed",
+ "KI meldet aktiv, erkennt aber keine Gesichter oder Tiere": "AI is active but detects no faces or animals",
+ "Motiv abgeschnitten oder überblendet": "A subject is cropped or blended over",
+ "Zu langsam / Browser reagiert nicht / Speicherfehler": "Slow performance / browser not responding / memory error",
+ "ZIP oder Bild wird nicht heruntergeladen": "ZIP or image won't download",
+ "Pack & Go: Was ist enthalten und wie starte ich offline?": "Pack & Go: What's included and how do I start offline?",
+ "Datenschutz und Dateien": "Privacy and files",
+ "Keine passenden Hilfethemen gefunden.": "No matching help topics.",
+ "Aktueller Systemstatus": "Current system status",
+ "Letzte Hinweise / Fehler": "Recent notices / errors",
+ "Noch keine Fehler protokolliert.": "No errors logged yet.",
+ "Aktualisieren": "Refresh",
+ "Diagnose speichern": "Save diagnostics",
+ "Der Bericht enthält Modellstatus, Browserinformationen und Fehlertexte, aber keine Fotos oder Foto-Dateinamen.": "The report includes model status, browser information, and errors. It contains no photos or photo filenames.",
+ "Offline mitnehmen": "Use offline",
+ "Erstelle eine vollständig ausgestattete ZIP inklusive KI-Laufzeit und Modellen.": "Create a ZIP with everything needed to run offline, including the AI runtime and models.",
+ "Pack & Go öffnen": "Open Pack & Go",
+ "Pack & Go – Offline-ZIP": "Pack & Go – Offline ZIP",
+ "Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.": "Creates a portable ZIP that requires no installation. The included HTML file contains the libraries and model weights.",
+ "Enthalten": "Included",
+ "FotoFusion 2.4 mit integrierter Hilfe": "FotoFusion 2.4 with built-in help",
+ "COCO-SSD 2.2.2 mit Modellgewichten": "COCO-SSD 2.2.2 with model weights",
+ "BlazeFace 0.1.0 mit Modellgewichten": "BlazeFace 0.1.0 with model weights",
+ "Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis": "Current settings, instructions, and component list",
+ "Aktuelles Projekt einschließlich aller Originalfotos und Markierungen mitnehmen": "Include the current project with all original photos and marks",
+ "Nur öffentliche KI-Dateien werden aus dem Cache bzw. Internet geladen; Fotos werden niemals hochgeladen. Auf dem Zielgerät ZIP entpacken und FotoFusion.html öffnen. Bei großen Fotoprojekten am PC exportieren.": "Only public AI files are loaded from the cache or internet. Photos are never uploaded. Extract the ZIP on the target device and open FotoFusion.html. Use a desktop computer for large projects.",
+ "Bereit.": "Ready.",
+ "Offline-ZIP erstellen": "Create offline ZIP",
+ "Anleitung, Diagnose und Fehlerbehebung": "Instructions, diagnostics, and troubleshooting",
+ "Portable Offline-ZIP erstellen": "Create a portable offline ZIP",
+ "Position der Fotoleiste": "Photo panel position",
+ "Einen Ordner mit Bildern auswählen": "Select a folder of photos",
+ "Fotos auswählen oder hierher ziehen": "Select or drop photos here",
+ "Fotos suchen …": "Search photos …",
+ "Fotos suchen": "Search photos",
+ "Fotos filtern": "Filter photos",
+ "Ein Foto direkt in der Collage anklicken und bearbeiten": "Select a photo in the collage to edit it",
+ "Foto zur Wahl der Schutzbereiche": "Photo for selecting protected areas",
+ "Collage in großer Vorschau": "Large collage preview",
+ "Hilfe durchsuchen …": "Search help …",
+ "Hilfe durchsuchen": "Search help",
+ "Sprache": "Language",
+ " sichtbar": " visible",
+ " von ": " of ",
+ " wird eingelesen …": " is being imported …",
+ "Unbekannter Fehler": "Unknown error",
+ "nicht geladen": "not loaded",
+ "Fehlerbehebung": "Troubleshooting",
+ ", erhalten ": ", got ",
+ "Bildformat wird vom Browser nicht unterstützt.": "The browser does not support this image format.",
+ "Export nicht möglich.": "Unable to export.",
+ "Auf 24 MP begrenzt.": "Limited to 24 MP.",
+ "Sichtbare wählen": "Select visible",
+ "Sichtbare abwählen": "Deselect visible",
+ "Schutzbereiche bearbeiten": "Edit protected areas",
+ "Foto verwenden: ": "Use photo: ",
+ "Motive": "Subjects",
+ "Schutzbereiche für ": "Protected areas for ",
+ "Als Hauptmotiv festlegen": "Set as main subject",
+ "Hauptmotiv: ": "Main subject: ",
+ "Foto entfernen": "Remove photo",
+ "Entfernen: ": "Remove: ",
+ "Keine Fotos entsprechen dem Filter.": "No photos match the filter.",
+ " ausgewählt": " selected",
+ " manuell": " manual",
+ "Punktfokus": "Focus point",
+ " erkannt": " detected",
+ " · ★ Prio 1": " · ★ Priority 1",
+ "★ Prio 1": "★ Priority 1",
+ "★ Prio 1 · ": "★ Priority 1 · ",
+ "Bereich ": "Area ",
+ "Manuelle Priorität umschalten": "Toggle manual priority",
+ "Bereich entfernen": "Remove area",
+ " entfernen": ": remove",
+ " automatisch markiert": " automatic",
+ "Objekterkennung": "Object detection",
+ "Gesichtserkennung ": "Face detection ",
+ "Zeitüberschreitung beim Laden von ": "Timed out loading ",
+ " nicht verfügbar": " unavailable",
+ " konnte nicht geladen werden": " could not be loaded",
+ "Modell-Download dauerte zu lange": "Model download timed out",
+ "KI-Modelle werden geladen …": "Loading AI models …",
+ "KI-Modelle werden heruntergeladen …": "Downloading AI models …",
+ "COCO-SSD laden": "Load COCO-SSD",
+ "BlazeFace laden": "Load BlazeFace",
+ "Modelle konnten nicht geladen werden.": "Unable to load models.",
+ "Personen, Tiere und Objekte aktiv. ": "People, animals, and objects enabled. ",
+ "Objekterkennung nicht verfügbar. ": "Object detection unavailable. ",
+ "Gesichter aktiv.": "Face detection enabled.",
+ "Gesichter über Browser, falls unterstützt.": "Browser face detection when supported.",
+ " Neue Fotos werden automatisch analysiert.": " New photos are analyzed automatically.",
+ "KI erneut analysieren": "Run AI analysis again",
+ "Fehlendes KI-Modell erneut versuchen": "Retry missing AI model",
+ "KI aktiviert.": "AI enabled.",
+ "KI aktivieren": "Enable AI",
+ "KI nicht vollständig verfügbar: ": "AI partially unavailable: ",
+ " Offline-Auswahl bleibt nutzbar.": " Offline selection is still available.",
+ "KI-Download fehlgeschlagen; manuelle Motivauswahl verfügbar.": "AI download failed. You can still mark subjects manually.",
+ "Motive analysieren … ": "Analyzing subjects … ",
+ "Analyse gestoppt: ": "Analysis stopped: ",
+ "Analyse fertig: ": "Analysis complete: ",
+ " erkannte Motive. Manuelle Auswahl bleibt erhalten.": " subjects detected. Manual selections were kept.",
+ "Ungültiges Bild": "Invalid image",
+ " Datei(en) mit identischem Namen, Größe und Datum übersprungen.": " file(s) with matching names, sizes, and dates skipped.",
+ "Keine neuen Fotos hinzugefügt – Duplikate übersprungen.": "No new photos added. Duplicates were skipped.",
+ "Keine unterstützten Fotodateien gefunden.": "No supported photo files found.",
+ "Maximal 200 Fotos pro Projekt.": "Limit of 200 photos per project.",
+ "Foto ": "Photo ",
+ "Foto": "Photo",
+ "Foto wird eingelesen … ": "Importing photo … ",
+ " Fotos hinzugefügt": " photos added",
+ " nicht lesbar: ": " unreadable: ",
+ " · Limit 200 erreicht": " · 200-photo limit reached",
+ " · Prio-1-Fotos berücksichtigt": " · Priority 1 photos included",
+ " markierte nicht im Bildlimit": " marked photos outside the photo limit",
+ " verwendet": " used",
+ "Fotos hinzufügen oder auswählen.": "Add or select photos.",
+ "Vorschau wird berechnet …": "Rendering preview …",
+ "Collage bereit · ": "Collage ready · ",
+ " Fotos · ": " photos · ",
+ " Schutzbereiche": " protected areas",
+ " Fotos mit Hintergrundfüllung": " photos with background fill",
+ " · Achtung: ": " · Warning: ",
+ " Bereiche am Rand": " areas at the edge",
+ " · Übergänge ": " · transitions ",
+ "Vorschau fehlgeschlagen: ": "Preview failed: ",
+ "Collage in voller Auflösung wird berechnet …": "Rendering collage at full resolution …",
+ "Export erstellt · ": "Export complete · ",
+ "Export fehlgeschlagen: ": "Export failed: ",
+ " – versuche eine kleinere Auflösung.": " Try a smaller resolution.",
+ "Dieses Projekt enthält über 150 MB Originalfotos. Trotzdem speichern?": "This project contains over 150 MB of original photos. Save anyway?",
+ "Projekt wird gespeichert … ": "Saving project … ",
+ "Projektdatei gespeichert.": "Project file saved.",
+ "Projekt konnte nicht gespeichert werden: ": "Unable to save project: ",
+ "Ungültiges eingebettetes Bild": "Invalid embedded image",
+ "Das aktuell geöffnete Projekt ersetzen?": "Replace the open project?",
+ "Projekt wird geöffnet …": "Opening project …",
+ "Unbekanntes oder ungültiges Projektformat.": "Unknown or invalid project format.",
+ "Projekt lässt sich nicht öffnen: ": "Unable to open project: ",
+ "Offline-Bibliothek fehlt: ": "Missing offline library: ",
+ "Offline-Bibliothek konnte nicht ausgeführt werden: ": "Unable to run offline library: ",
+ "TFJS Offline-Loader nicht verfügbar": "TFJS offline loader unavailable",
+ "Im Offline-Paket fehlt das Modell ": "The offline bundle is missing the model ",
+ "Offline-Paket": "Offline bundle",
+ "Ja": "Yes",
+ "Nein": "No",
+ "Verbindung": "Connection",
+ "Personen / Tiere / Objekte": "People / animals / objects",
+ "Geladen": "Loaded",
+ "Nicht geladen": "Not loaded",
+ "Gesichts-KI": "AI face detection",
+ "Browser-Gesichtserkennung": "Browser face detection",
+ "Verfügbar": "Available",
+ "Nicht verfügbar": "Unavailable",
+ " (aktiv: ": " (active: ",
+ "Gesichter": "Faces",
+ "Geschätzte Kopfbereiche": "Estimated head areas",
+ "Weitere Objekte": "Other objects",
+ "Kontrast-Schätzungen": "Contrast estimates",
+ "Manuelle Bereiche": "Manual areas",
+ "Fotos mit manuell Prio 1": "Photos with manual priority 1",
+ "unbekannt": "unknown",
+ " Fotos, ": " photos, ",
+ "Portable KI-Dateien sind bereits enthalten. Bereit zum erneuten Packen.": "Portable AI files are already included. Ready to create another bundle.",
+ "Beim ersten Packen werden alle KI-Dateien geprüft und bei Bedarf heruntergeladen.": "The first bundle checks all AI files and downloads any that are missing.",
+ " für ": " for ",
+ "Ungültige JavaScript-Datei": "Invalid JavaScript file",
+ ": ungültiger Modellmanifest": ": invalid model manifest",
+ ": keine Gewichtedateien": ": no weight files",
+ "Unerwarteter Modell-Dateipfad": "Unexpected model file path",
+ "Leere Gewichtedatei: ": "Empty weight file: ",
+ ": Gewichtedateien unvollständig (erwartet ": ": incomplete weight files (expected ",
+ "Bibliothek ": "Library ",
+ " wird geladen / geprüft …": " is being loaded or checked …",
+ "COCO-SSD Modellgewicht ": "COCO-SSD model weights ",
+ "BlazeFace Modellgewicht ": "BlazeFace model weights ",
+ "Quelltext der Anwendung konnte nicht eingebettet werden": "Unable to embed the application source",
+ "Zu viele ZIP-Dateien": "Too many ZIP entries",
+ "ZIP32-Größenlimit überschritten": "ZIP32 size limit exceeded",
+ "Projekt sichern: Foto ": "Saving project: Photo ",
+ "Projekt über 300 MB: Bitte Projekt separat speichern und das ZIP ohne Fotos erstellen.": "Project exceeds 300 MB. Save it separately and create the ZIP without photos.",
+ "Offline-Anwendung wird erstellt …": "Building the offline application …",
+ "ZIP wird geschrieben …": "Writing ZIP …",
+ "ZIP erstellt: ": "ZIP created: ",
+ " MB. Entpacken und offline öffnen.": " MB. Unzip and open offline.",
+ "Kein vollständiges ZIP erstellt: ": "Unable to create a complete ZIP: ",
+ "\nBitte bei bestehender Internetverbindung lokal in Chrome/Edge erneut versuchen.": "\nTry again locally in Chrome or Edge while connected to the internet.",
+ "Pack & Go fehlgeschlagen.": "Pack & Go failed.",
+ "Alle Fotos aus dem Projekt entfernen?": "Remove all photos from the project?",
+ "Warte auf aktuelles Foto …": "Waiting for the current photo …",
+ "Analyse wird nach dem aktuellen Foto gestoppt …": "Analysis will stop after the current photo …",
+ "Klicke in der Collage direkt auf das Foto, das du bearbeiten möchtest.": "Select the photo you want to edit directly in the collage.",
+ "Offline-Paket: beide KI-Modelle sind enthalten. Über „KI-Personen & Tiere aktivieren“ lokal starten.": "Offline bundle: both AI models are included. Select “Enable AI for people & animals” to load them locally.",
+ "Gesicht": "Face",
+ "Kopfbereich (geschätzt)": "Head area (estimated)",
+ "Tier": "Animal",
+ "Person": "Person",
+ "Objekt": "Object",
+ "Kontrastmotiv": "Contrast subject",
+ "Kontrastmotiv (Schätzung)": "Contrast subject (estimated)",
+ "Ganzes Bild": "Whole photo",
+ "Fotos oder einen Ordner hinzufügen. Wähle den Stil und die gewünschte Anzahl Fotos, danach „Neu mischen“. Mit Stern markierst du ein Hauptmotiv. Das Bildlimit bestimmt, wie viele ausgewählte Fotos tatsächlich verwendet werden.": "Add photos or a folder. Choose a style and the number of photos, then select “Shuffle”. Use the star to mark a main subject. The photo limit determines how many selected photos appear in the collage.",
+ "Der Kontrastmodus schätzt Motive ohne Modell-Downloads. Im KI-Modus lädt „KI-Personen & Tiere aktivieren“ TensorFlow.js, COCO-SSD und BlazeFace. Starte danach „Motive analysieren“. Die KI-Klassen sind begrenzt; nicht jedes Tier, jeder Mensch oder jedes Gesicht wird erkannt. Die gelben Kontrastbereiche sind nur Schätzungen.": "Contrast mode estimates subjects without downloading models. In AI mode, “Enable AI for people & animals” loads TensorFlow.js, COCO-SSD, and BlazeFace. Then select “Analyze subjects”. The AI recognizes a limited set of categories and can miss faces, people, and animals. Yellow contrast regions are estimates.",
+ "Gesichter und Personen erhalten standardmäßig P1 bzw. P2. In „Motive bevorzugen“ bleiben P1/P2 vollständig sichtbar; P3–P5 dürfen bei Platzmangel beschnitten werden. Im strengen Modus sind alle eingeschalteten Kategorien geschützt. Für entfernte Gesichter nutze „Intensiv“ und starte die Analyse neu. Geschätzte Kopfbereiche sind keine echten Gesichtserkennungen. Eine manuelle Prio-1-Markierung bleibt auch bei freiem Zuschnitt geschützt und das Foto wird bevorzugt aufgenommen.": "Faces default to P1 and people to P2. In “Prioritize subjects” mode, P1/P2 stay fully visible. P3–P5 may be cropped if space is limited. Strict mode protects all enabled categories. For distant faces, select “Intensive” and rerun analysis. Estimated head areas are not detected faces. Manual priority 1 stays protected even with unrestricted cropping and gives the photo preference.",
+ "Ein Foto anklicken oder „Motive“ wählen. Ziehe um jedes wichtige Motiv ein Rechteck. Mehrere Bereiche sind möglich; „Ganzes Bild schützen“ erhält das gesamte Foto. Strg+Z entfernt die letzte Markierung, Strg+Enter übernimmt und wechselt zum nächsten Foto. Schutzrahmen lassen sich in der Vorschau einblenden.": "Select a photo or click “Subjects”. Draw rectangles around all important subjects. “Protect whole photo” preserves the entire image. Ctrl+Z removes the last mark. Ctrl+Enter applies the marks and moves to the next photo. You can show the protection outlines in the preview.",
+ "Format, Auflösung und Dateiformat bestimmen und „Bild exportieren“ wählen. „Projekt speichern“ sichert Fotos, Einstellungen und Markierungen in einer .fotofusion-Datei. Diese später über „Projekt öffnen“ laden. Ein exportiertes JPG enthält keine Projektinformationen.": "Choose the aspect ratio, resolution, and file type, then select “Export image”. “Save project” stores photos, settings, and marks in a .fotofusion file. Use “Open project” to load it later. An exported JPG contains no project data.",
+ "Die normale HTML-Datei lokal in einem aktuellen Chrome oder Edge öffnen und auf „KI-Personen & Tiere aktivieren“ klicken. Die erste Aktivierung benötigt Internetzugriff auf jsDelivr und die Google-Modellspeicher. Eine eingeschränkte Dateivorschau kann Downloads oder Dialoge blockieren. Bei erneutem Fehler die Diagnose herunterladen; lokal öffnen und erneut versuchen. Für echte Offline-Nutzung Pack & Go erstellen.": "Open the regular HTML file locally in an up-to-date Chrome or Edge and select “Enable AI for people & animals”. The first activation needs access to jsDelivr and Google's model storage. Restricted previews can block downloads or dialogs. If the error recurs, save diagnostics and try opening the file locally again. Create a Pack & Go bundle for offline use.",
+ "Kontrolliere, ob Personen-/Objektmodell und Gesichtserkennung geladen sind. Setze „Analyseumfang“ auf Alle Fotos und starte „Motive analysieren“. Nutze „Schutzbereiche in Vorschau anzeigen“. Kleine, verdeckte oder weit entfernte Motive können fehlen; markiere sie manuell. Die Diagnose zählt erkannte und geschätzte Regionen getrennt.": "Check whether the person/object and face models are loaded. Set the analysis scope to “All photos” and select “Analyze subjects”. Enable “Show protected areas in preview”. Small, obscured, or distant subjects may need manual marks. Diagnostics report detected and estimated regions separately.",
+ "Stelle Motivschutz auf „Vollständig erhalten“, aktiviere automatisch gefundene Bereiche und erhöhe den Sicherheitsrand. Markiere wichtige Bereiche manuell. Prüfe, ob das Bild tatsächlich im Bildlimit enthalten ist. Bei breiten oder hohen Motiven kann Hintergrundfüllung erforderlich sein. „Freier Zuschnitt“ deaktiviert den automatischen Motivschutz; manuell markierte Prio-1-Bereiche bleiben geschützt.": "Set subject protection to “Keep subjects fully visible”, enable automatically detected areas, and increase the safety margin. Mark important areas manually. Check that the photo fits within the photo limit. Tall or wide subjects can require background fill. Unrestricted cropping disables automatic protection but preserves manual priority 1.",
+ "Senke die maximale Fotoanzahl und Zielauflösung. Stoppe eine laufende Analyse, schalte andere Tabs ab und bearbeite große Projekte am PC. Bei sehr großen Projekten Pack & Go ohne Fotos erstellen und die Projektdatei separat sichern.": "Reduce the maximum number of photos and the target resolution. Stop any running analysis, close other tabs, and use a desktop computer for large projects. For very large projects, create a Pack & Go bundle without photos and save the project file separately.",
+ "Prüfe den Downloadordner und die Download-Erlaubnis des Browsers. Öffne FotoFusion lokal statt in einer eingeschränkten Vorschau. Auf dem Smartphone können große ZIP-Dateien den verfügbaren Speicher überschreiten. Benutze in diesem Fall einen Desktop-Browser.": "Check the download folder and the browser's download permissions. Open FotoFusion locally instead of in a restricted preview. Large ZIP files can exceed the available memory on mobile devices. Use a desktop browser in that case.",
+ "Der ZIP-Export lädt die festgelegten Bibliotheken und alle Gewichtedateien beider KI-Modelle aus dem Browsercache oder Internet. Sie sind in FotoFusion.html eingebettet; eine Internetverbindung ist danach nicht vorgesehen. Entpacke die ZIP vollständig und öffne FotoFusion.html in Chrome oder Edge. Aktiviere die KI wie gewohnt. Optional öffne Projekt.fotofusion. Der erste Packvorgang braucht Internet, falls die Originaldateien nicht im Cache verfügbar sind.": "The ZIP export copies the libraries and all model weights from the browser cache or internet into FotoFusion.html. Extract the ZIP and open FotoFusion.html in Chrome or Edge. Enable AI as usual. You can also open Projekt.fotofusion if included. The first bundle needs an internet connection if the source files are not cached.",
+ "Falls ein Download scheitert, wird kein angeblich vollständiges Offline-Paket ausgegeben. Wiederhole Pack & Go bei bestehender Verbindung.": "If a download fails, a complete offline bundle cannot be created. Repeat Pack & Go while connected to the internet.",
+ "Die Fotos werden lokal verarbeitet. Nur die benötigten öffentlichen KI-Dateien werden geladen. Die ZIP enthält Fotos nur, wenn du das ausdrücklich im Pack-Dialog auswählst. Diagnoseberichte enthalten keine Bilddateien oder Dateinamen.": "Photos are processed locally. Only the required public AI files are downloaded. The ZIP contains photos only if you select that option in the Pack & Go dialog. Diagnostic reports contain neither photo files nor filenames.",
+ "Vogel": "Bird",
+ "Katze": "Cat",
+ "Hund": "Dog",
+ "Pferd": "Horse",
+ "Schaf": "Sheep",
+ "Kuh": "Cow",
+ "Elefant": "Elephant",
+ "Bär": "Bear",
+ "Fahrrad": "Bicycle",
+ "Motorrad": "Motorcycle",
+ "Flugzeug": "Airplane",
+ "Zug": "Train",
+ "Boot": "Boat",
+ "Kuchen": "Cake",
+ "Teddybär": "Teddy bear",
+ "Ball": "Ball",
+ "Pflanze": "Plant",
+ "Rucksack": "Backpack",
+ "Tasche": "Bag",
+ "Regenschirm": "Umbrella",
+ "Flasche": "Bottle"
+};
+let uiLanguage='de';
+const staticText=[],staticAttributes=[];
+const localizedText=new Map();
+const trUI=text=>uiLanguage==='en'&&Object.hasOwn(ENGLISH_UI,text)?ENGLISH_UI[text]:text;
+function regionLabel(text){
+ if(uiLanguage!=='en')return text;
+ return text==='Auto'?'Car':trUI(text);
+}
+function liveText(id,render){
+ localizedText.set(id,render);
+ $(id).textContent=render();
+}
+function captureInterface(){
+ if(!document.createTreeWalker)return;
+ const walker=document.createTreeWalker(document.documentElement,4);
+ for(let node=walker.nextNode();node;node=walker.nextNode()){
+  if(node.parentElement.closest('script,style'))continue;
+  const source=node.nodeValue;
+  if(Object.hasOwn(ENGLISH_UI,source.trim()))staticText.push([node,source]);
+ }
+ for(const element of document.querySelectorAll('[title],[aria-label],[placeholder],[alt]')){
+  for(const name of ['title','aria-label','placeholder','alt']){
+   const source=element.getAttribute(name);
+   if(source&&Object.hasOwn(ENGLISH_UI,source))staticAttributes.push([element,name,source]);
+  }
+ }
+}
+function applyLanguage(language){
+ uiLanguage=language==='en'?'en':'de';
+ if(document.documentElement)document.documentElement.lang=uiLanguage;
+ $('language').value=uiLanguage;
+ for(const [node,source] of staticText)node.nodeValue=source.replace(source.trim(),text=>trUI(text));
+ for(const [element,name,source] of staticAttributes)element.setAttribute(name,trUI(source));
+ for(const [id,render] of localizedText)$(id).textContent=render();
+}
+captureInterface();
+try{applyLanguage(localStorage.getItem('fotofusionLanguage')||FF_EMBEDDED.settings?.language)}catch{}
+
 const app={photos:[],nextId:1,mode:'mix',seed:Math.floor(Math.random()*4294967295),main:null,job:0,layout:null,previewTimer:0,exporting:false,loading:false,focusPhoto:null,focusDraft:null,draftAuto:[],draftManual:[],drawStart:null,drawRegion:null,aiObject:null,aiFace:null,aiLoading:false,editPreview:false,scanCancel:false,drawPriority:2,packing:false,aiErrors:[],lastAnalysis:null,packAssets:null};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
@@ -148,40 +617,48 @@ function shuf(arr,r){arr=arr.slice();for(let i=arr.length-1;i>0;i--){const j=Mat
 function setStatus(s){$('status').textContent=s}
 function progress(p){$('progress').classList.toggle('show',p!==null);$('bar').style.width=p===null?'0%':Math.round(p*100)+'%'}
 function isPic(f){return /^image\//i.test(f.type)||/\.(jpe?g|png|webp|avif|gif|bmp|heic|heif|tiff?)$/i.test(f.name)}
-function loadImage(blob){return new Promise((ok,no)=>{const url=URL.createObjectURL(blob),im=new Image();im.onload=()=>ok({im,release:()=>URL.revokeObjectURL(url)});im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('Bildformat wird vom Browser nicht unterstützt.'))};im.src=url})}
+function loadImage(blob){return new Promise((ok,no)=>{const url=URL.createObjectURL(blob),im=new Image();im.onload=()=>ok({im,release:()=>URL.revokeObjectURL(url)});im.onerror=()=>{URL.revokeObjectURL(url);no(new Error(trUI('Bildformat wird vom Browser nicht unterstützt.')))};im.src=url})}
 async function decode(blob){if(typeof createImageBitmap==='function'){try{const b=await createImageBitmap(blob,{imageOrientation:'from-image'});return {im:b,release:()=>b.close()}}catch{}}return loadImage(blob)}
 function dimensions(im){return {w:im.width||im.naturalWidth,h:im.height||im.naturalHeight}}
 function hrefBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-function toBlob(c,type,q){return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('Export nicht möglich.')),type,q))}
+function toBlob(c,type,q){return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error(trUI('Export nicht möglich.'))),type,q))}
 function asDataURL(blob){return new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>{let data=String(r.result);if(!/^data:image\//i.test(data)){const ext=(blob.name||'').split('.').pop().toLowerCase(),mime=({jpg:'jpeg',jpeg:'jpeg',png:'png',webp:'webp',gif:'gif',bmp:'bmp',avif:'avif',heic:'heic',heif:'heif',tif:'tiff',tiff:'tiff'})[ext]||'jpeg';data=data.replace(/^data:[^;]*;/,'data:image/'+mime+';')}ok(data)};r.onerror=no;r.readAsDataURL(blob)})}
-function readSettings(){return {mode:app.mode,seed:app.seed,blend:+$('blend').value,variation:+$('variation').value,maxPhotos:clamp(Math.round(+$('maxPhotos').value||1),1,100),best:$('best').checked,colorMatch:$('colorMatch').checked,ratio:$('ratio').value,resolution:+$('resolution').value,customW:+$('customW').value,customH:+$('customH').value,format:$('format').value,quality:+$('quality').value,protection:$('protection').value||'strict',protectMargin:+$('protectMargin').value,useAutoRegions:$('useAutoRegions').checked,showRegions:$('showRegions').checked,fillMode:$('fillMode').value||'blur',scanScope:$('scanScope').value||'all',skipDuplicates:$('skipDuplicates').checked,faceScan:$('faceScan').value||'person',headFallback:$('headFallback').checked,prioFace:Number($('prioFace').value||1),prioPerson:Number($('prioPerson').value||2),prioAnimal:Number($('prioAnimal').value||2),prioObject:Number($('prioObject').value||4),prioGuess:Number($('prioGuess').value||5),subjectPad:Number($('subjectPad').value||0),avoidGhosts:$('avoidGhosts').checked}}
-function useSettings(s){if(!s||typeof s!=='object')return;for(const k of ['blend','variation','maxPhotos','ratio','resolution','customW','customH','format','quality','protection','protectMargin','fillMode','scanScope','faceScan','prioFace','prioPerson','prioAnimal','prioObject','prioGuess','subjectPad'])if(s[k]!==undefined&&$(k)){const el=$(k);if(el.tagName==='SELECT'){if(Array.from(el.options).some(o=>o.value===String(s[k])))el.value=String(s[k])}else if(Number.isFinite(+s[k]))el.value=String(s[k])}for(const k of ['best','colorMatch','useAutoRegions','showRegions','skipDuplicates','headFallback','avoidGhosts'])if(typeof s[k]==='boolean')$(k).checked=s[k];if(['mix','hero','equal','rows'].includes(s.mode))app.mode=s.mode; app.seed=Number.isFinite(s.seed)?s.seed>>>0:app.seed;syncUI()}
-function targetSize(s){let w,h;if(s.ratio==='custom'){w=clamp(Math.round(s.customW||3000),100,6000);h=clamp(Math.round(s.customH||2000),100,6000)}else{const [a,b]=s.ratio.split(':').map(Number),m=clamp(s.resolution||2400,600,6000);w=Math.round(m*a/Math.max(a,b));h=Math.round(m*b/Math.max(a,b))}let limited=false;if(w*h>12000000){const sc=Math.sqrt(12000000/(w*h));w=Math.floor(w*sc);h=Math.floor(h*sc);limited=true}return {w,h,limited}}
-function syncUI(){const s=readSettings(),d=targetSize(s);$('blendValue').textContent=s.blend+' %';$('variationValue').textContent=s.variation+' %';$('qualityValue').textContent=s.quality+' %';$('marginValue').textContent=s.protectMargin+' %';$('subjectPadValue').textContent=s.subjectPad+' %';$('presetField').classList.toggle('hidden',s.ratio==='custom');$('customField').classList.toggle('hidden',s.ratio!=='custom');$('qualityField').classList.toggle('hidden',s.format==='png');$('sizeLabel').textContent=d.w.toLocaleString('de-DE')+' × '+d.h.toLocaleString('de-DE')+' px · '+(d.w*d.h/1e6).toFixed(1).replace('.',',')+' MP';$('sizeWarning').textContent=d.limited?'Auf 12 MP begrenzt.':'';for(const b of document.querySelectorAll('.mode')){b.classList.toggle('active',b.dataset.mode===app.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===app.mode))}try{localStorage.setItem('fotofusionSettings',JSON.stringify(s))}catch{}}
-function updateButtons(){const any=app.photos.some(p=>p.enabled),has=app.photos.length>0,blocked=app.loading||app.exporting;for(const k of ['shuffle','autoFocus','exportTop','export'])$(k).disabled=!any||blocked;for(const k of ['clear','saveProject'])$(k).disabled=!has||blocked;$('zoom').disabled=$('canvas').hidden||blocked;$('editPreview').disabled=$('canvas').hidden||blocked;for(const k of ['addFiles','addFolder','emptyAdd','openProject'])$(k).disabled=blocked;for(const k of ['selectAll','selectNone'])$(k).disabled=blocked||!has;$('loadAI').disabled=blocked||app.aiLoading;$('packBtn').disabled=blocked||app.packing;}
+function readSettings(){return {language:uiLanguage,mode:app.mode,analysisMode:analysisMode(),photoDock:$('photoDock').value||'left',seed:app.seed,blend:+$('blend').value,variation:+$('variation').value,maxPhotos:clamp(Math.round(+$('maxPhotos').value||1),1,100),best:$('best').checked,colorMatch:$('colorMatch').checked,ratio:$('ratio').value,resolution:+$('resolution').value,customW:+$('customW').value,customH:+$('customH').value,format:$('format').value,quality:+$('quality').value,protection:$('protection').value||'strict',protectMargin:+$('protectMargin').value,useAutoRegions:$('useAutoRegions').checked,showRegions:$('showRegions').checked,fillMode:$('fillMode').value||'blur',scanScope:$('scanScope').value||'all',skipDuplicates:$('skipDuplicates').checked,faceScan:$('faceScan').value||'person',headFallback:$('headFallback').checked,prioFace:Number($('prioFace').value||1),prioPerson:Number($('prioPerson').value||2),prioAnimal:Number($('prioAnimal').value||2),prioObject:Number($('prioObject').value||4),prioGuess:Number($('prioGuess').value||5),subjectPad:Number($('subjectPad').value||0),avoidGhosts:$('avoidGhosts').checked}}
+function useSettings(s){if(!s||typeof s!=='object')return;for(const k of ['analysisMode','photoDock','blend','variation','maxPhotos','ratio','resolution','customW','customH','format','quality','protection','protectMargin','fillMode','scanScope','faceScan','prioFace','prioPerson','prioAnimal','prioObject','prioGuess','subjectPad'])if(s[k]!==undefined&&$(k)){const el=$(k);if(el.tagName==='SELECT'){if(Array.from(el.options).some(o=>o.value===String(s[k])))el.value=String(s[k])}else if(Number.isFinite(+s[k]))el.value=String(s[k])}for(const k of ['best','colorMatch','useAutoRegions','showRegions','skipDuplicates','headFallback','avoidGhosts'])if(typeof s[k]==='boolean')$(k).checked=s[k];if(['mix','hero','equal','rows'].includes(s.mode))app.mode=s.mode; app.seed=Number.isFinite(s.seed)?s.seed>>>0:app.seed;syncUI()}
+function targetSize(s){let w,h;if(s.ratio==='custom'){w=clamp(Math.round(s.customW||3000),100,8000);h=clamp(Math.round(s.customH||2000),100,8000)}else{const [a,b]=s.ratio.split(':').map(Number),m=clamp(s.resolution||2400,600,8000);w=Math.round(m*a/Math.max(a,b));h=Math.round(m*b/Math.max(a,b))}let limited=false;if(w*h>24000000){const sc=Math.sqrt(24000000/(w*h));w=Math.floor(w*sc);h=Math.floor(h*sc);limited=true}return {w,h,limited}}
+function syncUI(){const s=readSettings(),d=targetSize(s);
+ $('workspace').setAttribute('data-photos',s.photoDock);
+ const contrast=s.analysisMode==='contrast';
+ $('contrastStatus').hidden=!contrast;
+ $('aiStatus').hidden=contrast;
+ $('loadAI').hidden=contrast;
+ $('faceScan').disabled=contrast;
+ $('headFallback').disabled=contrast;
+$('blendValue').textContent=s.blend+' %';$('variationValue').textContent=s.variation+' %';$('qualityValue').textContent=s.quality+' %';$('marginValue').textContent=s.protectMargin+' %';$('subjectPadValue').textContent=s.subjectPad+' %';$('presetField').classList.toggle('hidden',s.ratio==='custom');$('customField').classList.toggle('hidden',s.ratio!=='custom');$('qualityField').classList.toggle('hidden',s.format==='png');$('sizeLabel').textContent=d.w.toLocaleString(uiLanguage==='en'?'en-US':'de-DE')+' × '+d.h.toLocaleString(uiLanguage==='en'?'en-US':'de-DE')+' px · '+(d.w*d.h/1e6).toLocaleString(uiLanguage==='en'?'en-US':'de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' MP';$('sizeWarning').textContent=d.limited?trUI('Auf 24 MP begrenzt.'):'';for(const b of document.querySelectorAll('.mode')){b.classList.toggle('active',b.dataset.mode===app.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===app.mode))}try{localStorage.setItem('fotofusionSettings',JSON.stringify(s))}catch{}}
+function updateButtons(){const any=app.photos.some(p=>p.enabled),has=app.photos.length>0,blocked=app.loading||app.exporting;for(const k of ['shuffle','autoFocus','exportTop','export'])$(k).disabled=!any||blocked;for(const k of ['clear','saveProject'])$(k).disabled=!has||blocked;$('zoom').disabled=$('canvas').hidden||blocked;$('editPreview').disabled=$('canvas').hidden||blocked;for(const k of ['addFiles','addFolder','emptyAdd','openProject'])$(k).disabled=blocked;for(const k of ['selectAll','selectNone'])$(k).disabled=blocked||!has;$('loadAI').disabled=blocked||app.aiLoading;$('analysisMode').disabled=blocked;$('packBtn').disabled=blocked||app.packing;}
 function createEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function filteredPhotos(){
  const q=($('photoSearch').value||'').trim().toLowerCase(),f=$('photoFilter').value;
  return app.photos.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(
  f==='enabled'?p.enabled:f==='manual'?(p.regionsManual||[]).length:
- f==='unmarked'?!(p.regionsManual||[]).length:f==='detected'?(p.regionsAuto||[]).some(a=>a.kind!=='guess'):true));
+ f==='unmarked'?!(p.regionsManual||[]).length:f==='detected'?detectedRegions(p,analysisMode()).some(a=>a.kind!=='guess'):true));
 }
 function updateList(){
  const list=$('photoList');list.replaceChildren();let n=app.photos.filter(p=>p.enabled).length;
- const visible=filteredPhotos();$('selectAll').textContent=visible.length<app.photos.length?'Sichtbare wählen':'Alle wählen';$('selectNone').textContent=visible.length<app.photos.length?'Sichtbare abwählen':'Alle abwählen';for(const p of visible){
- const el=createEl('div','photo'+(!p.enabled?' off':'')+(p.id===app.main?' main':'')),im=createEl('img');im.src=p.thumb;im.alt=p.name;im.title='Schutzbereiche bearbeiten';im.addEventListener('click',()=>openFocus(p));el.append(im);
+ const visible=filteredPhotos();$('selectAll').textContent=visible.length<app.photos.length?trUI('Sichtbare wählen'):trUI('Alle wählen');$('selectNone').textContent=visible.length<app.photos.length?trUI('Sichtbare abwählen'):trUI('Alle abwählen');for(const p of visible){
+ const el=createEl('div','photo'+(!p.enabled?' off':'')+(p.id===app.main?' main':'')),im=createEl('img');im.src=p.thumb;im.alt=p.name;im.title=trUI('Schutzbereiche bearbeiten');im.addEventListener('click',()=>openFocus(p));el.append(im);
  const info=createEl('div'),name=createEl('span','name',p.name);name.title=p.name;info.append(name);
- const m=(p.regionsManual||[]).length,a=(p.regionsAuto||[]).filter(r=>r.kind!=='guess'&&r.kind!=='head').length;
- info.append(createEl('div','details'+(m?' marked':''),p.w+' × '+p.h+' · '+(m?m+' manuell':p.manual?'Punktfokus':'Auto')+(a?' · '+a+' erkannt':'')+(manualP1(p)?' · ★ Prio 1':'')));
- const actions=createEl('div','mini-actions'),lab=createEl('label'),ck=createEl('input');ck.type='checkbox';ck.checked=p.enabled;ck.setAttribute('aria-label','Foto verwenden: '+p.name);
+ const m=(p.regionsManual||[]).length,a=detectedRegions(p,analysisMode()).filter(r=>r.kind!=='guess'&&r.kind!=='head').length;
+ info.append(createEl('div','details'+(m?' marked':''),p.w+' × '+p.h+' · '+(m?m+trUI(' manuell'):p.manual?trUI('Punktfokus'):'Auto')+(a?' · '+a+trUI(' erkannt'):'')+(manualP1(p)?trUI(' · ★ Prio 1'):'')));
+ const actions=createEl('div','mini-actions'),lab=createEl('label'),ck=createEl('input');ck.type='checkbox';ck.checked=p.enabled;ck.setAttribute('aria-label',trUI('Foto verwenden: ')+p.name);
  ck.onchange=()=>{p.enabled=ck.checked;if(!p.enabled&&app.main===p.id)app.main=null;updateList();queuePreview()};lab.append(ck,'Nutzen');
- const mark=createEl('button',manualP1(p)?'p1-active':m?'on':'','Motive');mark.title='Schutzbereiche für '+p.name;mark.onclick=()=>openFocus(p);
- const star=createEl('button',p.id===app.main?'on':'',p.id===app.main?'★':'☆');star.title='Als Hauptmotiv festlegen';star.setAttribute('aria-label','Hauptmotiv: '+p.name);
+ const mark=createEl('button',manualP1(p)?'p1-active':m?'on':'',trUI('Motive'));mark.title=trUI('Schutzbereiche für ')+p.name;mark.onclick=()=>openFocus(p);
+ const star=createEl('button',p.id===app.main?'on':'',p.id===app.main?'★':'☆');star.title=trUI('Als Hauptmotiv festlegen');star.setAttribute('aria-label',trUI('Hauptmotiv: ')+p.name);
  star.onclick=()=>{app.main=app.main===p.id?null:p.id;if(app.main)p.enabled=true;updateList();queuePreview()};
- const rem=createEl('button','remove danger','×');rem.title='Foto entfernen';rem.setAttribute('aria-label','Entfernen: '+p.name);rem.onclick=()=>{app.photos=app.photos.filter(x=>x.id!==p.id);if(app.main===p.id)app.main=null;updateList();queuePreview()};
+ const rem=createEl('button','remove danger','×');rem.title=trUI('Foto entfernen');rem.setAttribute('aria-label',trUI('Entfernen: ')+p.name);rem.onclick=()=>{app.photos=app.photos.filter(x=>x.id!==p.id);if(app.main===p.id)app.main=null;updateList();queuePreview()};
  actions.append(lab,mark,star,rem);info.append(actions);el.append(info);list.append(el)}
- if(!visible.length&&app.photos.length)list.append(createEl('div','sub','Keine Fotos entsprechen dem Filter.'));
- $('photoCount').textContent=app.photos.length?n+' / '+app.photos.length+' ausgewählt'+(visible.length<app.photos.length?' · '+visible.length+' sichtbar':''):'Keine Fotos';updateButtons();
+ if(!visible.length&&app.photos.length)list.append(createEl('div','sub',trUI('Keine Fotos entsprechen dem Filter.')));
+ $('photoCount').textContent=app.photos.length?n+' / '+app.photos.length+trUI(' ausgewählt')+(visible.length<app.photos.length?' · '+visible.length+trUI(' sichtbar'):''):trUI('Keine Fotos');updateButtons();
 }
 function statsFrom(im){const d=dimensions(im),sc=Math.min(1,112/Math.max(d.w,d.h)),w=Math.max(2,Math.round(d.w*sc)),h=Math.max(2,Math.round(d.h*sc)),c=cv(w,h),cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,w,h);const px=cx.getImageData(0,0,w,h).data,g=new Float32Array(w*h),sat=new Float32Array(w*h);let red=0,green=0,blue=0,sharp=0,bright=0;
 for(let i=0;i<w*h;i++){const j=i*4,r=px[j],gg=px[j+1],b=px[j+2];g[i]=.2126*r+.7152*gg+.0722*b;sat[i]=(Math.max(r,gg,b)-Math.min(r,gg,b))/255;red+=r;green+=gg;blue+=b;bright+=g[i]}
@@ -207,6 +684,32 @@ function regionFocus(regions,fallback){
  const marked=regions.filter(r=>r.kind!=='guess');const u=unionRegions(marked.length?marked:regions);
  return u?{x:u.x+u.w/2,y:u.y+u.h/2}:fallback
 }
+function initPanels(){
+ const toggles=[['togglePhotos','photoSidebar'],['toggleSettings','settingsSidebar']];
+ const groups=[...document.querySelectorAll('[data-settings-group]')];
+ let state={};
+ try{state=JSON.parse(localStorage.getItem('fotofusionPanels'))||{}}catch{}
+ const save=()=>{
+  const panels=Object.fromEntries(toggles.map(([,id])=>[id,!$(id).hidden]));
+  const sections=Object.fromEntries(groups.map(group=>[group.dataset.settingsGroup,group.open]));
+  try{localStorage.setItem('fotofusionPanels',JSON.stringify({panels,sections}))}catch{}
+ };
+ for(const [buttonId,panelId] of toggles){
+  const button=$(buttonId),panel=$(panelId);
+  const show=visible=>{panel.hidden=!visible;button.setAttribute('aria-expanded',String(visible))};
+  show(state.panels?.[panelId]!==false);
+  button.onclick=()=>{show(panel.hidden);save()};
+ }
+ for(const group of groups){
+  const open=state.sections?.[group.dataset.settingsGroup];
+  if(typeof open==='boolean')group.open=open;
+  group.addEventListener('toggle',save);
+ }
+}
+function analysisMode(){return $('analysisMode').value==='contrast'?'contrast':'ai'}
+function detectedRegions(p,mode){return mode==='contrast'?(p.regionsContrast||[]):(p.regionsAuto||[])}
+function autoFocusFor(p,mode){return mode==='contrast'?regionFocus(detectedRegions(p,mode),p.contrastFocus||p.auto):p.auto}
+function focusFor(p,mode){return p.manual||p.regionsManual?.length?p.focus:autoFocusFor(p,mode)||p.focus}
 function guessRegion(focus){return normalizeRegion({x:focus.x-.16,y:focus.y-.16,w:.32,h:.32,kind:'guess',label:'Kontrastmotiv (Schätzung)'})}
 const ANIMALS=new Set(['bird','cat','dog','horse','sheep','cow','elephant','bear','zebra','giraffe']);
 const GERMAN_CLASSES={person:'Person',bird:'Vogel',cat:'Katze',dog:'Hund',horse:'Pferd',sheep:'Schaf',cow:'Kuh',elephant:'Elefant',bear:'Bär',zebra:'Zebra',giraffe:'Giraffe',bicycle:'Fahrrad',car:'Auto',motorcycle:'Motorrad',airplane:'Flugzeug',train:'Zug',boat:'Boot',cake:'Kuchen','teddy bear':'Teddybär','sports ball':'Ball','potted plant':'Pflanze',backpack:'Rucksack',handbag:'Tasche',umbrella:'Regenschirm',bottle:'Flasche'};
@@ -214,6 +717,7 @@ function iou(a,b){const x=Math.max(a.x,b.x),y=Math.max(a.y,b.y),w=Math.max(0,Mat
 function faceInPerson(f,p){const x=f.x+f.w/2,y=f.y+f.h/2;return x>=p.x-p.w*.16&&x<=p.x+p.w*1.16&&y>=p.y-p.h*.25&&y<=p.y+p.h*.72}
 function sameFace(a,b){if(iou(a,b)>.36)return true;const ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;return Math.abs(ax-bx)<Math.min(a.w,b.w)*.40&&Math.abs(ay-by)<Math.min(a.h,b.h)*.40}
 async function detectRegions(im,fallback,settings=readSettings()){
+ if(settings.analysisMode==='contrast')return [guessRegion(fallback)].filter(Boolean);
  const d=dimensions(im),sc=Math.min(1,896/Math.max(d.w,d.h)),c=cv(Math.max(1,Math.round(d.w*sc)),Math.max(1,Math.round(d.h*sc)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const W=c.width,H=c.height,regions=[],faces=[];
  if(app.aiObject)try{
  const found=await app.aiObject.detect(c,50,.34);
@@ -221,16 +725,16 @@ async function detectRegions(im,fallback,settings=readSettings()){
  if(o.score<(k==='object'?.68:.39))continue;
  const r=regionFromPixels(...o.bbox,W,H,k,GERMAN_CLASSES[o.class]||o.class,o.score);
  if(r&&(k!=='object'||r.w*r.h>.025))regions.push(r)}
- }catch(e){recordIssue('Objekterkennung',e)}
+ }catch(e){recordIssue(trUI('Objekterkennung'),e)}
  let native=null;if('FaceDetector' in window)try{native=new FaceDetector({fastMode:false,maxDetectedFaces:30})}catch{}
  async function scanFace(box,tag){
    // Crop the oriented original, not the low-resolution object detector input.
    const sw=box.w*d.w,sh=box.h*d.h;if(sw<8||sh<8)return;
    const scale=Math.min(640/Math.max(sw,sh),Math.max(1,240/Math.min(sw,sh)));
    const a=cv(Math.max(1,Math.round(sw*scale)),Math.max(1,Math.round(sh*scale)));a.getContext('2d').drawImage(im,box.x*d.w,box.y*d.h,sw,sh,0,0,a.width,a.height);
-   const add=(x,y,w,h,score)=>{const f=normalizeRegion({x:box.x+x/a.width*box.w,y:box.y+y/a.height*box.h,w:w/a.width*box.w,h:h/a.height*box.h,kind:'face',label:'Gesicht'+(tag?' · '+tag:''),score});if(!f)return;const index=faces.findIndex(q=>sameFace(q,f));if(index<0)faces.push(f);else if(f.score>faces[index].score)faces[index]=f};
+   const add=(x,y,w,h,score)=>{const f=normalizeRegion({x:box.x+x/a.width*box.w,y:box.y+y/a.height*box.h,w:w/a.width*box.w,h:h/a.height*box.h,kind:'face',label:trUI('Gesicht')+(tag?' · '+tag:''),score});if(!f)return;const index=faces.findIndex(q=>sameFace(q,f));if(index<0)faces.push(f);else if(f.score>faces[index].score)faces[index]=f};
    if(native)try{for(const f of await native.detect(a)){const b=f.boundingBox;add(b.x,b.y,b.width,b.height,1)}}catch{native=null}
-   if(app.aiFace)try{for(const f of await app.aiFace.estimateFaces(a,false)){const p=f.topLeft,q=f.bottomRight,score=Array.isArray(f.probability)?f.probability[0]:Number(f.probability)||.8;if(p&&q&&score>=.42)add(p[0],p[1],q[0]-p[0],q[1]-p[1],score)}}catch(e){recordIssue('Gesichtserkennung '+tag,e)}
+   if(app.aiFace)try{for(const f of await app.aiFace.estimateFaces(a,false)){const p=f.topLeft,q=f.bottomRight,score=Array.isArray(f.probability)?f.probability[0]:Number(f.probability)||.8;if(p&&q&&score>=.42)add(p[0],p[1],q[0]-p[0],q[1]-p[1],score)}}catch(e){recordIssue(trUI('Gesichtserkennung ')+tag,e)}
    a.width=1;a.height=1;
  }
  await scanFace({x:0,y:0,w:1,h:1},'');
@@ -260,13 +764,13 @@ async function detectRegions(im,fallback,settings=readSettings()){
  return normalizedArray(regions);
 }
 
-function loadScript(url,globalName){if(window[globalName])return Promise.resolve();return new Promise((ok,no)=>{const el=document.createElement('script');let done=false;const finish=(error)=>{if(done)return;done=true;clearTimeout(timer);if(error){el.remove();no(error)}else ok()};const timer=setTimeout(()=>finish(new Error('Zeitüberschreitung beim Laden von '+globalName)),45000);el.src=url;el.async=true;el.crossOrigin='anonymous';el.onload=()=>window[globalName]?finish():finish(new Error(globalName+' nicht verfügbar'));el.onerror=()=>finish(new Error(globalName+' konnte nicht geladen werden'));document.head.appendChild(el)})}
-function withTimeout(p,ms){return new Promise((ok,no)=>{const timer=setTimeout(()=>no(new Error('Modell-Download dauerte zu lange')),ms);p.then(v=>{clearTimeout(timer);ok(v)},e=>{clearTimeout(timer);no(e)})})}
+function loadScript(url,globalName){if(window[globalName])return Promise.resolve();return new Promise((ok,no)=>{const el=document.createElement('script');let done=false;const finish=(error)=>{if(done)return;done=true;clearTimeout(timer);if(error){el.remove();no(error)}else ok()};const timer=setTimeout(()=>finish(new Error(trUI('Zeitüberschreitung beim Laden von ')+globalName)),45000);el.src=url;el.async=true;el.crossOrigin='anonymous';el.onload=()=>window[globalName]?finish():finish(new Error(globalName+trUI(' nicht verfügbar')));el.onerror=()=>finish(new Error(globalName+trUI(' konnte nicht geladen werden')));document.head.appendChild(el)})}
+function withTimeout(p,ms){return new Promise((ok,no)=>{const timer=setTimeout(()=>no(new Error(trUI('Modell-Download dauerte zu lange'))),ms);p.then(v=>{clearTimeout(timer);ok(v)},e=>{clearTimeout(timer);no(e)})})}
 async function loadAI(){
- if(app.loading||app.exporting||app.aiLoading)return;
+ if(app.loading||app.exporting||app.aiLoading||analysisMode()==='contrast')return;
  if(app.aiObject&&app.aiFace){await analyzeAll();return}
  // Der explizite Klick auf KI aktivieren startet die lokalen Modelle; kein blockierender Browserdialog.
- app.aiLoading=true;app.loading=true;app.job++;updateButtons();$('aiStatus').className='model-status';$('aiStatus').textContent='KI-Modelle werden geladen …';setStatus('KI-Modelle werden heruntergeladen …');progress(0);
+ app.aiLoading=true;app.loading=true;app.job++;updateButtons();$('aiStatus').className='model-status';liveText('aiStatus',()=>trUI('KI-Modelle werden geladen …'));setStatus(trUI('KI-Modelle werden heruntergeladen …'));progress(0);
  try{
  await loadComponent('tf');await window.tf.ready();if(FF_EMBEDDED.models)registerOfflineModels();
  const results=await Promise.allSettled([
@@ -274,43 +778,48 @@ async function loadAI(){
  app.aiFace?Promise.resolve(app.aiFace):(async()=>{await loadComponent('blazeface');return withTimeout(window.blazeface.load({maxFaces:20,modelUrl:FF_EMBEDDED.models?OFFLINE_URL+'face/model.json':MODEL_URLS.face}),120000)})()
  ]);
  if(results[0].status==='fulfilled')app.aiObject=results[0].value;
- if(results[1].status==='fulfilled')app.aiFace=results[1].value;for(let i=0;i<results.length;i++)if(results[i].status==='rejected')recordIssue(i===0?'COCO-SSD laden':'BlazeFace laden',results[i].reason);
- if(!app.aiObject&&!app.aiFace)throw new Error('Modelle konnten nicht geladen werden.');
- $('aiStatus').className='model-status ready';$('aiStatus').textContent=(app.aiObject?'Personen, Tiere und Objekte aktiv. ':'Objekterkennung nicht verfügbar. ')+(app.aiFace?'Gesichter aktiv.':'Gesichter über Browser, falls unterstützt.')+' Neue Fotos werden automatisch analysiert.';
- $('loadAI').textContent=app.aiObject&&app.aiFace?'KI erneut analysieren':'Fehlendes KI-Modell erneut versuchen';
- setStatus('KI aktiviert.');
- }catch(e){recordIssue('KI aktivieren',e);$('aiStatus').className='model-status error';$('aiStatus').textContent='KI nicht vollständig verfügbar: '+e.message+' Offline-Auswahl bleibt nutzbar.';setStatus('KI-Download fehlgeschlagen; manuelle Motivauswahl verfügbar.')}
+ if(results[1].status==='fulfilled')app.aiFace=results[1].value;for(let i=0;i<results.length;i++)if(results[i].status==='rejected')recordIssue(i===0?trUI('COCO-SSD laden'):trUI('BlazeFace laden'),results[i].reason);
+ if(!app.aiObject&&!app.aiFace)throw new Error(trUI('Modelle konnten nicht geladen werden.'));
+ $('aiStatus').className='model-status ready';liveText('aiStatus',()=>(app.aiObject?trUI('Personen, Tiere und Objekte aktiv. '):trUI('Objekterkennung nicht verfügbar. '))+(app.aiFace?trUI('Gesichter aktiv.'):trUI('Gesichter über Browser, falls unterstützt.'))+trUI(' Neue Fotos werden automatisch analysiert.'));
+ liveText('loadAI',()=>app.aiObject&&app.aiFace?trUI('KI erneut analysieren'):trUI('Fehlendes KI-Modell erneut versuchen'));
+ setStatus(trUI('KI aktiviert.'));
+ }catch(e){recordIssue(trUI('KI aktivieren'),e);$('aiStatus').className='model-status error';liveText('aiStatus',()=>trUI('KI nicht vollständig verfügbar: ')+e.message+trUI(' Offline-Auswahl bleibt nutzbar.'));setStatus(trUI('KI-Download fehlgeschlagen; manuelle Motivauswahl verfügbar.'))}
  finally{app.loading=false;app.aiLoading=false;progress(null);updateButtons()}
  if(app.aiObject||app.aiFace)await analyzeAll();else queuePreview();
 }
 async function analyzeAll(){
  if(app.loading||app.exporting)return;
- app.loading=true;app.scanCancel=false;app.job++;clearTimeout(app.previewTimer);updateButtons();let count=0;const scope=$('scanScope').value,items=scope==='filtered'?filteredPhotos():scope==='enabled'?app.photos.filter(p=>p.enabled):app.photos.slice();$('stopScan').hidden=false;$('stopScan').textContent='Analyse stoppen';
- try{for(let i=0;i<items.length&&!app.scanCancel;i++){const p=items[i];setStatus('Motive analysieren … '+(i+1)+'/'+items.length);progress((i+1)/items.length);
+ if(analysisMode()==='contrast'){
+  for(const p of app.photos)if(p.contrastFocus)p.regionsContrast=[guessRegion(p.contrastFocus)].filter(Boolean);
+  updateList();queuePreview();return;
+ }
+ app.loading=true;app.scanCancel=false;app.job++;clearTimeout(app.previewTimer);updateButtons();let count=0;const scope=$('scanScope').value,items=scope==='filtered'?filteredPhotos():scope==='enabled'?app.photos.filter(p=>p.enabled):app.photos.slice();$('stopScan').hidden=false;liveText('stopScan',()=>trUI('Analyse stoppen'));
+ try{for(let i=0;i<items.length&&!app.scanCancel;i++){const p=items[i];setStatus(trUI('Motive analysieren … ')+(i+1)+'/'+items.length);progress((i+1)/items.length);
  try{const {im,release}=await decode(p.file);try{const stats=statsFrom(im);p.regionsAuto=await detectRegions(im,stats.focus);p.auto=regionFocus(p.regionsAuto,stats.focus);if(!p.manual&&!p.regionsManual?.length)p.focus={...p.auto};count+=p.regionsAuto.filter(r=>r.kind!=='guess'&&r.kind!=='head').length}finally{release()}}catch(e){console.warn(e)}await sleep()}
- app.lastAnalysis={time:new Date().toISOString(),scope,requested:items.length,detected:count,stopped:app.scanCancel};setStatus((app.scanCancel?'Analyse gestoppt: ':'Analyse fertig: ')+count+' erkannte Motive. Manuelle Auswahl bleibt erhalten.');
+ app.lastAnalysis={time:new Date().toISOString(),scope,requested:items.length,detected:count,stopped:app.scanCancel};setStatus((app.scanCancel?trUI('Analyse gestoppt: '):trUI('Analyse fertig: '))+count+trUI(' erkannte Motive. Manuelle Auswahl bleibt erhalten.'));
  }finally{app.loading=false;$('stopScan').hidden=true;progress(null);updateList();queuePreview()}
 }
 async function makePhoto(file,meta={}){
  const {im,release}=await decode(file);try{
- const d=dimensions(im);if(!d.w||!d.h)throw new Error('Ungültiges Bild');const stats=statsFrom(im);
- const regionsAuto=Array.isArray(meta.regionsAuto)?normalizedArray(meta.regionsAuto):await detectRegions(im,stats.focus),regionsManual=normalizedArray(meta.regionsManual,'manual'),auto=regionFocus(regionsAuto,stats.focus);
+ const d=dimensions(im);if(!d.w||!d.h)throw new Error(trUI('Ungültiges Bild'));const stats=statsFrom(im);
+ const regionsContrast=Array.isArray(meta.regionsContrast)?normalizedArray(meta.regionsContrast):[guessRegion(stats.focus)].filter(Boolean);
+ const regionsAuto=Array.isArray(meta.regionsAuto)?normalizedArray(meta.regionsAuto):analysisMode()==='contrast'?regionsContrast.slice():await detectRegions(im,stats.focus),regionsManual=normalizedArray(meta.regionsManual,'manual'),auto=regionFocus(regionsAuto,stats.focus);
  const sc=Math.min(1,900/Math.max(d.w,d.h)),t=cv(Math.max(1,Math.round(d.w*sc)),Math.max(1,Math.round(d.h*sc))),tc=t.getContext('2d');
  tc.fillStyle='#20262e';tc.fillRect(0,0,t.width,t.height);tc.drawImage(im,0,0,t.width,t.height);const id=app.nextId++;
  const focus=meta.focus&&Number.isFinite(meta.focus.x)&&Number.isFinite(meta.focus.y)?{x:clamp(meta.focus.x,0,1),y:clamp(meta.focus.y,0,1)}:regionsManual.length?regionFocus(regionsManual,auto):auto;
- return {id,name:String(meta.name||file.name||'Foto '+id).slice(0,500),file,w:d.w,h:d.h,thumb:t.toDataURL('image/jpeg',.84),auto,focus,manual:!!meta.manual,regionsAuto,regionsManual,enabled:meta.enabled!==false,mean:stats.mean,quality:stats.quality};
+ return {id,name:String(meta.name||file.name||trUI('Foto ')+id).slice(0,500),file,w:d.w,h:d.h,thumb:t.toDataURL('image/jpeg',.84),auto,focus,manual:!!meta.manual,contrastFocus:stats.focus,regionsAuto,regionsContrast,regionsManual,enabled:meta.enabled!==false,mean:stats.mean,quality:stats.quality};
  }finally{release()}
 }
-async function addPhotos(files,meta=null){if(app.loading||app.exporting)return;let candidates=[...files].filter(isPic);const initialCount=candidates.length;let skipped=0;if(!meta&&$('skipDuplicates').checked){const sig=f=>[f.name,f.size,f.lastModified].join('|'),seen=new Set(app.photos.map(p=>sig(p.file)));candidates=candidates.filter(f=>{const k=sig(f);if(seen.has(k))return false;seen.add(k);return true});skipped=initialCount-candidates.length}$('importNote').textContent=skipped?skipped+' Datei(en) mit identischem Namen, Größe und Datum übersprungen.':'';if(!candidates.length){setStatus(skipped?'Keine neuen Fotos hinzugefügt – Duplikate übersprungen.':'Keine unterstützten Fotodateien gefunden.');return}const allowed=candidates.slice(0,200-app.photos.length);if(!allowed.length){setStatus('Maximal 200 Fotos pro Projekt.');return}app.job++;app.loading=true;app.scanCancel=false;updateButtons();let errors=[],count=0;for(let i=0;i<allowed.length;i++){setStatus('Foto '+(i+1)+' von '+allowed.length+' wird eingelesen …');progress(i/allowed.length);try{const p=await makePhoto(allowed[i],meta?.[i]);app.photos.push(p);count++}catch(e){errors.push(allowed[i].name)}if(i%3===0)await sleep()}app.loading=false;progress(null);updateList();setStatus(count+' Fotos hinzugefügt'+(errors.length?' · '+errors.length+' nicht lesbar: '+errors.slice(0,3).join(', '):'')+(allowed.length<candidates.length?' · Limit 200 erreicht':'')+'.');queuePreview()}
+async function addPhotos(files,meta=null){if(app.loading||app.exporting)return;let candidates=[...files].filter(isPic);const initialCount=candidates.length;let skipped=0;if(!meta&&$('skipDuplicates').checked){const sig=f=>[f.name,f.size,f.lastModified].join('|'),seen=new Set(app.photos.map(p=>sig(p.file)));candidates=candidates.filter(f=>{const k=sig(f);if(seen.has(k))return false;seen.add(k);return true});skipped=initialCount-candidates.length}liveText('importNote',()=>skipped?skipped+trUI(' Datei(en) mit identischem Namen, Größe und Datum übersprungen.'):'');if(!candidates.length){setStatus(skipped?trUI('Keine neuen Fotos hinzugefügt – Duplikate übersprungen.'):trUI('Keine unterstützten Fotodateien gefunden.'));return}const allowed=candidates.slice(0,200-app.photos.length);if(!allowed.length){setStatus(trUI('Maximal 200 Fotos pro Projekt.'));return}app.job++;app.loading=true;app.scanCancel=false;updateButtons();let errors=[],count=0;for(let i=0;i<allowed.length;i++){setStatus(trUI('Foto ')+(i+1)+trUI(' von ')+allowed.length+trUI(' wird eingelesen …'));progress(i/allowed.length);try{const p=await makePhoto(allowed[i],meta?.[i]);app.photos.push(p);count++}catch(e){errors.push(allowed[i].name)}if(i%3===0)await sleep()}app.loading=false;progress(null);updateList();setStatus(count+trUI(' Fotos hinzugefügt')+(errors.length?' · '+errors.length+trUI(' nicht lesbar: ')+errors.slice(0,3).join(', '):'')+(allowed.length<candidates.length?trUI(' · Limit 200 erreicht'):'')+'.');queuePreview()}
 function openFocus(p){
- if(app.loading||app.exporting)return;app.focusPhoto=p;app.focusDraft={...p.focus};app.draftAuto=(p.regionsAuto||[]).map(r=>({...r}));app.draftManual=(p.regionsManual||[]).map(r=>({...r}));app.drawStart=null;app.drawRegion=null;
+ if(app.loading||app.exporting)return;app.focusPhoto=p;app.focusDraft={...focusFor(p,analysisMode())};app.draftAuto=detectedRegions(p,analysisMode()).map(r=>({...r}));app.draftManual=(p.regionsManual||[]).map(r=>({...r}));app.drawStart=null;app.drawRegion=null;
  const items=filteredPhotos(),nav=items.includes(p)?items:app.photos,idx=nav.indexOf(p);app.focusNav=nav.map(p=>p.id);$('focusTitle').textContent=(idx+1)+' / '+nav.length+' – '+p.name;$('focusImg').src=p.thumb;$('focusDialog').hidden=false;
  $('prevPhoto').disabled=idx<=0;$('nextPhoto').disabled=idx>=nav.length-1;renderRegionList();requestAnimationFrame(markFocus);
 }
 function drawBox(r,frameRect,imgRect,drawing=false){
  const el=createEl('div','region-box '+(r.kind==='manual'?'manual':r.kind==='guess'?'guess':'')+(drawing?' drawing':''));
  el.style.left=(imgRect.left-frameRect.left+r.x*imgRect.width)+'px';el.style.top=(imgRect.top-frameRect.top+r.y*imgRect.height)+'px';el.style.width=r.w*imgRect.width+'px';el.style.height=r.h*imgRect.height+'px';
- if(r.kind==='manual'&&r.priority===1)el.classList.add('p1');if(!drawing)el.append(createEl('span','',r.kind==='manual'&&r.priority===1?'★ Prio 1':r.label));$('regionLayer').append(el);
+ if(r.kind==='manual'&&r.priority===1)el.classList.add('p1');if(!drawing)el.append(createEl('span','',r.kind==='manual'&&r.priority===1?trUI('★ Prio 1'):regionLabel(r.label)));$('regionLayer').append(el);
 }
 function markFocus(){
  if(!app.focusDraft||$('focusDialog').hidden)return;
@@ -320,17 +829,17 @@ function markFocus(){
 }
 function renderRegionList(){
  const list=$('regionList');list.replaceChildren();
- const add=(arr,type)=>arr.forEach((r,i)=>{const chip=createEl('div','region-chip '+(type==='manual'?'manual':r.kind==='guess'?'guess':''));chip.append(createEl('span','',type==='manual'?(r.priority===1?'★ Prio 1 · ':'Bereich ')+(i+1):r.label+(r.kind!=='guess'&&r.score<1?' '+Math.round(r.score*100)+' %':'')));
- if(type==='manual'){if(r.priority===1)chip.classList.add('p1');const pr=createEl('button',r.priority===1?'p1-active':'',r.priority===1?'P1':'P2');pr.title='Manuelle Priorität umschalten';pr.onclick=()=>{r.priority=r.priority===1?2:1;renderRegionList();markFocus()};chip.append(pr)}const btn=createEl('button','danger','×');btn.title='Bereich entfernen';btn.setAttribute('aria-label',r.label+' entfernen');btn.onclick=()=>{arr.splice(i,1);renderRegionList();markFocus()};chip.append(btn);list.append(chip)});
+ const add=(arr,type)=>arr.forEach((r,i)=>{const chip=createEl('div','region-chip '+(type==='manual'?'manual':r.kind==='guess'?'guess':''));chip.append(createEl('span','',type==='manual'?(r.priority===1?trUI('★ Prio 1 · '):trUI('Bereich '))+(i+1):regionLabel(r.label)+(r.kind!=='guess'&&r.score<1?' '+Math.round(r.score*100)+' %':'')));
+ if(type==='manual'){if(r.priority===1)chip.classList.add('p1');const pr=createEl('button',r.priority===1?'p1-active':'',r.priority===1?'P1':'P2');pr.title=trUI('Manuelle Priorität umschalten');pr.onclick=()=>{r.priority=r.priority===1?2:1;renderRegionList();markFocus()};chip.append(pr)}const btn=createEl('button','danger','×');btn.title=trUI('Bereich entfernen');btn.setAttribute('aria-label',regionLabel(r.label)+trUI(' entfernen'));btn.onclick=()=>{arr.splice(i,1);renderRegionList();markFocus()};chip.append(btn);list.append(chip)});
  add(app.draftManual,'manual');add(app.draftAuto,'auto');
- $('regionCount').textContent=app.draftManual.length+' manuell · '+app.draftAuto.length+' automatisch markiert';
+ $('regionCount').textContent=app.draftManual.length +trUI(' manuell')+' · '+app.draftAuto.length+trUI(' automatisch markiert');
  $('undoRegion').disabled=!app.draftManual.length;$('clearManual').disabled=!app.draftManual.length;
 }
 function pointerPos(e){const r=$('focusImg').getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)}}
 $('focusImg').onload=markFocus;
 $('focusImg').addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();app.drawStart=pointerPos(e);app.drawRegion=null;try{$('focusImg').setPointerCapture(e.pointerId)}catch{}});
-$('focusImg').addEventListener('pointermove',e=>{if(!app.drawStart)return;const q=pointerPos(e),a=app.drawStart;app.drawRegion={x:Math.min(a.x,q.x),y:Math.min(a.y,q.y),w:Math.abs(q.x-a.x),h:Math.abs(q.y-a.y),kind:'manual',label:'Manuell',priority:app.drawPriority};markFocus()});
-$('focusImg').addEventListener('pointerup',e=>{if(!app.drawStart)return;const q=pointerPos(e),a=app.drawStart,r=normalizeRegion({x:Math.min(a.x,q.x),y:Math.min(a.y,q.y),w:Math.abs(q.x-a.x),h:Math.abs(q.y-a.y),kind:'manual',label:'Manuell',priority:app.drawPriority});
+$('focusImg').addEventListener('pointermove',e=>{if(!app.drawStart)return;const q=pointerPos(e),a=app.drawStart;app.drawRegion={x:Math.min(a.x,q.x),y:Math.min(a.y,q.y),w:Math.abs(q.x-a.x),h:Math.abs(q.y-a.y),kind:'manual',label:trUI('Manuell'),priority:app.drawPriority};markFocus()});
+$('focusImg').addEventListener('pointerup',e=>{if(!app.drawStart)return;const q=pointerPos(e),a=app.drawStart,r=normalizeRegion({x:Math.min(a.x,q.x),y:Math.min(a.y,q.y),w:Math.abs(q.x-a.x),h:Math.abs(q.y-a.y),kind:'manual',label:trUI('Manuell'),priority:app.drawPriority});
  if(r&&r.w>.012&&r.h>.012){if(app.draftManual.length<120){app.draftManual.push(r);app.focusDraft=regionFocus(app.draftManual,app.focusDraft)}}else{app.focusDraft=q}
  app.drawStart=null;app.drawRegion=null;renderRegionList();markFocus();
 });
@@ -340,10 +849,13 @@ $('normalDraw').onclick=()=>chooseDrawPriority(2);$('p1Draw').onclick=()=>choose
 $('wholePhoto').onclick=()=>{app.draftManual=[{x:0,y:0,w:1,h:1,kind:'manual',label:'Ganzes Bild',score:1,priority:app.drawPriority}];app.focusDraft={x:.5,y:.5};renderRegionList();markFocus()};
 $('undoRegion').onclick=()=>{app.draftManual.pop();renderRegionList();markFocus()};
 $('clearManual').onclick=()=>{app.draftManual=[];renderRegionList();markFocus()};
-$('resetFocus').onclick=()=>{if(app.focusPhoto){app.focusDraft={...app.focusPhoto.auto};markFocus()}};
+$('resetFocus').onclick=()=>{if(app.focusPhoto){app.focusDraft={...autoFocusFor(app.focusPhoto,analysisMode())};markFocus()}};
 function commitFocus(){
- if(!app.focusPhoto)return;const p=app.focusPhoto;p.regionsManual=normalizedArray(app.draftManual,'manual');p.regionsAuto=normalizedArray(app.draftAuto);p.auto=regionFocus(p.regionsAuto,p.auto);
- p.focus={...app.focusDraft};p.manual=p.regionsManual.length>0||Math.abs(p.focus.x-p.auto.x)+Math.abs(p.focus.y-p.auto.y)>.001;
+ if(!app.focusPhoto)return;const p=app.focusPhoto;p.regionsManual=normalizedArray(app.draftManual,'manual');const mode=analysisMode();
+ if(mode==='contrast')p.regionsContrast=normalizedArray(app.draftAuto);
+ else{p.regionsAuto=normalizedArray(app.draftAuto);p.auto=regionFocus(p.regionsAuto,p.auto)}
+ const automatic=autoFocusFor(p,mode);
+ p.focus={...app.focusDraft};p.manual=p.regionsManual.length>0||Math.abs(p.focus.x-automatic.x)+Math.abs(p.focus.y-automatic.y)>.001;
  updateList();queuePreview();
 }
 function moveFocus(step){const nav=app.focusNav||app.photos.map(p=>p.id),idx=nav.indexOf(app.focusPhoto?.id),nextId=nav[idx+step];commitFocus();const p=app.photos.find(p=>p.id===nextId);if(p)openFocus(p);else $('focusDialog').hidden=true}
@@ -363,7 +875,7 @@ function selectPhotos(s){
  const q=p.quality*.5+distance*.20+semantic+r()*.025;if(q>score){best=i;score=q}}out.push(pool.splice(best,1)[0])}return out
 }
 function activeRegions(p,s){
- const man=p.regionsManual||[],aut=s.useAutoRegions===false?[]:(p.regionsAuto||[]);
+ const man=p.regionsManual||[],aut=s.useAutoRegions===false?[]:detectedRegions(p,s.analysisMode);
  const raw=s.protection==='off'?man.filter(r=>r.priority===1):man.concat(man.length?aut.filter(r=>r.kind!=='guess'):aut);
  return raw.map(r=>{
   const priority=regionPriority(r,s);if(!priority)return null;
@@ -387,8 +899,8 @@ const {a,b,vertical,frac}=best;let ra,rb;if(vertical){ra={x,y,w:w*frac,h};rb={x:
 function gridLayout(photos,W,H,r){const n=photos.length,average=photos.reduce((a,p)=>a+p.w/p.h,0)/n;let rows=1,best=Infinity;for(let k=1;k<=n;k++){const cols=Math.ceil(n/k),cell=W/cols/(H/k),loss=Math.abs(Math.log(cell/average))+(cols*k-n)/n*.22;if(loss<best){best=loss;rows=k}}let pos=0,tiles=[];for(let row=0;row<rows;row++){const cnt=Math.floor(n/rows)+(row<n%rows?1:0);for(let col=0;col<cnt;col++){tiles.push({p:photos[pos++],x:col/cnt,y:row/rows,w:1/cnt,h:1/rows})}}return tiles}
 function makeLayout(s,W,H){const photos=selectPhotos(s);if(!photos.length)return [];const r=rng(s.seed),ordered=shuf(photos,r);if(s.mode==='rows')return gridLayout(ordered,W,H,r);const hero=photos.find(p=>p.id===app.main)||(s.mode==='hero'?photos.slice().sort((a,b)=>b.quality-a.quality)[0]:null);const variation=s.mode==='equal'?0:s.variation/100;const weights=ordered.map(p=>({p,weight:Math.max(.35,1+(r()-.5)*variation*1.35)*(hero===p?(s.mode==='hero'?3.5:2.05):1)*(s.mode==='equal'?1:manualP1(p)?1.65:1+(6-photoPriority(p,s))*.10)}));let best=null;for(let i=0;i<5;i++){// normalized coordinate space scaled to true aspect for optimization
 const a=W/H,rects=recursive(weights,{x:0,y:0,w:a,h:1},r,variation,s.mode,s).map(t=>({...t,x:t.x/a,w:t.w/a}));let score=rects.reduce((sum,t)=>sum+costCell(t.p,t.w*W,t.h*H,s)*Math.sqrt(t.w*t.h),0);if(hero){const t=rects.find(x=>x.p===hero);score+=(1-t.w*t.h)*.14;score+=Math.hypot(t.x+t.w/2-.5,t.y+t.h/2-.5)*.24}if(!best||score<best.score)best={score,tiles:rects}}return best.tiles}
-function cropFor(p,tw,th,sourceW,sourceH){const ratio=tw/th,src=sourceW/sourceH;let sw=sourceW,sh=sourceH;if(src>ratio)sw=sourceH*ratio;else sh=sourceW/ratio;const sx=clamp(p.focus.x*sourceW-sw/2,0,sourceW-sw),sy=clamp(p.focus.y*sourceH-sh/2,0,sourceH-sh);return {sx,sy,sw,sh}}
-function tileBounds(t,W,H,blend){const x0=Math.round(t.x*W),y0=Math.round(t.y*H),x1=Math.round((t.x+t.w)*W),y1=Math.round((t.y+t.h)*H),edge=Math.round(Math.min(x1-x0,y1-y0)*blend/100),l=x0===0?0:edge,rr=x1===W?0:edge,tt=y0===0?0:edge,bb=y1===H?0:edge;return {x0,y0,x1,y1,l,rr,tt,bb,x:Math.max(0,x0-l),y:Math.max(0,y0-tt),r:Math.min(W,x1+rr),b:Math.min(H,y1+bb)}}
+function cropFor(p,tw,th,sourceW,sourceH,focus=p.focus){const ratio=tw/th,src=sourceW/sourceH;let sw=sourceW,sh=sourceH;if(src>ratio)sw=sourceH*ratio;else sh=sourceW/ratio;const sx=clamp(focus.x*sourceW-sw/2,0,sourceW-sw),sy=clamp(focus.y*sourceH-sh/2,0,sourceH-sh);return {sx,sy,sw,sh}}
+function tileBounds(t,W,H,blend,sharedEdge){const x0=Math.round(t.x*W),y0=Math.round(t.y*H),x1=Math.round((t.x+t.w)*W),y1=Math.round((t.y+t.h)*H),edge=sharedEdge??Math.round(Math.min(x1-x0,y1-y0)*blend/100),l=x0===0?0:edge,rr=x1===W?0:edge,tt=y0===0?0:edge,bb=y1===H?0:edge;return {x0,y0,x1,y1,l,rr,tt,bb,x:Math.max(0,x0-l),y:Math.max(0,y0-tt),r:Math.min(W,x1+rr),b:Math.min(H,y1+bb)}}
 function weight1(v,lo,hi,a,b){let w=1;if(a>0)w*=smooth((v-lo+a)/(2*a));else if(v<lo)w=0;if(b>0)w*=smooth((hi+b-v)/(2*b));else if(v>=hi)w=0;return w}
 /* Map original photo into its expanded tile. The protected union fits inside the
    core, never inside the overlapping fringe. If cover cannot fit, use contain
@@ -406,7 +918,8 @@ function planPlacement(p,b,s){
  function bounds(scale){
   return {x0:safe.x-u.x*sw*scale,x1:safe.x+safe.w-(u.x+u.w)*sw*scale,y0:safe.y-u.y*sh*scale,y1:safe.y+safe.h-(u.y+u.h)*sh*scale};
  }
- let scale=cover,dx=clamp(W/2-p.focus.x*sw*scale,W-sw*scale,0),dy=clamp(H/2-p.focus.y*sh*scale,H-sh*scale,0),fallback=false;
+ const focus=focusFor(p,s.analysisMode);
+ let scale=cover,dx=clamp(W/2-focus.x*sw*scale,W-sw*scale,0),dy=clamp(H/2-focus.y*sh*scale,H-sh*scale,0),fallback=false;
  if(u){
   const idealX=safe.x+safe.w/2-(u.x+u.w/2)*sw*scale,idealY=safe.y+safe.h/2-(u.y+u.h/2)*sh*scale,L=bounds(scale);
   const x0=Math.max(W-sw*scale,L.x0),x1=Math.min(0,L.x1),y0=Math.max(H-sh*scale,L.y0),y1=Math.min(0,L.y1);
@@ -434,7 +947,7 @@ function paintPhoto(tc,im,p,plan,tw,th,s){
    else{
      // Two-stage blurred backdrop, with high-quality smoothing and optional native blur.
      const down=Math.max(1,Math.min(tw,th)/58),bw=Math.max(3,Math.round(tw/down)),bh=Math.max(3,Math.round(th/down)),bg=cv(bw,bh),bc=bg.getContext('2d');
-     const c=cropFor(p,bw,bh,p.w,p.h);bc.imageSmoothingEnabled=true;bc.imageSmoothingQuality='high';bc.drawImage(im,c.sx,c.sy,c.sw,c.sh,0,0,bw,bh);
+     const c=cropFor(p,bw,bh,p.w,p.h,focusFor(p,s.analysisMode));bc.imageSmoothingEnabled=true;bc.imageSmoothingQuality='high';bc.drawImage(im,c.sx,c.sy,c.sw,c.sh,0,0,bw,bh);
      const radius=Math.max(4,Math.min(tw,th)*.085),overscan=radius*2.3;
      tc.save();try{tc.filter='blur('+radius+'px)'}catch{}
      tc.drawImage(bg,-overscan,-overscan,tw+overscan*2,th+overscan*2);tc.restore();bg.width=1;bg.height=1;
@@ -442,13 +955,21 @@ function paintPhoto(tc,im,p,plan,tw,th,s){
  }
  tc.drawImage(im,plan.dx,plan.dy,plan.w,plan.h);
 }
+function maskFeather(v,lo,hi,coreLo,coreHi,width){
+ if(v<lo)return smooth(1-(lo-v)/Math.max(.5,Math.min(width,lo-coreLo)));
+ if(v>hi)return smooth(1-(v-hi)/Math.max(.5,Math.min(width,coreHi-hi)));
+ return 1;
+}
 async function compose(tiles,W,H,s,onProgress,valid){
+ // Neighboring tiles use complementary weights across the same strip.
+ const smallest=Math.min(...tiles.map(t=>Math.min(t.w*W,t.h*H)));
+ const edge=Math.round(smallest*s.blend/100);
  const accum=new Float32Array(W*H*4),out=cv(W,H),ctx=out.getContext('2d',{alpha:false}),global=[0,0,0];
  // Only allocate the extra 4 bytes/pixel when region protection is active.
  const mask=tiles.some(t=>activeRegions(t.p,s).length)?new Uint8ClampedArray(W*H*4):null,report={regions:[],fallback:0,clipped:0};
  for(const t of tiles)for(let k=0;k<3;k++)global[k]+=t.p.mean[k]/tiles.length;
  for(let i=0;i<tiles.length;i++){
-  if(!valid())throw new Error('CANCEL');const t=tiles[i],b=tileBounds(t,W,H,s.blend),tw=b.r-b.x,th=b.b-b.y;if(tw<1||th<1)continue;
+  if(!valid())throw new Error('CANCEL');const t=tiles[i],b=tileBounds(t,W,H,s.blend,edge),tw=b.r-b.x,th=b.b-b.y;if(tw<1||th<1)continue;
   const tmp=cv(tw,th),tc=tmp.getContext('2d',{willReadFrequently:true});tc.fillStyle='#20262e';tc.fillRect(0,0,tw,th);
   const plan=planPlacement(t.p,b,s);report.fallback+=plan.fallback?1:0;report.clipped+=plan.clipped;
   for(const a of plan.projected)report.regions.push({...a,x:a.x+b.x,y:a.y+b.y,photo:t.p.name});
@@ -460,24 +981,36 @@ async function compose(tiles,W,H,s,onProgress,valid){
   // Repaint protected content at full opacity within each marked rectangle.
   // Feather the mask outside it, but only within this tile's disjoint core.
   if(mask){for(const r of plan.projected){
-   const f=Math.max(2,Math.min(plan.core.w,plan.core.h)*(.035+(6-r.priority)*.012)),c=plan.core,loX=Math.max(0,Math.ceil(c.x),Math.floor(r.x-f)),hiX=Math.min(tw,Math.floor(c.x+c.w),Math.ceil(r.x+r.w+f)),loY=Math.max(0,Math.ceil(c.y),Math.floor(r.y-f)),hiY=Math.min(th,Math.floor(c.y+c.h),Math.ceil(r.y+r.h+f));
-   for(let y=loY;y<hiY;y++){const ay=smooth(1-Math.max(r.y-(y+.5),y+.5-r.y-r.h,0)/f);let dst=((b.y+y)*W+b.x+loX)*4,src=(y*tw+loX)*4;
-    for(let x=loX;x<hiX;x++,dst+=4,src+=4){const ax=smooth(1-Math.max(r.x-(x+.5),x+.5-r.x-r.w,0)/f),alpha=Math.round(ax*ay*255);if(alpha>mask[dst+3]){mask[dst]=clamp(data[src]+delta[0],0,255);mask[dst+1]=clamp(data[src+1]+delta[1],0,255);mask[dst+2]=clamp(data[src+2]+delta[2],0,255);mask[dst+3]=alpha}}}
+   const f=Math.max(2,edge,Math.min(plan.core.w,plan.core.h)*(.035+(6-r.priority)*.012)),c=plan.core,loX=Math.max(0,Math.ceil(c.x),Math.floor(r.x-f)),hiX=Math.min(tw,Math.floor(c.x+c.w),Math.ceil(r.x+r.w+f)),loY=Math.max(0,Math.ceil(c.y),Math.floor(r.y-f)),hiY=Math.min(th,Math.floor(c.y+c.h),Math.ceil(r.y+r.h+f));
+   for(let y=loY;y<hiY;y++){const ay=maskFeather(y+.5,r.y,r.y+r.h,c.y,c.y+c.h,f);let dst=((b.y+y)*W+b.x+loX)*4,src=(y*tw+loX)*4;
+    for(let x=loX;x<hiX;x++,dst+=4,src+=4){const ax=maskFeather(x+.5,r.x,r.x+r.w,c.x,c.x+c.w,f),alpha=Math.round(ax*ay*255);if(alpha>mask[dst+3]){mask[dst]=clamp(data[src]+delta[0],0,255);mask[dst+1]=clamp(data[src+1]+delta[1],0,255);mask[dst+2]=clamp(data[src+2]+delta[2],0,255);mask[dst+3]=alpha}}}
   }}
   tmp.width=1;tmp.height=1;onProgress((i+1)/tiles.length*.9);await sleep();
  }
- if(!valid())throw new Error('CANCEL');const image=ctx.createImageData(W,H),pix=image.data;
- for(let p=0;p<accum.length;p+=4){const a=accum[p+3],m=mask?mask[p+3]/255:0;for(let k=0;k<3;k++){const base=a>0?accum[p+k]/a:24;pix[p+k]=m?base*(1-m)+mask[p+k]*m:base}pix[p+3]=255}
- ctx.putImageData(image,0,0);out.protectionReport=report;onProgress(1);return out;
+ // Write the output in strips to avoid another full-resolution pixel buffer.
+ for(let y=0;y<H;y+=128){
+  if(!valid())throw new Error('CANCEL');
+  const image=ctx.createImageData(W,Math.min(128,H-y)),pix=image.data,offset=y*W*4;
+  for(let i=0;i<pix.length;i+=4){
+   const p=offset+i,a=accum[p+3],m=mask?mask[p+3]/255:0;
+   for(let k=0;k<3;k++){
+    const base=a>0?accum[p+k]/a:24;
+    pix[i+k]=m?base*(1-m)+mask[p+k]*m:base;
+   }
+   pix[i+3]=255;
+  }
+  ctx.putImageData(image,0,y);
+ }
+ out.protectionReport=report;onProgress(1);return out;
 }
-function annotateRegions(canvas,report){const ctx=canvas.getContext('2d'),scale=Math.max(1,canvas.width/1000);ctx.save();ctx.lineWidth=2*scale;ctx.font=Math.round(12*scale)+'px system-ui';for(const r of report.regions){ctx.strokeStyle=r.kind==='manual'&&r.priority===1?'#ffbe72':r.kind==='manual'?'#79ebbd':r.kind==='guess'||r.kind==='head'?'#ffca76':'#79d4ff';ctx.setLineDash(r.kind==='guess'?[4*scale,3*scale]:[]);ctx.strokeRect(r.x,r.y,r.w,r.h);if(r.w>32*scale&&r.h>16*scale){const text='P'+r.priority+' '+(r.kind==='manual'?'Manuell':r.label);ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(r.x,r.y,Math.min(r.w,ctx.measureText(text).width+8*scale),16*scale);ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,16*scale);ctx.clip();ctx.fillStyle='#10212a';ctx.fillText(text,r.x+3*scale,r.y+12*scale);ctx.restore()}}ctx.restore()}
+function annotateRegions(canvas,report){const ctx=canvas.getContext('2d'),scale=Math.max(1,canvas.width/1000);ctx.save();ctx.lineWidth=2*scale;ctx.font=Math.round(12*scale)+'px system-ui';for(const r of report.regions){ctx.strokeStyle=r.kind==='manual'&&r.priority===1?'#ffbe72':r.kind==='manual'?'#79ebbd':r.kind==='guess'||r.kind==='head'?'#ffca76':'#79d4ff';ctx.setLineDash(r.kind==='guess'?[4*scale,3*scale]:[]);ctx.strokeRect(r.x,r.y,r.w,r.h);if(r.w>32*scale&&r.h>16*scale){const text='P'+r.priority+' '+(r.kind==='manual'?trUI('Manuell'):regionLabel(r.label));ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(r.x,r.y,Math.min(r.w,ctx.measureText(text).width+8*scale),16*scale);ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,16*scale);ctx.clip();ctx.fillStyle='#10212a';ctx.fillText(text,r.x+3*scale,r.y+12*scale);ctx.restore()}}ctx.restore()}
 
 function queuePreview(){clearTimeout(app.previewTimer);app.job++;syncUI();if(app.loading||app.exporting)return;app.previewTimer=setTimeout(renderPreview,180)}
-async function renderPreview(){if(app.exporting||app.loading)return;const job=++app.job,s=readSettings(),d=targetSize(s),sc=Math.min(1,1280/Math.max(d.w,d.h)),W=Math.max(1,Math.round(d.w*sc)),H=Math.max(1,Math.round(d.h*sc)),tiles=makeLayout(s,d.w,d.h);const unusedMarked=app.photos.filter(p=>p.enabled&&p.regionsManual?.length&&!tiles.some(t=>t.p.id===p.id)).length;$('usedCount').textContent=tiles.length+' '+(tiles.length===1?'Foto':'Fotos')+' verwendet'+(tiles.length>s.maxPhotos?' · Prio-1-Fotos berücksichtigt':'')+(unusedMarked?' · '+unusedMarked+' markierte nicht im Bildlimit':'');if(!tiles.length){$('canvas').hidden=true;$('empty').hidden=false;$('dimensionInfo').textContent='';progress(null);setStatus('Fotos hinzufügen oder auswählen.');updateButtons();return}setStatus('Vorschau wird berechnet …');progress(0);try{const c=await compose(tiles,W,H,s,p=>{if(job===app.job)progress(p)},()=>job===app.job&&!app.exporting);if(job!==app.job)return;const canvas=$('canvas');canvas.width=W;canvas.height=H;canvas.getContext('2d',{alpha:false}).drawImage(c,0,0);const report=c.protectionReport||{regions:[],fallback:0,clipped:0};if(s.showRegions)annotateRegions(canvas,report);c.width=1;c.height=1;canvas.hidden=false;$('empty').hidden=true;$('dimensionInfo').textContent='Export: '+d.w+' × '+d.h+' px';app.layout=tiles;setStatus('Collage bereit · '+tiles.length+' Fotos · '+report.regions.length+' Schutzbereiche'+(report.fallback?' · '+report.fallback+' Fotos mit Hintergrundfüllung':'')+(report.clipped?' · Achtung: '+report.clipped+' Bereiche am Rand':'')+' · Übergänge '+s.blend+' %');updateButtons()}catch(e){if(e.message!=='CANCEL'&&job===app.job)setStatus('Vorschau fehlgeschlagen: '+e.message)}finally{if(job===app.job)progress(null)}}
-async function exportImage(){if(app.exporting||app.loading)return;const s=readSettings(),d=targetSize(s),tiles=makeLayout(s,d.w,d.h);if(!tiles.length)return;app.exporting=true;clearTimeout(app.previewTimer);app.job++;updateButtons();setStatus('Collage in voller Auflösung wird berechnet …');progress(0);try{const c=await compose(tiles,d.w,d.h,s,progress,()=>true),type='image/'+s.format,b=await toBlob(c,type,s.quality/100);c.width=1;c.height=1;const ext=b.type==='image/png'?'png':b.type==='image/webp'?'webp':'jpg',stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');hrefBlob(b,'FotoFusion_'+stamp+'.'+ext);setStatus('Export erstellt · '+d.w+' × '+d.h+' px · '+(b.size/1048576).toFixed(2)+' MB')}catch(e){setStatus('Export fehlgeschlagen: '+e.message+' – versuche eine kleinere Auflösung.')}finally{progress(null);app.exporting=false;updateButtons();queuePreview()}}
-async function saveProject(){if(app.loading||app.exporting||!app.photos.length)return;const total=app.photos.reduce((n,p)=>n+p.file.size,0);if(total>150e6&&!confirm('Dieses Projekt enthält über 150 MB Originalfotos. Trotzdem speichern?'))return;app.exporting=true;app.job++;updateButtons();try{const data={version:2,app:'FotoFusion',settings:readSettings(),mainIndex:app.photos.findIndex(p=>p.id===app.main),photos:[]};for(let i=0;i<app.photos.length;i++){const p=app.photos[i];setStatus('Projekt wird gespeichert … '+(i+1)+'/'+app.photos.length);progress((i+1)/app.photos.length);data.photos.push({name:p.name,enabled:p.enabled,focus:p.focus,manual:p.manual,regionsManual:p.regionsManual||[],regionsAuto:p.regionsAuto||[],data:await asDataURL(p.file)})}hrefBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'FotoFusion_Projekt.fotofusion');setStatus('Projektdatei gespeichert.')}catch(e){setStatus('Projekt konnte nicht gespeichert werden: '+e.message)}finally{app.exporting=false;progress(null);updateButtons();queuePreview()}}
-function dataToFile(data,name){if(typeof data!=='string'||!/^data:image\/[a-z0-9.+-]+;base64,/i.test(data))throw new Error('Ungültiges eingebettetes Bild');const comma=data.indexOf(','),type=data.slice(5,comma).split(';')[0],bin=atob(data.slice(comma+1)),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new File([bytes],name,{type})}
-async function openProject(file){if(!file||app.loading||app.exporting)return;if(app.photos.length&&!confirm('Das aktuell geöffnete Projekt ersetzen?'))return;setStatus('Projekt wird geöffnet …');try{const data=JSON.parse(await file.text());if(data.app!=='FotoFusion'||![1,2].includes(data.version)||!Array.isArray(data.photos)||data.photos.length>200)throw new Error('Unbekanntes oder ungültiges Projektformat.');const files=data.photos.map(p=>dataToFile(p.data,typeof p.name==='string'?p.name:'Foto'));clearTimeout(app.previewTimer);app.job++;app.photos=[];app.main=null;useSettings(data.settings);await addPhotos(files,data.photos);if(Number.isInteger(data.mainIndex)&&app.photos[data.mainIndex])app.main=app.photos[data.mainIndex].id;updateList();queuePreview()}catch(e){setStatus('Projekt lässt sich nicht öffnen: '+e.message)}}
+async function renderPreview(){if(app.exporting||app.loading)return;const job=++app.job,s=readSettings(),d=targetSize(s),sc=Math.min(1,1280/Math.max(d.w,d.h)),W=Math.max(1,Math.round(d.w*sc)),H=Math.max(1,Math.round(d.h*sc)),tiles=makeLayout(s,d.w,d.h);const unusedMarked=app.photos.filter(p=>p.enabled&&p.regionsManual?.length&&!tiles.some(t=>t.p.id===p.id)).length;$('usedCount').textContent=tiles.length+' '+(tiles.length===1?trUI('Foto'):trUI('Fotos'))+trUI(' verwendet')+(tiles.length>s.maxPhotos?trUI(' · Prio-1-Fotos berücksichtigt'):'')+(unusedMarked?' · '+unusedMarked+trUI(' markierte nicht im Bildlimit'):'');if(!tiles.length){$('canvas').hidden=true;$('empty').hidden=false;$('dimensionInfo').textContent='';progress(null);setStatus(trUI('Fotos hinzufügen oder auswählen.'));updateButtons();return}setStatus(trUI('Vorschau wird berechnet …'));progress(0);try{const c=await compose(tiles,W,H,s,p=>{if(job===app.job)progress(p)},()=>job===app.job&&!app.exporting);if(job!==app.job)return;const canvas=$('canvas');canvas.width=W;canvas.height=H;canvas.getContext('2d',{alpha:false}).drawImage(c,0,0);const report=c.protectionReport||{regions:[],fallback:0,clipped:0};if(s.showRegions)annotateRegions(canvas,report);c.width=1;c.height=1;canvas.hidden=false;$('empty').hidden=true;$('dimensionInfo').textContent='Export: '+d.w+' × '+d.h+' px';app.layout=tiles;setStatus(trUI('Collage bereit · ')+tiles.length+trUI(' Fotos · ')+report.regions.length+trUI(' Schutzbereiche')+(report.fallback?' · '+report.fallback+trUI(' Fotos mit Hintergrundfüllung'):'')+(report.clipped?trUI(' · Achtung: ')+report.clipped+trUI(' Bereiche am Rand'):'')+trUI(' · Übergänge ')+s.blend+' %');updateButtons()}catch(e){if(e.message!=='CANCEL'&&job===app.job)setStatus(trUI('Vorschau fehlgeschlagen: ')+e.message)}finally{if(job===app.job)progress(null)}}
+async function exportImage(){if(app.exporting||app.loading)return;const s=readSettings(),d=targetSize(s),tiles=makeLayout(s,d.w,d.h);if(!tiles.length)return;app.exporting=true;clearTimeout(app.previewTimer);app.job++;updateButtons();setStatus(trUI('Collage in voller Auflösung wird berechnet …'));progress(0);try{const c=await compose(tiles,d.w,d.h,s,progress,()=>true),type='image/'+s.format,b=await toBlob(c,type,s.quality/100);c.width=1;c.height=1;const ext=b.type==='image/png'?'png':b.type==='image/webp'?'webp':'jpg',stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');hrefBlob(b,'FotoFusion_'+stamp+'.'+ext);setStatus(trUI('Export erstellt · ')+d.w+' × '+d.h+' px · '+(b.size/1048576).toFixed(2)+' MB')}catch(e){setStatus(trUI('Export fehlgeschlagen: ')+e.message+trUI(' – versuche eine kleinere Auflösung.'))}finally{progress(null);app.exporting=false;updateButtons();queuePreview()}}
+async function saveProject(){if(app.loading||app.exporting||!app.photos.length)return;const total=app.photos.reduce((n,p)=>n+p.file.size,0);if(total>150e6&&!confirm(trUI('Dieses Projekt enthält über 150 MB Originalfotos. Trotzdem speichern?')))return;app.exporting=true;app.job++;updateButtons();try{const data={version:2,app:'FotoFusion',settings:readSettings(),mainIndex:app.photos.findIndex(p=>p.id===app.main),photos:[]};for(let i=0;i<app.photos.length;i++){const p=app.photos[i];setStatus(trUI('Projekt wird gespeichert … ')+(i+1)+'/'+app.photos.length);progress((i+1)/app.photos.length);data.photos.push({name:p.name,enabled:p.enabled,focus:p.focus,manual:p.manual,regionsManual:p.regionsManual||[],regionsAuto:p.regionsAuto||[],regionsContrast:p.regionsContrast||[],data:await asDataURL(p.file)})}hrefBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'FotoFusion_Projekt.fotofusion');setStatus(trUI('Projektdatei gespeichert.'))}catch(e){setStatus(trUI('Projekt konnte nicht gespeichert werden: ')+e.message)}finally{app.exporting=false;progress(null);updateButtons();queuePreview()}}
+function dataToFile(data,name){if(typeof data!=='string'||!/^data:image\/[a-z0-9.+-]+;base64,/i.test(data))throw new Error(trUI('Ungültiges eingebettetes Bild'));const comma=data.indexOf(','),type=data.slice(5,comma).split(';')[0],bin=atob(data.slice(comma+1)),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new File([bytes],name,{type})}
+async function openProject(file){if(!file||app.loading||app.exporting)return;if(app.photos.length&&!confirm(trUI('Das aktuell geöffnete Projekt ersetzen?')))return;setStatus(trUI('Projekt wird geöffnet …'));try{const data=JSON.parse(await file.text());if(data.app!=='FotoFusion'||![1,2].includes(data.version)||!Array.isArray(data.photos)||data.photos.length>200)throw new Error(trUI('Unbekanntes oder ungültiges Projektformat.'));const files=data.photos.map(p=>dataToFile(p.data,typeof p.name==='string'?p.name:trUI('Foto')));clearTimeout(app.previewTimer);app.job++;app.photos=[];app.main=null;useSettings(data.settings);await addPhotos(files,data.photos);if(Number.isInteger(data.mainIndex)&&app.photos[data.mainIndex])app.main=app.photos[data.mainIndex].id;updateList();queuePreview()}catch(e){setStatus(trUI('Projekt lässt sich nicht öffnen: ')+e.message)}}
 // Pack & Go: no ZIP dependency or external service. Public model resources only.
 const SCRIPT_URLS={
  tf:'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js',
@@ -492,15 +1025,15 @@ const OFFLINE_URL='https://fotofusion.invalid/models/';
 const APACHE_LICENSE="\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n";
 let offlineRouterRegistered=false;
 function recordIssue(stage,error){
- const message=String(error?.message||error||'Unbekannter Fehler').slice(0,400);
+ const message=String(error?.message||error||trUI('Unbekannter Fehler')).slice(0,400);
  app.aiErrors.push({time:new Date().toISOString(),stage,message});if(app.aiErrors.length>50)app.aiErrors.shift();console.warn(stage,message);
 }
 async function loadComponent(name){
  if(window[name])return;
  if(FF_EMBEDDED.libs){
-  if(typeof FF_EMBEDDED.libs[name]!=='string')throw new Error('Offline-Bibliothek fehlt: '+name);
+  if(typeof FF_EMBEDDED.libs[name]!=='string')throw new Error(trUI('Offline-Bibliothek fehlt: ')+name);
   const el=document.createElement('script');el.textContent=FF_EMBEDDED.libs[name];document.head.appendChild(el);
-  if(!window[name])throw new Error('Offline-Bibliothek konnte nicht ausgeführt werden: '+name);
+  if(!window[name])throw new Error(trUI('Offline-Bibliothek konnte nicht ausgeführt werden: ')+name);
   return;
  }
  await loadScript(SCRIPT_URLS[name],name);
@@ -516,72 +1049,72 @@ function unpackModel(model){
 }
 function registerOfflineModels(){
  if(offlineRouterRegistered)return;
- if(!window.tf?.io?.registerLoadRouter)throw new Error('TFJS Offline-Loader nicht verfügbar');
+ if(!window.tf?.io?.registerLoadRouter)throw new Error(trUI('TFJS Offline-Loader nicht verfügbar'));
  window.tf.io.registerLoadRouter(url=>{
   if(typeof url!=='string'||!url.startsWith(OFFLINE_URL))return null;
   const key=url.slice(OFFLINE_URL.length).split('/')[0],model=FF_EMBEDDED.models?.[key];
-  if(!model)return {load:async()=>{throw new Error('Im Offline-Paket fehlt das Modell '+key)}};
+  if(!model)return {load:async()=>{throw new Error(trUI('Im Offline-Paket fehlt das Modell ')+key)}};
   return {load:async()=>unpackModel(model)};
  });
  offlineRouterRegistered=true;
 }
 function getDiagnostics(){
- let backend='nicht geladen';try{backend=window.tf?.getBackend?.()||backend}catch{}
+ let backend=trUI('nicht geladen');try{backend=window.tf?.getBackend?.()||backend}catch{}
  const regions=app.photos.flatMap(p=>p.regionsAuto||[]);let groups={face:0,head:0,animal:0,person:0,object:0,guess:0};for(const r of regions)if(r.kind in groups)groups[r.kind]++;
- return {version:FF_VERSION,offlinePackage:!!FF_EMBEDDED.models,online:typeof navigator!=='undefined'?navigator.onLine:null,browser:typeof navigator!=='undefined'?navigator.userAgent:'unbekannt',backend,objectModel:!!app.aiObject,faceModel:!!app.aiFace,nativeFaceDetector:typeof window!=='undefined'&&'FaceDetector'in window,photos:app.photos.length,enabled:app.photos.filter(x=>x.enabled).length,regions:groups,manual:app.photos.reduce((a,p)=>a+(p.regionsManual||[]).length,0),lastAnalysis:app.lastAnalysis,issues:app.aiErrors.slice()};
+ return {version:FF_VERSION,offlinePackage:!!FF_EMBEDDED.models,online:typeof navigator!=='undefined'?navigator.onLine:null,browser:typeof navigator!=='undefined'?navigator.userAgent:trUI('unbekannt'),backend,objectModel:!!app.aiObject,faceModel:!!app.aiFace,nativeFaceDetector:typeof window!=='undefined'&&'FaceDetector'in window,photos:app.photos.length,enabled:app.photos.filter(x=>x.enabled).length,regions:groups,manual:app.photos.reduce((a,p)=>a+(p.regionsManual||[]).length,0),lastAnalysis:app.lastAnalysis,issues:app.aiErrors.slice()};
 }
 function refreshDiagnostics(){
  const d=getDiagnostics(),fields=$('diagFields');fields.replaceChildren();
- const rows=[['Version',d.version],['Offline-Paket',d.offlinePackage?'Ja':'Nein'],['Verbindung',d.online?'Online':'Offline'],['TFJS Backend',d.backend],['Personen / Tiere / Objekte',d.objectModel?'Geladen':'Nicht geladen'],['Gesichts-KI',d.faceModel?'Geladen':'Nicht geladen'],['Browser-Gesichtserkennung',d.nativeFaceDetector?'Verfügbar':'Nicht verfügbar'],['Fotos',d.photos+' (aktiv: '+d.enabled+')'],['Gesichter',d.regions.face],['Geschätzte Kopfbereiche',d.regions.head],['Tiere',d.regions.animal],['Personen',d.regions.person],['Weitere Objekte',d.regions.object],['Kontrast-Schätzungen',d.regions.guess],['Manuelle Bereiche',d.manual],['Fotos mit manuell Prio 1',app.photos.filter(manualP1).length]];
+ const rows=[['Version',d.version],[trUI('Offline-Paket'),d.offlinePackage?trUI('Ja'):trUI('Nein')],[trUI('Verbindung'),d.online?'Online':'Offline'],['TFJS Backend',d.backend],[trUI('Personen / Tiere / Objekte'),d.objectModel?trUI('Geladen'):trUI('Nicht geladen')],[trUI('Gesichts-KI'),d.faceModel?trUI('Geladen'):trUI('Nicht geladen')],[trUI('Browser-Gesichtserkennung'),d.nativeFaceDetector?trUI('Verfügbar'):trUI('Nicht verfügbar')],[trUI('Fotos'),d.photos+trUI(' (aktiv: ')+d.enabled+')'],[trUI('Gesichter'),d.regions.face],[trUI('Geschätzte Kopfbereiche'),d.regions.head],[trUI('Tiere'),d.regions.animal],[trUI('Personen'),d.regions.person],[trUI('Weitere Objekte'),d.regions.object],[trUI('Kontrast-Schätzungen'),d.regions.guess],[trUI('Manuelle Bereiche'),d.manual],[trUI('Fotos mit manuell Prio 1'),app.photos.filter(manualP1).length]];
  for(const [a,b] of rows){fields.append(createEl('dt','',a),createEl('dd','',String(b)))}
- $('diagLog').textContent=d.issues.length?d.issues.map(x=>x.time.slice(11,19)+' '+x.stage+': '+x.message).join('\n'):'Noch keine Fehler protokolliert.';
+ $('diagLog').textContent=d.issues.length?d.issues.map(x=>x.time.slice(11,19)+' '+x.stage+': '+x.message).join('\n'):trUI('Noch keine Fehler protokolliert.');
 }
 function openHelp(){$('helpDialog').hidden=false;refreshDiagnostics()}
 function openPack(){
  $('helpDialog').hidden=true;$('packDialog').hidden=false;$('packIncludeProject').checked=app.photos.length>0;
- $('packIncludeProject').disabled=!app.photos.length;$('packPhotoCount').textContent='('+app.photos.length+' Fotos, '+(app.photos.reduce((a,p)=>a+p.file.size,0)/1048576).toFixed(1)+' MB)';
- $('packStatus').textContent=FF_EMBEDDED.models?'Portable KI-Dateien sind bereits enthalten. Bereit zum erneuten Packen.':'Beim ersten Packen werden alle KI-Dateien geprüft und bei Bedarf heruntergeladen.';
+ $('packIncludeProject').disabled=!app.photos.length;$('packPhotoCount').textContent='('+app.photos.length+trUI(' Fotos, ')+(app.photos.reduce((a,p)=>a+p.file.size,0)/1048576).toFixed(1)+' MB)';
+ liveText('packStatus',()=>FF_EMBEDDED.models?trUI('Portable KI-Dateien sind bereits enthalten. Bereit zum erneuten Packen.'):trUI('Beim ersten Packen werden alle KI-Dateien geprüft und bei Bedarf heruntergeladen.'));
  $('packStatus').className='pack-status';$('packBar').style.width='0%';
 }
-function packProgress(frac,message){$('packBar').style.width=Math.round(frac*100)+'%';$('packStatus').textContent=message;setStatus(message);progress(frac)}
+function packProgress(frac,render){$('packBar').style.width=Math.round(frac*100)+'%';liveText('packStatus',render);setStatus(render());progress(frac)}
 async function fetchResource(url,kind){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);
  try{const response=await fetch(url,{cache:'force-cache',signal:controller.signal,credentials:'omit'});
- if(!response.ok)throw new Error('HTTP '+response.status+' für '+url);
- if(kind==='text'){const t=await response.text();if(!t||t.startsWith('<!DOCTYPE')||t.startsWith('<html'))throw new Error('Ungültige JavaScript-Datei');return t}
+ if(!response.ok)throw new Error('HTTP '+response.status+trUI(' für ')+url);
+ if(kind==='text'){const t=await response.text();if(!t||t.startsWith('<!DOCTYPE')||t.startsWith('<html'))throw new Error(trUI('Ungültige JavaScript-Datei'));return t}
  if(kind==='json')return await response.json();
  return new Uint8Array(await response.arrayBuffer());
  }finally{clearTimeout(timer)}
 }
 async function grabModel(url,label,onShard){
  const manifest=await fetchResource(url,'json');
- if(!manifest.modelTopology||!Array.isArray(manifest.weightsManifest))throw new Error(label+': ungültiger Modellmanifest');
- const paths=manifest.weightsManifest.flatMap(g=>g.paths);if(!paths.length)throw new Error(label+': keine Gewichtedateien');
+ if(!manifest.modelTopology||!Array.isArray(manifest.weightsManifest))throw new Error(label+trUI(': ungültiger Modellmanifest'));
+ const paths=manifest.weightsManifest.flatMap(g=>g.paths);if(!paths.length)throw new Error(label+trUI(': keine Gewichtedateien'));
  const shards=[];for(let i=0;i<paths.length;i++){
- const path=new URL(paths[i],url);if(path.origin!==new URL(url).origin)throw new Error('Unerwarteter Modell-Dateipfad');
- onShard(i+1,paths.length);const bytes=await fetchResource(path.href,'binary');if(!bytes.length)throw new Error('Leere Gewichtedatei: '+path.pathname);shards.push(encodeB64(bytes));await sleep();
+ const path=new URL(paths[i],url);if(path.origin!==new URL(url).origin)throw new Error(trUI('Unerwarteter Modell-Dateipfad'));
+ onShard(i+1,paths.length);const bytes=await fetchResource(path.href,'binary');if(!bytes.length)throw new Error(trUI('Leere Gewichtedatei: ')+path.pathname);shards.push(encodeB64(bytes));await sleep();
  }
- const expected=manifest.weightsManifest.flatMap(g=>g.weights).reduce((sum,w)=>{const unit=({float32:4,int32:4,bool:1,complex64:8,uint8:1,uint16:2,float16:2})[w.quantization?.dtype||w.dtype];return unit&&sum!==null?sum+unit*(w.shape||[]).reduce((a,b)=>a*b,1):null},0);const actual=shards.reduce((sum,b64)=>sum+Math.floor(b64.length*3/4)-(b64.endsWith('==')?2:b64.endsWith('=')?1:0),0);if(expected!==null&&expected!==actual)throw new Error(label+': Gewichtedateien unvollständig (erwartet '+expected+', erhalten '+actual+' Bytes)');return {manifest,shards,source:url};
+ const expected=manifest.weightsManifest.flatMap(g=>g.weights).reduce((sum,w)=>{const unit=({float32:4,int32:4,bool:1,complex64:8,uint8:1,uint16:2,float16:2})[w.quantization?.dtype||w.dtype];return unit&&sum!==null?sum+unit*(w.shape||[]).reduce((a,b)=>a*b,1):null},0);const actual=shards.reduce((sum,b64)=>sum+Math.floor(b64.length*3/4)-(b64.endsWith('==')?2:b64.endsWith('=')?1:0),0);if(expected!==null&&expected!==actual)throw new Error(label+trUI(': Gewichtedateien unvollständig (erwartet ')+expected+trUI(', erhalten ')+actual+' Bytes)');return {manifest,shards,source:url};
 }
 async function collectAssets(){
  if(FF_EMBEDDED.models&&FF_EMBEDDED.libs)return {libs:FF_EMBEDDED.libs,models:FF_EMBEDDED.models};
  if(app.packAssets)return app.packAssets;
  const libs={},models={};let i=0;
- for(const [name,url] of Object.entries(SCRIPT_URLS)){packProgress(.05+i*.1,'Bibliothek '+name+' wird geladen / geprüft …');libs[name]=await fetchResource(url,'text');i++}
- models.object=await grabModel(MODEL_URLS.object,'COCO-SSD',(n,total)=>packProgress(.35+.26*n/total,'COCO-SSD Modellgewicht '+n+' / '+total));
- models.face=await grabModel(MODEL_URLS.face,'BlazeFace',(n,total)=>packProgress(.61+.20*n/total,'BlazeFace Modellgewicht '+n+' / '+total));
+ for(const [name,url] of Object.entries(SCRIPT_URLS)){packProgress(.05+i*.1,()=>trUI('Bibliothek ')+name+trUI(' wird geladen / geprüft …'));libs[name]=await fetchResource(url,'text');i++}
+ models.object=await grabModel(MODEL_URLS.object,'COCO-SSD',(n,total)=>packProgress(.35+.26*n/total,()=>trUI('COCO-SSD Modellgewicht ')+n+' / '+total));
+ models.face=await grabModel(MODEL_URLS.face,'BlazeFace',(n,total)=>packProgress(.61+.20*n/total,()=>trUI('BlazeFace Modellgewicht ')+n+' / '+total));
  app.packAssets={libs,models};return app.packAssets;
 }
 function htmlWithAssets(assets,settings){
  // Escape '<' so bundled third party JavaScript cannot terminate the JSON script element.
  const json=JSON.stringify({...assets,settings,version:FF_VERSION}).replace(/</g,'\\u003c');
  const marker=/<script\b[^>]*\bid="ffPackData"[^>]*>[\s\S]*?<\/script>/i;
- if(!marker.test(FF_SOURCE))throw new Error('Quelltext der Anwendung konnte nicht eingebettet werden');
+ if(!marker.test(FF_SOURCE))throw new Error(trUI('Quelltext der Anwendung konnte nicht eingebettet werden'));
  return FF_SOURCE.replace(marker,()=>'<script id="ffPackData" type="application/json">'+json+'<'+ '/script>');
 }
 async function projectPayload(){
  const data={version:2,app:'FotoFusion',settings:readSettings(),mainIndex:app.photos.findIndex(p=>p.id===app.main),photos:[]};
- for(let i=0;i<app.photos.length;i++){const p=app.photos[i];packProgress(.84+.10*(i+1)/app.photos.length,'Projekt sichern: Foto '+(i+1)+' / '+app.photos.length);data.photos.push({name:p.name,enabled:p.enabled,focus:p.focus,manual:p.manual,regionsManual:p.regionsManual||[],regionsAuto:p.regionsAuto||[],data:await asDataURL(p.file)})}
+ for(let i=0;i<app.photos.length;i++){const p=app.photos[i];packProgress(.84+.10*(i+1)/app.photos.length,()=>trUI('Projekt sichern: Foto ')+(i+1)+' / '+app.photos.length);data.photos.push({name:p.name,enabled:p.enabled,focus:p.focus,manual:p.manual,regionsManual:p.regionsManual||[],regionsAuto:p.regionsAuto||[],regionsContrast:p.regionsContrast||[],data:await asDataURL(p.file)})}
  return JSON.stringify(data);
 }
 // Valid ZIP32 archive, method 0 (store); UTF-8 filenames and CRC32.
@@ -591,14 +1124,14 @@ function makeZip(entries){
  const enc=new TextEncoder(),locals=[],centrals=[];let off=0,centralSize=0;
  const now=new Date(),date=((clamp(now.getFullYear(),1980,2107)-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
  const h=n=>new Uint8Array(n),set=(arr,pos,val,size=4)=>{const v=new DataView(arr.buffer);if(size===2)v.setUint16(pos,val,true);else v.setUint32(pos,val,true)};
- if(entries.length>65535)throw new Error('Zu viele ZIP-Dateien');
+ if(entries.length>65535)throw new Error(trUI('Zu viele ZIP-Dateien'));
  for(const [name,data] of entries){
- const nm=enc.encode(name),bytes=typeof data==='string'?enc.encode(data):data,size=bytes.length;if(size>0xffffffff||off+size+nm.length+30>0xffffffff)throw new Error('ZIP32-Größenlimit überschritten');
+ const nm=enc.encode(name),bytes=typeof data==='string'?enc.encode(data):data,size=bytes.length;if(size>0xffffffff||off+size+nm.length+30>0xffffffff)throw new Error(trUI('ZIP32-Größenlimit überschritten'));
  const crc=crc32(bytes),l=h(30);set(l,0,0x04034b50);set(l,4,20,2);set(l,6,0x800,2);set(l,10,time,2);set(l,12,date,2);set(l,14,crc);set(l,18,size);set(l,22,size);set(l,26,nm.length,2);
  const c=h(46);set(c,0,0x02014b50);set(c,4,20,2);set(c,6,20,2);set(c,8,0x800,2);set(c,12,time,2);set(c,14,date,2);set(c,16,crc);set(c,20,size);set(c,24,size);set(c,28,nm.length,2);set(c,42,off);
  locals.push(l,nm,bytes);centrals.push(c,nm);off+=l.length+nm.length+size;centralSize+=c.length+nm.length;
  }
- if(off+centralSize+22>0xffffffff)throw new Error('ZIP32-Größenlimit überschritten');
+ if(off+centralSize+22>0xffffffff)throw new Error(trUI('ZIP32-Größenlimit überschritten'));
  const end=h(22);set(end,0,0x06054b50);set(end,8,entries.length,2);set(end,10,entries.length,2);set(end,12,centralSize);set(end,16,off);
  return new Blob([...locals,...centrals,end],{type:'application/zip'});
 }
@@ -606,17 +1139,17 @@ async function packAndGo(){
  if(app.loading||app.exporting||app.packing)return;
  const include=$('packIncludeProject').checked&&app.photos.length>0;
  const size=app.photos.reduce((a,p)=>a+p.file.size,0);
- if(include&&size>300e6){$('packStatus').textContent='Projekt über 300 MB: Bitte Projekt separat speichern und das ZIP ohne Fotos erstellen.';$('packStatus').className='pack-status error';return}
+ if(include&&size>300e6){liveText('packStatus',()=>trUI('Projekt über 300 MB: Bitte Projekt separat speichern und das ZIP ohne Fotos erstellen.'));$('packStatus').className='pack-status error';return}
  app.packing=true;app.exporting=true;clearTimeout(app.previewTimer);app.job++;updateButtons();$('packStart').disabled=true;$('packClose').disabled=true;$('packIncludeProject').disabled=true;$('packStatus').className='pack-status';
  try{
- const assets=await collectAssets(),settings=readSettings();packProgress(.83,'Offline-Anwendung wird erstellt …');await sleep();
+ const assets=await collectAssets(),settings=readSettings();packProgress(.83,()=>trUI('Offline-Anwendung wird erstellt …'));await sleep();
  const manifest={app:'FotoFusion',version:FF_VERSION,created:new Date().toISOString(),libraries:Object.entries(SCRIPT_URLS).map(([name,url])=>({name,url,embedded:true,bytes:new TextEncoder().encode(assets.libs[name]).length})),models:Object.entries(assets.models).map(([name,m])=>({name,source:m.source,shards:m.shards.length,embedded:true})),hasProject:include,format:'ZIP32/store'};
- const readme='FotoFusion '+FF_VERSION+' – Pack & Go\n\n1. ZIP vollständig entpacken.\n2. FotoFusion.html lokal in Chrome oder Edge öffnen.\n3. KI-Personen & Tiere aktivieren. Alle Bibliotheken und Gewichtedateien sind in der HTML-Datei eingebettet. Für diesen Schritt ist kein Modelldownload nötig.\n4. Falls vorhanden, Projekt.fotofusion über Projekt öffnen laden.\n\nDie integrierte Hilfe enthält den Troubleshooting Guide.\nAlle Fotos werden lokal verarbeitet.\nEnthaltene Open-Source-Bibliotheken: TensorFlow.js, COCO-SSD und BlazeFace (TensorFlow-Projekt, Apache-2.0). Originalskripte mit ihren Lizenzhinweisen sind eingebettet.\nQuellen und Modellversionen: Komponenten.json.\nLizenz: https://www.apache.org/licenses/LICENSE-2.0\n';
+ const readme='FotoFusion '+FF_VERSION+(uiLanguage==='en'?" – Pack & Go\n\n1. Extract the entire ZIP.\n2. Open FotoFusion.html locally in Chrome or Edge.\n3. Enable AI for people & animals. The HTML includes all libraries and model weights. No model download is needed.\n4. If included, use Open project to load Projekt.fotofusion.\n\nBuilt-in help includes troubleshooting. Photos are processed locally.\nIncluded open-source libraries: TensorFlow.js, COCO-SSD, and BlazeFace (TensorFlow project, Apache-2.0). Their original scripts and license notices are embedded.\nSources and model versions: Komponenten.json.\nLicense: https://www.apache.org/licenses/LICENSE-2.0\n":' – Pack & Go\n\n1. ZIP vollständig entpacken.\n2. FotoFusion.html lokal in Chrome oder Edge öffnen.\n3. KI-Personen & Tiere aktivieren. Alle Bibliotheken und Gewichtedateien sind in der HTML-Datei eingebettet. Für diesen Schritt ist kein Modelldownload nötig.\n4. Falls vorhanden, Projekt.fotofusion über Projekt öffnen laden.\n\nDie integrierte Hilfe enthält den Troubleshooting Guide.\nAlle Fotos werden lokal verarbeitet.\nEnthaltene Open-Source-Bibliotheken: TensorFlow.js, COCO-SSD und BlazeFace (TensorFlow-Projekt, Apache-2.0). Originalskripte mit ihren Lizenzhinweisen sind eingebettet.\nQuellen und Modellversionen: Komponenten.json.\nLizenz: https://www.apache.org/licenses/LICENSE-2.0\n');
  const entries=[['FotoFusion.html',htmlWithAssets(assets,settings)],['Anleitung.txt',readme],['Komponenten.json',JSON.stringify(manifest,null,2)],['Einstellungen.json',JSON.stringify(settings,null,2)],['Lizenzen/Apache-2.0.txt',APACHE_LICENSE]];
  if(include)entries.push(['Projekt.fotofusion',await projectPayload()]);
- packProgress(.95,'ZIP wird geschrieben …');await sleep();const zip=makeZip(entries);
- hrefBlob(zip,'FotoFusion_'+FF_VERSION+'_Pack_and_Go.zip');packProgress(1,'ZIP erstellt: '+(zip.size/1048576).toFixed(1)+' MB. Entpacken und offline öffnen.');
- }catch(e){recordIssue('Pack & Go',e);$('packStatus').className='pack-status error';$('packStatus').textContent='Kein vollständiges ZIP erstellt: '+e.message+'\nBitte bei bestehender Internetverbindung lokal in Chrome/Edge erneut versuchen.';setStatus('Pack & Go fehlgeschlagen.')}
+ packProgress(.95,()=>trUI('ZIP wird geschrieben …'));await sleep();const zip=makeZip(entries);
+ hrefBlob(zip,'FotoFusion_'+FF_VERSION+'_Pack_and_Go.zip');packProgress(1,()=>trUI('ZIP erstellt: ')+(zip.size/1048576).toFixed(1)+trUI(' MB. Entpacken und offline öffnen.'));
+ }catch(e){recordIssue('Pack & Go',e);$('packStatus').className='pack-status error';liveText('packStatus',()=>trUI('Kein vollständiges ZIP erstellt: ')+e.message+trUI('\nBitte bei bestehender Internetverbindung lokal in Chrome/Edge erneut versuchen.'));setStatus(trUI('Pack & Go fehlgeschlagen.'))}
  finally{app.packing=false;app.exporting=false;progress(null);updateButtons();$('packStart').disabled=false;$('packClose').disabled=false;$('packIncludeProject').disabled=!app.photos.length}
 }
 $('helpBtn').onclick=openHelp;$('helpClose').onclick=()=>$('helpDialog').hidden=true;$('helpSearch').oninput=()=>{const q=$('helpSearch').value.toLowerCase().trim();let n=0;for(const d of $('helpDialog').querySelectorAll('details')){d.hidden=!!q&&!d.textContent.toLowerCase().includes(q);if(!d.hidden){n++;if(q)d.open=true}}$('helpNoResults').hidden=n!==0};$('diagRefresh').onclick=refreshDiagnostics;$('diagSave').onclick=()=>hrefBlob(new Blob([JSON.stringify(getDiagnostics(),null,2)],{type:'application/json'}),'FotoFusion_Diagnose.json');
@@ -625,9 +1158,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('helpDialog')
 
 $('addFiles').onclick=$('emptyAdd').onclick=()=>$('files').click();$('addFolder').onclick=()=>$('folder').click();$('drop').onclick=()=>{if(!app.loading&&!app.exporting)$('files').click()};$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('drop').click()}};$('files').onchange=e=>{addPhotos(e.target.files);e.target.value=''};$('folder').onchange=e=>{addPhotos(e.target.files);e.target.value=''};
 for(const area of [$('drop'),$('view')]){area.addEventListener('dragover',e=>{e.preventDefault();area.classList.add('active')});area.addEventListener('dragleave',()=>area.classList.remove('active'));area.addEventListener('drop',e=>{e.preventDefault();area.classList.remove('active');addPhotos(e.dataTransfer.files)})}
-$('clear').onclick=()=>{if(confirm('Alle Fotos aus dem Projekt entfernen?')){app.photos=[];app.main=null;updateList();queuePreview()}};$('shuffle').onclick=()=>{app.seed=(app.seed+Math.floor(Math.random()*10000000)+1)>>>0;queuePreview()};$('autoFocus').onclick=analyzeAll;$('loadAI').onclick=loadAI;$('stopScan').onclick=()=>{app.scanCancel=true;$('stopScan').textContent='Warte auf aktuelles Foto …';setStatus('Analyse wird nach dem aktuellen Foto gestoppt …')};$('photoSearch').addEventListener('input',updateList);$('photoFilter').addEventListener('change',updateList);$('selectAll').onclick=()=>{for(const p of filteredPhotos())p.enabled=true;updateList();queuePreview()};$('selectNone').onclick=()=>{for(const p of filteredPhotos()){p.enabled=false;if(app.main===p.id)app.main=null}updateList();queuePreview()};$('export').onclick=$('exportTop').onclick=exportImage;$('saveProject').onclick=saveProject;$('openProject').onclick=()=>$('project').click();$('project').onchange=e=>{openProject(e.target.files[0]);e.target.value=''};
+$('clear').onclick=()=>{if(confirm(trUI('Alle Fotos aus dem Projekt entfernen?'))){app.photos=[];app.main=null;updateList();queuePreview()}};$('shuffle').onclick=()=>{app.seed=(app.seed+Math.floor(Math.random()*10000000)+1)>>>0;queuePreview()};$('autoFocus').onclick=analyzeAll;$('loadAI').onclick=loadAI;$('stopScan').onclick=()=>{app.scanCancel=true;liveText('stopScan',()=>trUI('Warte auf aktuelles Foto …'));setStatus(trUI('Analyse wird nach dem aktuellen Foto gestoppt …'))};$('photoSearch').addEventListener('input',updateList);$('photoFilter').addEventListener('change',updateList);$('selectAll').onclick=()=>{for(const p of filteredPhotos())p.enabled=true;updateList();queuePreview()};$('selectNone').onclick=()=>{for(const p of filteredPhotos()){p.enabled=false;if(app.main===p.id)app.main=null}updateList();queuePreview()};$('export').onclick=$('exportTop').onclick=exportImage;$('saveProject').onclick=saveProject;$('openProject').onclick=()=>$('project').click();$('project').onchange=e=>{openProject(e.target.files[0]);e.target.value=''};
+$('photoDock').addEventListener('change',syncUI);
+$('analysisMode').addEventListener('change',()=>{
+ updateList();
+ if(analysisMode()==='ai'&&(app.aiObject||app.aiFace||'FaceDetector' in window))analyzeAll();
+ else queuePreview();
+});
 for(const b of document.querySelectorAll('.mode'))b.onclick=()=>{app.mode=b.dataset.mode;queuePreview()};for(const id of ['blend','variation','maxPhotos','best','colorMatch','ratio','resolution','customW','customH','protection','protectMargin','useAutoRegions','showRegions','fillMode','prioFace','prioPerson','prioAnimal','prioObject','prioGuess','subjectPad','avoidGhosts'])$(id).addEventListener('input',queuePreview);for(const id of ['format','quality','scanScope','skipDuplicates','faceScan','headFallback'])$(id).addEventListener('input',syncUI);
-function zoom(){if($('canvas').hidden)return;$('zoomImg').src=$('canvas').toDataURL('image/jpeg',.95);$('zoomDialog').hidden=false}$('zoom').onclick=zoom;$('editPreview').onclick=()=>{app.editPreview=!app.editPreview;$('editPreview').classList.toggle('on',app.editPreview);$('editPreview').setAttribute('aria-pressed',String(app.editPreview));$('canvas').style.cursor=app.editPreview?'crosshair':'zoom-in';if(app.editPreview)setStatus('Klicke in der Collage direkt auf das Foto, das du bearbeiten möchtest.');};$('canvas').onclick=e=>{if(!app.editPreview){zoom();return}const r=$('canvas').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,t=(app.layout||[]).find(t=>x>=t.x&&x<=t.x+t.w&&y>=t.y&&y<=t.y+t.h);if(t)openFocus(t.p);};$('closeZoom').onclick=()=>{$('zoomDialog').hidden=true;$('zoomImg').removeAttribute('src')};document.addEventListener('keydown',e=>{if(!$('focusDialog').hidden&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoRegion').click();return}if(!$('focusDialog').hidden&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();if(!$('nextPhoto').disabled)moveFocus(1);else{commitFocus();$('focusDialog').hidden=true}return}if(!$('focusDialog').hidden&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();commitFocus();$('focusDialog').hidden=true;return}if(e.key==='Escape'){$('focusDialog').hidden=true;$('zoomDialog').hidden=true;$('zoomImg').removeAttribute('src')}});
-try{useSettings(JSON.parse(localStorage.getItem('fotofusionSettings'))||FF_EMBEDDED.settings)}catch{}syncUI();updateList();if(FF_EMBEDDED.models){ $('aiStatus').textContent='Offline-Paket: beide KI-Modelle sind enthalten. Über „KI-Personen & Tiere aktivieren“ lokal starten.';$('aiStatus').className='model-status ready'; }
+function zoom(){if($('canvas').hidden)return;$('zoomImg').src=$('canvas').toDataURL('image/jpeg',.95);$('zoomDialog').hidden=false}$('zoom').onclick=zoom;$('editPreview').onclick=()=>{app.editPreview=!app.editPreview;$('editPreview').classList.toggle('on',app.editPreview);$('editPreview').setAttribute('aria-pressed',String(app.editPreview));$('canvas').style.cursor=app.editPreview?'crosshair':'zoom-in';if(app.editPreview)setStatus(trUI('Klicke in der Collage direkt auf das Foto, das du bearbeiten möchtest.'));};$('canvas').onclick=e=>{if(!app.editPreview){zoom();return}const r=$('canvas').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,t=(app.layout||[]).find(t=>x>=t.x&&x<=t.x+t.w&&y>=t.y&&y<=t.y+t.h);if(t)openFocus(t.p);};$('closeZoom').onclick=()=>{$('zoomDialog').hidden=true;$('zoomImg').removeAttribute('src')};document.addEventListener('keydown',e=>{if(!$('focusDialog').hidden&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoRegion').click();return}if(!$('focusDialog').hidden&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();if(!$('nextPhoto').disabled)moveFocus(1);else{commitFocus();$('focusDialog').hidden=true}return}if(!$('focusDialog').hidden&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();commitFocus();$('focusDialog').hidden=true;return}if(e.key==='Escape'){$('focusDialog').hidden=true;$('zoomDialog').hidden=true;$('zoomImg').removeAttribute('src')}});
+try{useSettings(JSON.parse(localStorage.getItem('fotofusionSettings'))||FF_EMBEDDED.settings)}catch{}initPanels();syncUI();updateList();if(FF_EMBEDDED.models){ liveText('aiStatus',()=>trUI('Offline-Paket: beide KI-Modelle sind enthalten. Über „KI-Personen & Tiere aktivieren“ lokal starten.'));$('aiStatus').className='model-status ready'; }
 </script>
 </body></html>
