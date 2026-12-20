@@ -298,6 +298,40 @@ async function exportProject(page,n){
  await ready(page,n);
  assert.equal(await page.evaluate(()=>app.photos.find(p=>p.id===app.main).name),'stock-002.jpg');
 }
+async function updateHandoff(page,n){
+ const context=page.context(),sha='a'.repeat(40),tag='commit-'+sha;
+ const download='https://github.com/Nomis91/FotoFusion/releases/download/'+tag+'/Mosaumio.html';
+ const installed=(await fs.readFile(appFile,'utf8')).replace(/FF_VERSION='[^']+'/,"FF_VERSION='999.0.0'");
+ await context.route('https://api.github.com/repos/Nomis91/FotoFusion/releases/latest',route=>route.fulfill({json:{
+  name:'Mosaumio 999.0.0',tag_name:tag,assets:[{name:'Mosaumio.html',state:'uploaded',browser_download_url:download}]
+ }}));
+ await context.route('https://api.github.com/repos/Nomis91/FotoFusion/contents/Mosaumio.html?ref='+sha,route=>route.fulfill({json:{
+  path:'Mosaumio.html',encoding:'base64',content:Buffer.from(installed).toString('base64')
+ }}));
+ await page.locator('#updatesBtn').click();
+ await page.locator('#downloadUpdate').click();
+ await page.locator('#updateProjectChoice').waitFor({state:'visible'});
+ assert.match(await page.locator('#updateProjectChoice').innerText(),/aktuelles Projekt|aktuelle Projekt/);
+ const popupPromise=page.waitForEvent('popup');
+ const downloadPromise=page.waitForEvent('download',{timeout:45000});
+ await page.locator('#updateWithProject').click();
+ const popup=await popupPromise;
+ const updateFile=await downloadPromise;
+ const file=artifact('update-handoff.html');
+ await updateFile.saveAs(file);
+ const html=await fs.readFile(file,'utf8');
+ assert.ok(html.includes('mosaumio-project-handoff'));
+ assert.doesNotMatch(html,/stock-002\.jpg/);
+ await popup.waitForURL(/^blob:/);
+ await ready(popup,n);
+ const restored=await popup.evaluate(()=>({
+  version:FF_VERSION,favorite:app.photos.find(p=>p.id===app.main)?.name,format:readSettings().format
+ }));
+ assert.deepEqual(restored,{version:'999.0.0',favorite:'stock-002.jpg',format:await page.locator('#format').inputValue()});
+ await page.waitForFunction(()=>document.getElementById('updateProjectStatus').textContent.includes('im neuen Tab geöffnet'));
+ assert.equal(await page.evaluate(()=>app.photos.length),n,'The original tab lost its project');
+ await popup.close();
+}
 const cases={favorite,protection,transitions,panels,export:exportProject};
 
 async function run(){
@@ -319,6 +353,7 @@ async function run(){
     await page.locator('#files').setInputFiles(photos.slice(0,n));
     await ready(page,n);
     await cases[id](page,n);
+    if(id==='export'&&n===10)await updateHandoff(page,n);
     assert.deepEqual(errors,[]);
     report.push({n,id,title,status:'pass',seconds:(Date.now()-start)/1000});
     console.log('PASS '+n+' '+title);

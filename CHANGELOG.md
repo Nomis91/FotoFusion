@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.7.2
+- Beim Update kann das aktuelle Projekt direkt im neuen Tab geöffnet werden. Die Übergabe erfolgt lokal.
+- Updates can open the current project in a new tab using a local handoff.
+
 ## 2.7.1
 - Die Oberfläche bleibt im Browserfenster. Leisten und Dialoge scrollen bei Bedarf intern.
 - The interface stays inside the browser viewport, with independent scrolling in panels and dialogs.
