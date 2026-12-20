@@ -80,10 +80,14 @@ function portraitPhoto(n){
  return {file:c.toBuffer('image/png'),name:'portrait-'+n,w:60,h:108,focus:{x:.5,y:.5},mean:[128,128,128],
   regionsAuto:[{x:0,y:0,w:1,h:1,kind:'person',priority:2}]};
 }
-const {reflectedPhotoAxis}=vm.runInContext('({reflectedPhotoAxis})',context);
-const reflections=reflectedPhotoAxis(80,40,120,230,60).filter(segment=>segment.dir);
-if(reflections.length!==2||reflections.some(segment=>Math.abs(segment.size/segment.span-40/120)>1e-8||segment.size>9))throw Error('A reflected edge stretched or filled a wide gap');
+const {photoFeather}=vm.runInContext('({photoFeather})',context);
+const inset=photoFeather({dx:30,dy:6,w:60,h:108,projected:[{x:33,y:10,w:38,h:80}]},120,120,55);
+if(inset.left!==3||inset.top!==4||inset.right>19||inset.bottom>18)throw Error('Edge fade entered the protected subject');
+const fullyProtected=photoFeather({dx:30,dy:6,w:60,h:108,projected:[{x:30,y:6,w:60,h:108}]},120,120,55);
+if(Object.values(fullyProtected).some(Boolean))throw Error('Whole-photo protection allowed interior feathering');
 const aiTiles=[0,1].map(n=>({p:portraitPhoto(n),x:n*.5,y:0,w:.5,h:1}));
+const firstPlan=planPlacement(aiTiles[0].p,tileBounds(aiTiles[0],320,120,55),maxBlend);
+if(Math.abs(firstPlan.w/firstPlan.h-60/108)>1e-10)throw Error('Photo proportions changed');
 const aiBlend=await compose(aiTiles,320,120,{...maxBlend,analysisMode:'ai',fillMode:'blur',avoidGhosts:true},()=>{},()=>true);
 const tc=aiBlend.getContext('2d'),aiPixels=tc.getImageData(0,0,320,120).data;
 if(aiBlend.protectionReport.fallback!==2)throw Error('No AI fallback was exercised');

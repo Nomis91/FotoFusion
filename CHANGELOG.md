@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.8.2
+- Fotos bleiben proportional und werden an Übergängen nicht mehr gespiegelt. Die automatische Anordnung braucht weniger Füllfläche und die Überblendungen fallen ruhiger aus.
+- Photos keep their aspect ratio without mirrored seams. Automatic layouts favor less background fill and softer transitions.
+
 ## 2.8.1
 - Motivschutz überblendet mit maßstabsgetreuen Bildrändern. Breite Füllbereiche nutzen einen weichen Fotohintergrund statt gedehnter Bildstreifen.
 - Subject protection blends photo edges without stretching. Wide gaps use a soft photo backdrop.
