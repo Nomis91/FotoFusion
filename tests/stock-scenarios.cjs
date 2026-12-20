@@ -162,8 +162,9 @@ async function panels(page,n){
   assert.equal(await page.locator('#'+panel).isVisible(),true);
  }
  const blend=page.locator('#blend'),bubble=page.locator('#settingHelpBubble');
+ await blend.scrollIntoViewIfNeeded();
  await blend.hover();
- await bubble.waitFor({state:'visible'});
+ await bubble.waitFor({state:'visible',timeout:5000});
  assert.match(await bubble.innerText(),/klare Kanten/);
  const covered=await page.locator('#settingsSidebar').evaluate(sidebar=>
   Array.from(sidebar.querySelectorAll('input,select,button:not(.setting-help-toggle),summary')).every(el=>
@@ -173,13 +174,14 @@ async function panels(page,n){
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
  assert.equal(await page.locator('#togglePhotos').innerText(),'Photo panel');
  const help=page.locator('.setting-help-row').filter({has:page.locator('label[for="blend"]')}).locator('button');
+ await help.scrollIntoViewIfNeeded();
  await help.focus();
- await bubble.waitFor({state:'visible'});
+ await bubble.waitFor({state:'visible',timeout:5000});
  assert.match(await bubble.innerText(),/edges are sharp/);
  await page.keyboard.press('Escape');
  await bubble.waitFor({state:'hidden'});
  await help.click();
- await bubble.waitFor({state:'visible'});
+ await bubble.waitFor({state:'visible',timeout:5000});
  await page.keyboard.press('Escape');
  await page.locator('#helpBtn').click();
  await page.locator('.issue-debug summary').click();

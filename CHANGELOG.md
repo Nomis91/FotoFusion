@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.5
+- Hilfeblasen bleiben beim Scrollen an ihrer Einstellung ausgerichtet.
+- Setting tooltips remain anchored while scrolling.
+
 ## 2.6.4
 - Kopierbarer Debug-Bericht für GitHub-Issues und zweisprachige Kontext-Hilfe für alle Einstellungen.
 - Copyable debug report for GitHub issues and bilingual contextual help for every setting.
