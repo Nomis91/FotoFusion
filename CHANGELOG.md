@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.8.0
+- Fotos lassen sich in der Vorschau fixieren. Beim Mischen bleiben fixierte Fotos an derselben Stelle. Projektdateien speichern die Fixierungen.
+- Pin photos in the preview to keep their position when shuffling. Project files retain pinned positions.
+
 ## 2.7.3
 - Motivschutz führt Bildränder bis in die Überblendung weiter und verwendet keine einfarbigen Füllflächen.
 - Subject protection extends photo edges into the blend instead of adding flat background areas.

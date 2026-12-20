@@ -85,8 +85,23 @@ async function checkFavorite(page){
   return !!main&&app.layout.every(tile=>tile===main||tile.w*tile.h<main.w*main.h);
  }),true,'The starred photo must remain visibly larger');
 }
+async function clickPreviewTile(page,tile){
+ const box=await page.locator('#canvas').boundingBox();
+ await page.mouse.click(box.x+(tile.x+tile.w/2)*box.width,box.y+(tile.y+tile.h/2)*box.height);
+}
+async function previewTiles(page){
+ return page.evaluate(()=>app.layout.map(({p,x,y,w,h,fillOnly})=>({id:p.id,x,y,w,h,fillOnly:!!fillOnly})));
+}
 async function favorite(page,n){
+ await rememberLayout(page);
  await page.locator('.photo').nth(Math.floor(n/3)).getByRole('button',{name:/^Hauptmotiv:/}).click();
+ await ready(page,n);
+ const layout=await previewTiles(page),main=await page.evaluate(()=>app.main);
+ const fixed=[layout.find(tile=>tile.id===main),layout.find(tile=>tile.id!==main)];
+ await page.locator('#pinPreview').click();
+ for(const tile of fixed)await clickPreviewTile(page,tile);
+ assert.equal(await page.locator('.preview-pin').count(),2);
+ let changed=false;
  for(let i=0;i<10;i++){
   await rememberLayout(page);
   await page.evaluate(()=>{
@@ -100,7 +115,18 @@ async function favorite(page,n){
   await ready(page,n);
   assert.equal(await page.locator('#progress').isHidden(),true,'Progress bar remained visible after rendering');
   await checkFavorite(page);
+  const updated=await previewTiles(page);
+  for(const tile of fixed)assert.deepEqual(updated.find(p=>p.id===tile.id),tile);
+  changed ||= updated.some(tile=>{
+   const before=layout.find(p=>p.id===tile.id);
+   return !fixed.some(p=>p.id===tile.id)&&(tile.x!==before.x||tile.y!==before.y);
+  });
  }
+ assert.equal(changed,true,'No free photos moved');
+ await clickPreviewTile(page,fixed[0]);
+ assert.equal(await page.locator('.preview-pin').count(),1);
+ await page.locator('#clearPins').click();
+ assert.equal(await page.locator('.preview-pin').count(),0);
 }
 async function protection(page,n){
  await openGroup(page,'analysis');
@@ -277,6 +303,10 @@ async function exportProject(page,n){
   await page.locator('#resolution').selectOption('8000');
   await ready(page,n);
  }
+ const pin=(await previewTiles(page))[0];
+ await page.locator('#pinPreview').click();
+ await clickPreviewTile(page,pin);
+ assert.equal(await page.locator('.preview-pin').count(),1);
  const imageEvent=page.waitForEvent('download',{timeout:120000});
  await page.locator('#exportTop').click();
  const image=await imageEvent,ext=type==='jpeg'?'jpg':type;
@@ -292,11 +322,15 @@ async function exportProject(page,n){
  await project.saveAs(projectFile);
  const saved=JSON.parse(await fs.readFile(projectFile,'utf8'));
  assert.equal(saved.photos.length,n);assert.equal(saved.mainIndex,1);
+ assert.equal(saved.pinSlots.filter(slot=>slot.index>=0).length,1);
  await rememberLayout(page);
  page.once('dialog',dialog=>dialog.accept());
  await page.locator('#project').setInputFiles(projectFile);
  await ready(page,n);
  assert.equal(await page.evaluate(()=>app.photos.find(p=>p.id===app.main).name),'stock-002.jpg');
+ assert.equal(await page.locator('.preview-pin').count(),1);
+ const result=await page.evaluate(()=>{const slot=app.pinSlots.find(s=>s.id!=null);return {x:slot.x,y:slot.y,w:slot.w,h:slot.h};});
+ assert.deepEqual(result,{x:pin.x,y:pin.y,w:pin.w,h:pin.h});
 }
 async function updateHandoff(page,n){
  const context=page.context(),sha='a'.repeat(40),tag='commit-'+sha;
