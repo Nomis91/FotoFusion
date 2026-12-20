@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.6.8
+- „Neu mischen“ zeigt sofort einen Ladebalken bis zur fertigen Vorschau.
+- Shuffle shows a progress bar immediately, until the preview is ready.
+
 ## 2.6.7
 - Mehr Spielraum beim Ziehen einer horizontal angedockten Fotoleiste.
 - More room to resize the photo panel when docked horizontally.

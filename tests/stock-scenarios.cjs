@@ -89,8 +89,16 @@ async function favorite(page,n){
  await page.locator('.photo').nth(Math.floor(n/3)).getByRole('button',{name:/^Hauptmotiv:/}).click();
  for(let i=0;i<10;i++){
   await rememberLayout(page);
+  await page.evaluate(()=>{
+   document.addEventListener('click',()=>{
+    const track=document.getElementById('progress');
+    window.shuffleIndicator=track.classList.contains('show')&&track.classList.contains('indeterminate');
+   },{once:true});
+  });
   await page.locator('#shuffle').click();
+  assert.equal(await page.evaluate(()=>window.shuffleIndicator),true,'Shuffle did not show loading feedback immediately');
   await ready(page,n);
+  assert.equal(await page.locator('#progress').isHidden(),true,'Progress bar remained visible after rendering');
   await checkFavorite(page);
  }
 }
