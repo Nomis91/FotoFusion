@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.1
+- An Übergängen haben echte Fotos Vorrang vor unscharfer Füllung. Freie Kacheln rund um fixierte Fotos werden passender zum Bildformat belegt.
+- Blends prioritize real photo pixels over soft fill. Unpinned slots are matched more closely to image proportions.
+
 ## 2.9.0
 - Im Fixiermodus lassen sich Fotos verschieben und über einen Eckgriff skalieren. Andere Fixierungen bleiben erhalten.
 - Move and resize photos in pin mode without changing the other pinned positions.

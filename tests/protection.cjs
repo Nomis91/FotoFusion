@@ -96,6 +96,13 @@ const mix=tc.getImageData(160,60,1,1).data;
 if(mix[0]<65||mix[1]<65)throw Error('Photos did not blend into each other near the seam');
 const color=tc.getImageData(10,30,1,1).data,other=tc.getImageData(10,90,1,1).data;
 if(other[0]-color[0]<8)throw Error('The continuation lost the original photo texture');
+const neighbor={...solidPhoto('#19f523'),name:'photo-neighbor'};
+const direct=await compose([
+ {p:portraitPhoto(0),x:0,y:0,w:.5,h:1},
+ {p:neighbor,x:.5,y:0,w:.5,h:1}
+],320,120,{...maxBlend,analysisMode:'ai',fillMode:'blur',avoidGhosts:true},()=>{},()=>true);
+const seamWithNeighbor=direct.getContext('2d').getImageData(165,60,1,1).data;
+if(seamWithNeighbor[1]<225||seamWithNeighbor[0]>45)throw Error('Blurred fill diluted the real neighboring photo: '+seamWithNeighbor);
 console.log('PASS AI fallback retains photographic edges and blends without gray fill');
 
 
@@ -157,6 +164,14 @@ for(const mode of ['mix','hero','equal','rows'])for(const [w,h] of [[1200,800],[
 variations[0].regionsManual=[{x:.2,y:.2,w:.3,h:.3,kind:'manual',priority:1}];
 if(!selectPhotos({...settings,maxPhotos:1}).some(p=>p.id===11))throw Error('Image limit excluded the starred photo');
 console.log('PASS featured photo across 80 shuffles and a competing priority 1 photo');
+const {layoutPinnedPhotos}=vm.runInContext('({layoutPinnedPhotos})',context);
+const anchor={id:1001,w:100,h:100},landscape={id:1002,w:180,h:70},portrait={id:1003,w:70,h:180};
+app.pinSlots=[{id:anchor.id,x:0,y:0,w:.6,h:.65},{id:null,x:.6,y:0,w:.4,h:1},{id:null,x:0,y:.65,w:.6,h:.35}];
+for(const photo of [anchor,landscape,portrait])photo.focus={x:.5,y:.5};
+const fit=layoutPinnedPhotos([anchor,landscape,portrait],{...settings,mode:'mix'},1000,1000,()=>.4);
+if(fit.find(t=>t.p===portrait).x!==.6||fit.find(t=>t.p===landscape).y!==.65)throw Error('Pinned layout ignored the free cells’ aspect ratios');
+app.pinSlots=null;
+
 for(const mode of ['mix','hero'])for(const mainSize of [20,80]){
  const result=makeLayout({...settings,mode,mainSize},1200,800);
  const main=result.find(tile=>tile.p.id===app.main);
