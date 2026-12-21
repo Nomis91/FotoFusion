@@ -144,13 +144,20 @@ async function favorite(page,n){
   await ready(page,n);
   const candidates=(await previewTiles(page)).filter(tile=>tile.w>.13&&tile.h>.13);
   assert.ok(candidates.length>=2);
-  const [tile,other]=candidates;
-  await clickPreviewTile(page,tile);await clickPreviewTile(page,other);
-  const delta=await page.evaluate(tile=>{
+  const movable=await page.evaluate(candidates=>{
    const options=[[.035,0],[-.035,0],[0,.035],[0,-.035]];
-   return options.find(([x,y])=>{const r=proposedPin(tile,x,y,'move');return (r.x!==tile.x||r.y!==tile.y)&&canPlacePin(tile.id,r)});
-  },tile);
-  assert.ok(delta,'No test movement available');
+   for(const tile of candidates)for(const [x,y] of options){
+    const r=proposedPin(tile,x,y,'move');
+    if(r.x===tile.x&&r.y===tile.y)continue;
+    const other=candidates.find(t=>t.id!==tile.id&&(
+     r.x+r.w<=t.x||t.x+t.w<=r.x||r.y+r.h<=t.y||t.y+t.h<=r.y
+    ));
+    if(other)return {tile,other,delta:[x,y]};
+   }
+  },candidates);
+  assert.ok(movable,'No test movement available');
+  const {tile,other,delta}=movable;
+  await clickPreviewTile(page,tile);await clickPreviewTile(page,other);
   const box=await page.locator('#canvas').boundingBox();
   const x=box.x+(tile.x+tile.w/2)*box.width,y=box.y+(tile.y+tile.h/2)*box.height;
   await rememberLayout(page);
