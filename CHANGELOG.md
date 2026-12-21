@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.5
+- Favoriten-Layouts berücksichtigen ein zum Hauptfoto passendes Format und bewerten die gemeinsame Fotoabdeckung stärker.
+- Favorite layouts consider the main photo proportions and give more weight to combined photo coverage.
+
 ## 2.9.4
 - Favoriten-Layouts bewerten kompakte Anordnungen mit Fotos neben und über oder unter dem Favoriten.
 - Favorite layouts consider compact arrangements beside and above or below the favorite.
