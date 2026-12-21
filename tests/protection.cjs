@@ -2,7 +2,7 @@ const {join}=require('node:path');
 const {appFile,artifact,fixtureDir}=require('./support/paths.cjs');
 const fs=require('fs'),vm=require('vm'),{createCanvas,loadImage}=require('@napi-rs/canvas');
 const source=fs.readFileSync(appFile,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
-const elements=new Map();const document={getElementById(id){if(!elements.has(id))elements.set(id,{classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return elements.get(id)},createElement(tag){if(tag==='canvas')return createCanvas(1,1);return {}},querySelectorAll(){return []},addEventListener(){}};
+const elements=new Map();const document={getElementById(id){if(!elements.has(id))elements.set(id,{classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return elements.get(id)},createElement(tag){if(tag==='canvas')return createCanvas(1,1);return {append(){}}},querySelectorAll(){return []},addEventListener(){}};
 const context=vm.createContext({document,window:{addEventListener(){}},console,setTimeout,clearTimeout,localStorage:{getItem(){return null},setItem(){}},createImageBitmap:async file=>{const im=await loadImage(file);im.close=()=>{};return im},Image:class {},URL,Float32Array,Uint8Array,Math,Promise,requestAnimationFrame:cb=>cb()});
 vm.runInContext(source+'\n;globalThis.test={app,statsFrom,selectPhotos,makeLayout,compose,targetSize,cropFor,tileBounds,weight1,gridLayout,planPlacement,normalizeRegion,activeRegions,detectRegions,annotateRegions};',context);
 const {app,statsFrom,makeLayout,compose,planPlacement,tileBounds,normalizeRegion,activeRegions,detectRegions,selectPhotos}=context.test;
@@ -54,6 +54,17 @@ showFillingRecommendations(null);
 applyLanguage('de');
 if(!panel.hidden||list.items.length)throw Error('Old filling advice was not cleared');
 app.pinSlots=null;
+
+const cropBounds=tileBounds(fullTile,240,120,0);
+const customCrop={x:.2,y:-.2,zoom:2};
+const unprotected=planPlacement({...fullTile.p,crop:customCrop},cropBounds,{protection:'off'});
+const automaticCrop=planPlacement(fullTile.p,cropBounds,{protection:'off'});
+if(unprotected.scale!==2*automaticCrop.scale||unprotected.dx===automaticCrop.dx||unprotected.dy===automaticCrop.dy){
+ throw Error('Manual crop failed to change both zoom and position');
+}
+const protectedCrop=planPlacement({...guardedTile.p,crop:customCrop},cropBounds,{...smallMargin,protection:'off'});
+if(!protectedCrop.fallback||protectedCrop.clipped)throw Error('Manual zoom cropped a Priority 1 region');
+if(!fillingAdvice.tips.some(t=>t.changes?.protectMargin===10))throw Error('Filling recommendation lost applicable settings');
 
 const checkFavoriteLayout=vm.runInContext('({layoutWithMain,rng})',context);
 for(const mode of ['mix','hero']){

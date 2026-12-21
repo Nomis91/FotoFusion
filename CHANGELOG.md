@@ -1,5 +1,15 @@
 # Änderungen / Changelog
 
+## 2.10.0
+- Vergleiche vier neue Varianten mit der aktuellen Collage. Tausche Fotos aus, während Kacheln, Fixierungen und Favorit ihre Plätze behalten.
+- Passe Bildausschnitte direkt in der Collage an und mache Änderungen an Layout, Fixierungen, Ausschnitten und Einstellungen rückgängig oder wiederhole sie.
+- Markiere Füllstellen, prüfe Einstellungsvorschläge in einer Vorschau und bearbeite Problemfotos nacheinander im Motiv-Editor.
+- Prüfe Druck-, Quadrat- und Storygrößen und exportiere mehrere Größen und Dateiformate als ZIP.
+- Compare four variations with the current collage. Swap photos while keeping tile positions, pins and the favorite in place.
+- Adjust crops directly in the collage and undo or redo edits to the layout, pins, crops and settings.
+- Highlight background fill, preview suggested changes and review problem photos in sequence in the subject editor.
+- Preview print, square and story sizes and export multiple sizes and file formats as a ZIP.
+
 ## 2.9.7
 - Die Hauptmotivposition lässt sich in Automatisch und Hauptmotiv vorgeben und bleibt beim Mischen erhalten.
 - Set the main subject position in Automatic and Main Subject layouts and keep it when shuffling.
