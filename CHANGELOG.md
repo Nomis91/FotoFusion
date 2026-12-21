@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.2
+- Die Vorschau schätzt größere Füllflächen und empfiehlt passende Änderungen an Format, Zuschnitt, Übergängen oder fixierten Fotos.
+- The preview estimates large background fill areas and recommends changes to aspect ratio, cropping, blends, or pinned photos.
+
 ## 2.9.1
 - An Übergängen haben echte Fotos Vorrang vor unscharfer Füllung. Freie Kacheln rund um fixierte Fotos werden passender zum Bildformat belegt.
 - Blends prioritize real photo pixels over soft fill. Unpinned slots are matched more closely to image proportions.

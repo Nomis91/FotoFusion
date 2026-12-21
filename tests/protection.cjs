@@ -24,6 +24,37 @@ function solidPhoto(color){
  ctx.fillStyle=color;ctx.fillRect(0,0,8,8);
  return {file:c.toBuffer('image/png'),name:color,w:8,h:8,focus:{x:.5,y:.5},mean:[0,0,0]};
 }
+const {estimateFill,fillingRecommendations,showFillingRecommendations,applyLanguage}=vm.runInContext(
+ '({estimateFill,fillingRecommendations,showFillingRecommendations,applyLanguage})',context
+);
+const smallMargin={blend:0,protection:'strict',protectMargin:20,subjectPad:0,mode:'mix'};
+const fullTile={p:{...solidPhoto('#f00'),id:57},x:0,y:0,w:1,h:1};
+const guardedTile={...fullTile,p:{...fullTile.p,regionsManual:[{x:0,y:0,w:1,h:1,kind:'manual',priority:1}]}};
+if(estimateFill([fullTile],240,120,smallMargin)!==0||fillingRecommendations([fullTile],240,120,smallMargin)!==null){
+ throw Error('A fully covered preview should have no filling recommendations');
+}
+app.pinSlots=[{id:57,x:0,y:0,w:1,h:1}];
+const fillingAdvice=fillingRecommendations([guardedTile],240,120,smallMargin);
+if(fillingAdvice.fill<.5||!fillingAdvice.tips.some(t=>t.value===10&&t.message.startsWith('Sicherheitsrand'))||
+ !fillingAdvice.tips.some(t=>t.message.includes('fixiertes Foto'))){
+ throw Error('A pinned photo with substantial fill did not get relevant recommendations');
+}
+const list=document.getElementById('fillAdviceList');
+list.replaceChildren=(...items)=>{list.items=items};
+showFillingRecommendations(fillingAdvice);
+const panel=document.getElementById('fillAdvice');
+if(panel.hidden||!list.items.some(t=>t.textContent.includes('Sicherheitsrand auf 10 %'))){
+ throw Error('German filling recommendations were not displayed');
+}
+applyLanguage('en');
+if(!list.items.some(t=>t.textContent.includes('Reduce Safety margin to 10%'))){
+ throw Error('Filling recommendations did not update on language switch');
+}
+showFillingRecommendations(null);
+applyLanguage('de');
+if(!panel.hidden||list.items.length)throw Error('Old filling advice was not cleared');
+app.pinSlots=null;
+
 const tilesForBlend=[
  {p:solidPhoto('#f00'),x:0,y:0,w:.25,h:1},
  {p:solidPhoto('#00f'),x:.25,y:0,w:.75,h:1}
