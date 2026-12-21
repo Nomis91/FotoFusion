@@ -66,6 +66,18 @@ for(const mode of ['mix','hero']){
   if(tiles.slice(1).filter(t=>t.w*1200/(t.h*800)>3.5||t.h*800/(t.w*1200)>3.5).length>2)throw Error('Favorite layout has too many narrow strips');
  }
 }
+for(const [position,ax,ay] of [['top-left',0,0],['right',1,.5],['center',.5,.5],['bottom',.5,1]]){
+ for(let seed=1;seed<=3;seed++){
+  const favorite={...solidPhoto('#f00'),w:180,h:100,id:58};
+  const others=Array.from({length:9},(_,i)=>({...solidPhoto('#00f'),id:59+i}));
+  const tiles=checkFavoriteLayout.layoutWithMain(favorite,others,{mode:'hero',variation:60,blend:24,protection:'off',mainPosition:position},1200,800,checkFavoriteLayout.rng(seed),.4);
+  const [tile]=tiles;
+  if(Math.abs(tile.x-(1-tile.w)*ax)>1e-8||Math.abs(tile.y-(1-tile.h)*ay)>1e-8||Math.abs(tile.w*tile.h-.4)>1e-8){
+   throw Error('Explicit favorite placement or size changed: '+position);
+  }
+  if(tiles.length!==10||Math.abs(tiles.reduce((sum,t)=>sum+t.w*t.h,0)-1)>1e-8)throw Error('Explicit favorite layout lost coverage');
+ }
+}
 const tilesForBlend=[
  {p:solidPhoto('#f00'),x:0,y:0,w:.25,h:1},
  {p:solidPhoto('#00f'),x:.25,y:0,w:.75,h:1}

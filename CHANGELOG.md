@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.7
+- Die Hauptmotivposition lässt sich in Automatisch und Hauptmotiv vorgeben und bleibt beim Mischen erhalten.
+- Set the main subject position in Automatic and Main Subject layouts and keep it when shuffling.
+
 ## 2.9.6
 - Der Motivschutz füllt freie Flächen mit scharfen, proportionalen Fotoausschnitten. Weiche Übergänge bleiben an den Nähten erhalten.
 - Subject protection fills gaps with sharp, proportional photo crops while keeping soft transitions at seams.
