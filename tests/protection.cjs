@@ -55,6 +55,17 @@ applyLanguage('de');
 if(!panel.hidden||list.items.length)throw Error('Old filling advice was not cleared');
 app.pinSlots=null;
 
+const checkFavoriteLayout=vm.runInContext('({layoutWithMain,rng})',context);
+for(const mode of ['mix','hero']){
+ const favorite={...solidPhoto('#f00'),w:180,h:100,id:58};
+ const others=Array.from({length:9},(_,i)=>({...solidPhoto('#00f'),w:i%2?100:180,h:i%2?160:100,id:59+i}));
+ for(let seed=1;seed<=10;seed++){
+  const tiles=checkFavoriteLayout.layoutWithMain(favorite,others,{mode,variation:60,blend:24,protection:'off'},1200,800,checkFavoriteLayout.rng(seed));
+  if(tiles[0].p!==favorite||tiles.slice(1).some(t=>t.w*t.h>=tiles[0].w*tiles[0].h))throw Error('Favorite is not the largest photo');
+  if(Math.abs(tiles.reduce((sum,t)=>sum+t.w*t.h,0)-1)>1e-8)throw Error('Favorite layout left uncovered space');
+  if(tiles.slice(1).filter(t=>t.w*1200/(t.h*800)>3.5||t.h*800/(t.w*1200)>3.5).length>2)throw Error('Favorite layout has too many narrow strips');
+ }
+}
 const tilesForBlend=[
  {p:solidPhoto('#f00'),x:0,y:0,w:.25,h:1},
  {p:solidPhoto('#00f'),x:.25,y:0,w:.75,h:1}

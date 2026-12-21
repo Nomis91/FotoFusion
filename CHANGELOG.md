@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.4
+- Favoriten-Layouts bewerten kompakte Anordnungen mit Fotos neben und über oder unter dem Favoriten.
+- Favorite layouts consider compact arrangements beside and above or below the favorite.
+
 ## 2.9.3
 - Die Standardversion prüft beim Start auf Updates und zeigt verfügbare Versionen oberhalb der Vorschau an.
 - The standard app checks for updates at startup and shows available versions above the preview.
