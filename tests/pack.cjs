@@ -5,7 +5,7 @@ const E=new Map();
 const helpText={nodeValue:"  ? Hilfe ",parentElement:{closest(){return null}}};
 const searchAttributes={placeholder:"Hilfe durchsuchen …"};
 const search={getAttribute:key=>searchAttributes[key],setAttribute:(key,value)=>{searchAttributes[key]=value}};
-const document={documentElement:{outerHTML:html.replace(/^<!doctype html>/i,'')},getElementById(id){if(!E.has(id))E.set(id,{textContent:id==='ffPackData'?'{}':'',classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return E.get(id)},createElement(t){if(t==='canvas')return createCanvas(1,1);return{}},createTreeWalker(){let pending=true;return {nextNode(){if(!pending)return null;pending=false;return helpText}}},querySelectorAll(query){return query==="[title],[aria-label],[placeholder],[alt]"?[search]:[]},addEventListener(){}};
+const document={documentElement:{outerHTML:html.replace(/^<!doctype html>/i,'')},getElementById(id){if(!E.has(id))E.set(id,{textContent:id==='ffPackData'?'{}':'',classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false,hidden:id==='updateDialog'});return E.get(id)},createElement(t){if(t==='canvas')return createCanvas(1,1);return{}},createTreeWalker(){let pending=true;return {nextNode(){if(!pending)return null;pending=false;return helpText}}},querySelectorAll(query){return query==="[title],[aria-label],[placeholder],[alt]"?[search]:[]},addEventListener(){}};
 const context=vm.createContext({document,window:{addEventListener(){}},console,setTimeout,clearTimeout,localStorage:{getItem(key){return key==="mosaumioLanguage"?"en":null},setItem(){}},Image:class{},URL,Blob,TextEncoder,Uint8Array,Float32Array,Uint32Array,DataView,Math,Promise,btoa,atob,AbortController,navigator:{onLine:true,userAgent:'test'},requestAnimationFrame:cb=>cb()});
 vm.runInContext(source+'\n;globalThis.test={makeZip,htmlWithAssets,unpackModel,encodeB64,decodeB64,getDiagnostics,app,collectAssets,registerOfflineModels,loadComponent,applyLanguage,readSettings,liveText,trUI,regionLabel,findUpdate,checkUpdates};',context);
 (async()=>{const t=context.test;
@@ -33,6 +33,7 @@ context.fetch=async (url,options)=>{
 await t.checkUpdates();
 if(E.get('updatesBtn').textContent!=='Update available'||E.get('downloadUpdate').hidden||E.get('downloadUpdate').href!==download)throw Error('Update download was not offered');
 if(requests.length!==1||!requests[0].endsWith('/releases/latest'))throw Error('Update was downloaded before user approval');
+if(E.get('updateNotice').hidden||E.get('updateNoticeText').textContent!=='Mosaumio '+nextVersion+' is available.')throw Error('Missing update notice');
 if((await t.findUpdate(undefined,'999.0.0',oldBuild)).state!=='current')throw Error('A downgrade was offered');
 if((await t.findUpdate(undefined,nextVersion,newBuild)).state!=='current')throw Error('The installed build was offered again');
 if((await t.findUpdate(undefined,nextVersion,oldBuild)).state!=='available'||!requests.at(-1).endsWith('/compare/'+oldBuild+'...'+newBuild))throw Error('A newer commit with the same version was not offered');

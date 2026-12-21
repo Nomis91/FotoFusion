@@ -407,6 +407,8 @@ async function updateHandoff(page,n){
  assert.doesNotMatch(html,/stock-002\.jpg/);
  await popup.waitForURL(/^blob:/);
  await ready(popup,n);
+ await popup.waitForFunction(()=>updateState.state==='current');
+ assert.equal(await popup.locator('#updateNotice').isVisible(),false,'The installed release should produce no update notice');
  const restored=await popup.evaluate(()=>({
   version:FF_VERSION,favorite:app.photos.find(p=>p.id===app.main)?.name,format:readSettings().format
  }));

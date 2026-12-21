@@ -18,7 +18,7 @@ Mosaumio läuft als einzelne HTML-Datei im Browser. Du kannst Motive per KI oder
 
 Die Fotos werden lokal verarbeitet. Die optionale KI lädt beim ersten Aktivieren öffentliche Modelldateien. **Pack & Go** kann sie für den Offline-Betrieb in die HTML-Datei einbetten. Hilfe, Diagnose und der Sprachschalter befinden sich direkt in der Anwendung.
 
-**Updates** meldet eine neuere GitHub-Version. Der Download startet erst auf Klick und speichert eine separate HTML-Datei. Ein Offline-Paket prüft Updates nur, wenn du den Update-Dialog öffnest oder dort erneut prüfst.
+Beim Start prüft Mosaumio auf GitHub nach Updates und zeigt eine verfügbare Version in der Kopfleiste an. Der Download startet erst auf Klick und speichert eine separate HTML-Datei. Ein Offline-Paket prüft Updates nur, wenn du den Update-Dialog öffnest oder dort erneut prüfst.
 
 ## English
 
@@ -32,7 +32,7 @@ You can still open older project files with the `.fotofusion` extension.
 
 Photos are processed locally. The optional AI downloads public model files when first enabled. **Pack & Go** can embed them in the HTML file for offline use. Help, diagnostics, and the language selector are built into the app.
 
-**Updates** offers newer GitHub releases. The download starts only after you click and saves a separate HTML file. An offline bundle checks for updates only when you open the update dialog or check again from there.
+Mosaumio checks for updates on GitHub at startup and shows any available version in the header. The download starts only after you click and saves a separate HTML file. An offline bundle checks for updates only when you open the update dialog or check again from there.
 
 ## Projektstruktur / Project layout
 

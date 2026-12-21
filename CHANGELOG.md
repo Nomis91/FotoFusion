@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.3
+- Die Standardversion prüft beim Start auf Updates und zeigt verfügbare Versionen oberhalb der Vorschau an.
+- The standard app checks for updates at startup and shows available versions above the preview.
+
 ## 2.9.2
 - Die Vorschau schätzt größere Füllflächen und empfiehlt passende Änderungen an Format, Zuschnitt, Übergängen oder fixierten Fotos.
 - The preview estimates large background fill areas and recommends changes to aspect ratio, cropping, blends, or pinned photos.
