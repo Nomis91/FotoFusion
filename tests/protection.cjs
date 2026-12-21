@@ -27,6 +27,25 @@ function solidPhoto(color){
 const {estimateFill,fillingRecommendations,showFillingRecommendations,applyLanguage}=vm.runInContext(
  '({estimateFill,fillingRecommendations,showFillingRecommendations,applyLanguage})',context
 );
+// Guess-only repositioning must never uncover a formerly covered tile.
+const guessPhoto={...solidPhoto('#777'),w:100,h:100,regionsAuto:[{x:.35,y:.22,w:.3,h:.25,kind:'guess',priority:5}]};
+const guessBounds={x:0,y:0,r:200,b:100,x0:0,y0:20,x1:200,y1:100,l:0,rr:0,tt:40,bb:0};
+const guessSettings={protection:'strict',protectMargin:0,headFallback:true};
+const guessPlan=planPlacement(guessPhoto,guessBounds,guessSettings);
+const guessOriginal=planPlacement(guessPhoto,guessBounds,{...guessSettings,headFallback:false});
+if(!guessOriginal.fallback&&guessPlan.dy>0)throw Error('Guess repositioning uncovered a previously covered tile');
+if(guessPlan.dy<=guessOriginal.dy+1||guessPlan.clipped)throw Error('Guess repositioning did not improve the protected placement');
+// A square source in a nearly square expanded tile can fit the core and
+// move a guessed head clear of the upper overlap without uncovering the core.
+const coreGuess={...guessPhoto,w:500,h:500,regionsAuto:[{x:.35,y:.318,w:.3,h:.382,kind:'guess',priority:5}]};
+const coreBounds={x:0,y:0,r:144,b:149,x0:0,y0:25,x1:119,y1:124,l:0,rr:0,tt:25,bb:0};
+const fittedGuess=planPlacement(coreGuess,coreBounds,guessSettings);
+const oldGuess=planPlacement(coreGuess,coreBounds,{...guessSettings,headFallback:false});
+if(!(fittedGuess.scale<oldGuess.scale&&fittedGuess.dy>oldGuess.dy&&fittedGuess.fallback))throw Error('Guess head did not move clear of the upper overlap');
+if(fittedGuess.dx>0||fittedGuess.dy>25||fittedGuess.dx+fittedGuess.w<119-.01||fittedGuess.dy+fittedGuess.h<124-.01||fittedGuess.clipped)throw Error('Guess fit uncovered the core or clipped its region');
+const croppedGuess=planPlacement({...coreGuess,crop:{x:.1,y:0,zoom:1}},coreBounds,guessSettings);
+const croppedBase=planPlacement({...coreGuess,crop:{x:.1,y:0,zoom:1}},coreBounds,{...guessSettings,headFallback:false});
+if(croppedGuess.scale!==croppedBase.scale||croppedGuess.dx!==croppedBase.dx||croppedGuess.dy!==croppedBase.dy)throw Error('Guess fit changed a manual crop');
 const smallMargin={blend:0,protection:'strict',protectMargin:20,subjectPad:0,mode:'mix'};
 const fullTile={p:{...solidPhoto('#f00'),id:57},x:0,y:0,w:1,h:1};
 const guardedTile={...fullTile,p:{...fullTile.p,regionsManual:[{x:0,y:0,w:1,h:1,kind:'manual',priority:1}]}};
@@ -151,6 +170,16 @@ for(const [i,r] of guardedRegions.entries()){
 const filled=await compose([{p:guardedTiles[0].p,x:0,y:0,w:1,h:1}],220,120,maxBlend,()=>{},()=>true);
 const fillStep=maxChannelStep(filled.getContext('2d').getImageData(25,60,60,1).data);
 if(fillStep>35)throw Error('The foreground ended in a hard edge against the fill: '+fillStep);
+const edgeSource=createCanvas(20,40),edgeCtx=edgeSource.getContext('2d');
+edgeCtx.fillStyle='#111';edgeCtx.fillRect(0,0,20,40);
+edgeCtx.fillStyle='#f00';edgeCtx.fillRect(8,15,4,10);
+const edgeFill=createCanvas(100,40),edgeOut=edgeFill.getContext('2d');
+vm.runInContext('paintPhotoBackdrop',context)(edgeOut,edgeSource,100,40,{dx:40,dy:0,w:20,h:40});
+for(const x of [5,20,35,65,80,95]){
+ const pixel=edgeOut.getImageData(x,20,1,1).data;
+ if(pixel[0]>40)throw Error('Edge fill duplicated an interior subject at '+x);
+}
+if(edgeOut.getImageData(50,20,1,1).data[0]<200)throw Error('Edge fill lost the original subject');
 const texture=cvTexture();
 function cvTexture(){
  const canvas=createCanvas(60,108),ctx=canvas.getContext('2d');

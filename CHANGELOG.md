@@ -1,5 +1,11 @@
 # Änderungen / Changelog
 
+## 2.10.2
+- Die Option „Motiv-Doppelbilder in der Füllung reduzieren“ führt die Randfarben des Fotos fort. Dadurch tauchen Gesichter und Gegenstände bei großem Motivschutz nicht erneut im Hintergrund auf.
+- Bei geschätzten Motiven lässt die Kopfbereichsoption in quadratischen und hochformatigen Fotos mehr Platz über den Augen, sofern der Zuschnitt es zulässt. Manuelle Ausschnitte bleiben erhalten.
+- With duplicate prevention enabled, gaps use colors from the photo edges to avoid repeating faces and objects behind protected subjects.
+- For estimated subjects in square and portrait photos, head protection leaves extra room above the eyes when the crop allows. Manual crops are preserved.
+
 ## 2.10.1
 - Transparente Fotoecken und Rundungsfehler an Kachelgrenzen erzeugen keine dunklen Lücken mehr. Unvollständige gespeicherte Anordnungen werden neu berechnet.
 - Transparent photo corners and tile rounding no longer create dark gaps. Incomplete saved arrangements are regenerated.
