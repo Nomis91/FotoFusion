@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.9.6
+- Der Motivschutz füllt freie Flächen mit scharfen, proportionalen Fotoausschnitten. Weiche Übergänge bleiben an den Nähten erhalten.
+- Subject protection fills gaps with sharp, proportional photo crops while keeping soft transitions at seams.
+
 ## 2.9.5
 - Favoriten-Layouts berücksichtigen ein zum Hauptfoto passendes Format und bewerten die gemeinsame Fotoabdeckung stärker.
 - Favorite layouts consider the main photo proportions and give more weight to combined photo coverage.

@@ -99,7 +99,7 @@ function maxChannelStep(data){
 const largeMark={x:0,y:0,w:1,h:1,kind:'manual',priority:1};
 const guardedTiles=[{...solidPhoto('#f00'),regionsManual:[largeMark]},{...solidPhoto('#00f'),regionsManual:[largeMark]}]
  .map((p,i)=>({p,x:i*.5,y:0,w:.5,h:1}));
-const maxBlend={blend:55,blendShape:'organic',protection:'strict',protectMargin:0,fillMode:'photo'};
+const maxBlend={blend:55,blendShape:'organic',protection:'strict',protectMargin:0};
 const guarded=await compose(guardedTiles,240,120,maxBlend,()=>{},()=>true);
 const gc=guarded.getContext('2d');
 const cut=maxChannelStep(gc.getImageData(85,60,70,1).data);
@@ -112,6 +112,18 @@ for(const [i,r] of guardedRegions.entries()){
 const filled=await compose([{p:guardedTiles[0].p,x:0,y:0,w:1,h:1}],220,120,maxBlend,()=>{},()=>true);
 const fillStep=maxChannelStep(filled.getContext('2d').getImageData(25,60,60,1).data);
 if(fillStep>35)throw Error('The foreground ended in a hard edge against the fill: '+fillStep);
+const texture=cvTexture();
+function cvTexture(){
+ const canvas=createCanvas(60,108),ctx=canvas.getContext('2d');
+ for(let y=0;y<108;y+=4){
+  ctx.fillStyle=y%8?'#fff':'#000';
+  ctx.fillRect(0,y,60,4);
+ }
+ return {...guardedTiles[0].p,w:60,h:108,file:canvas.toBuffer('image/png')};
+}
+const textured=await compose([{p:texture,x:0,y:0,w:1,h:1}],220,120,maxBlend,()=>{},()=>true);
+const band=textured.getContext('2d').getImageData(12,10,1,100).data.filter((_,i)=>i%4===0);
+if(Math.max(...band)-Math.min(...band)<200)throw Error('The backdrop lost high-contrast photo detail');
 function portraitPhoto(n){
  const c=createCanvas(60,108),ctx=c.getContext('2d');
  for(let y=0;y<108;y++){
@@ -130,7 +142,7 @@ if(Object.values(fullyProtected).some(Boolean))throw Error('Whole-photo protecti
 const aiTiles=[0,1].map(n=>({p:portraitPhoto(n),x:n*.5,y:0,w:.5,h:1}));
 const firstPlan=planPlacement(aiTiles[0].p,tileBounds(aiTiles[0],320,120,55),maxBlend);
 if(Math.abs(firstPlan.w/firstPlan.h-60/108)>1e-10)throw Error('Photo proportions changed');
-const aiBlend=await compose(aiTiles,320,120,{...maxBlend,analysisMode:'ai',fillMode:'blur',avoidGhosts:true},()=>{},()=>true);
+const aiBlend=await compose(aiTiles,320,120,{...maxBlend,analysisMode:'ai',avoidGhosts:true},()=>{},()=>true);
 const tc=aiBlend.getContext('2d'),aiPixels=tc.getImageData(0,0,320,120).data;
 if(aiBlend.protectionReport.fallback!==2)throw Error('No AI fallback was exercised');
 if(aiPixels.some((value,idx)=>idx%4===2&&Math.abs(value-35)>3))throw Error('A gray fill replaced photographic content');
@@ -142,9 +154,9 @@ const neighbor={...solidPhoto('#19f523'),name:'photo-neighbor'};
 const direct=await compose([
  {p:portraitPhoto(0),x:0,y:0,w:.5,h:1},
  {p:neighbor,x:.5,y:0,w:.5,h:1}
-],320,120,{...maxBlend,analysisMode:'ai',fillMode:'blur',avoidGhosts:true},()=>{},()=>true);
+],320,120,{...maxBlend,analysisMode:'ai',avoidGhosts:true},()=>{},()=>true);
 const seamWithNeighbor=direct.getContext('2d').getImageData(165,60,1,1).data;
-if(seamWithNeighbor[1]<225||seamWithNeighbor[0]>45)throw Error('Blurred fill diluted the real neighboring photo: '+seamWithNeighbor);
+if(seamWithNeighbor[1]<225||seamWithNeighbor[0]>45)throw Error('Background fill diluted the real neighboring photo: '+seamWithNeighbor);
 console.log('PASS AI fallback retains photographic edges and blends without gray fill');
 
 

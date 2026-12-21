@@ -221,7 +221,6 @@ async function transitions(page,n){
  await page.locator('#colorMatch').check();
  await openGroup(page,'protection');
  await page.locator('#protection').selectOption(n>=30?'prefer':'strict');
- await page.locator('#fillMode').selectOption('photo');
  await range(page,'protectMargin','Home');
  await openGroup(page,'size');
  await page.locator('#ratio').selectOption(n===10?'2:3':n===20?'1:1':n===30?'16:9':'3:4');
