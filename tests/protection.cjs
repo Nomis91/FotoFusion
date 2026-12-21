@@ -89,6 +89,22 @@ for(const [position,ax,ay] of [['top-left',0,0],['right',1,.5],['center',.5,.5],
   if(tiles.length!==10||Math.abs(tiles.reduce((sum,t)=>sum+t.w*t.h,0)-1)>1e-8)throw Error('Explicit favorite layout lost coverage');
  }
 }
+const boundsA=tileBounds({x:0,y:0,w:0.8333333333333333,h:1},105,100,0);
+const boundsB=tileBounds({x:5/6,y:0,w:1/6,h:1},105,100,0);
+if(boundsA.x1!==boundsB.x0)throw Error('Shared tile boundary left a pixel gap');
+const {restoreArrangement}=vm.runInContext('({restoreArrangement})',context);
+const restoreFile={};
+app.photos=[{...solidPhoto('#fff'),id:99,file:restoreFile,enabled:true}];
+if(restoreArrangement([{x:0,y:0,w:.75,h:.75,index:0}],[restoreFile])!==null)throw Error('Incomplete arrangement was accepted');
+if(!restoreArrangement([{x:0,y:0,w:1,h:1,index:0}],[restoreFile]))throw Error('Complete arrangement was rejected');
+app.photos=[];
+const png=createCanvas(112,122),pngctx=png.getContext('2d');
+pngctx.fillStyle='#eee';pngctx.fillRect(8,8,96,106);
+const transparentPhoto={file:png.toBuffer('image/png'),name:'transparent',w:112,h:122,focus:{x:.5,y:.5},
+ mean:statsFrom(png).mean,regionsManual:[{x:0,y:0,w:1,h:1,kind:'manual',priority:1}],crop:{x:.5,y:.5,zoom:2}};
+const transparent=await compose([{p:transparentPhoto,x:0,y:0,w:1,h:1}],216,128,{protection:'off',protectMargin:15,blend:0},()=>{},()=>true);
+const corner=transparent.getContext('2d').getImageData(0,0,1,1).data;
+if(corner[0]<180||corner[1]<180||corner[2]<180)throw Error('Transparent photo created a dark corner: '+corner);
 const tilesForBlend=[
  {p:solidPhoto('#f00'),x:0,y:0,w:.25,h:1},
  {p:solidPhoto('#00f'),x:.25,y:0,w:.75,h:1}

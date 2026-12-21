@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.10.1
+- Transparente Fotoecken und Rundungsfehler an Kachelgrenzen erzeugen keine dunklen Lücken mehr. Unvollständige gespeicherte Anordnungen werden neu berechnet.
+- Transparent photo corners and tile rounding no longer create dark gaps. Incomplete saved arrangements are regenerated.
+
 ## 2.10.0
 - Vergleiche vier neue Varianten mit der aktuellen Collage. Tausche Fotos aus, während Kacheln, Fixierungen und Favorit ihre Plätze behalten.
 - Passe Bildausschnitte direkt in der Collage an und mache Änderungen an Layout, Fixierungen, Ausschnitten und Einstellungen rückgängig oder wiederhole sie.
