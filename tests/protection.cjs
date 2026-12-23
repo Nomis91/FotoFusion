@@ -8,6 +8,7 @@ vm.runInContext(source+'\n;globalThis.test={app,statsFrom,selectPhotos,makeLayou
 const {app,statsFrom,makeLayout,compose,planPlacement,tileBounds,normalizeRegion,activeRegions,detectRegions,selectPhotos}=context.test;
 (async()=>{
 const {targetSize}=context.test;
+for(const id of ['aiPeople','aiFaces','aiAnimals','aiObjects'])document.getElementById(id).checked=true;
 const large=targetSize({ratio:'custom',customW:8000,customH:3000});
 if(large.w!==8000||large.h!==3000)throw Error('Large export dimensions changed');
 const xxl=targetSize({ratio:'3:2',resolution:8000});
@@ -131,6 +132,31 @@ const tilesForBlend=[
 const blended=await compose(tilesForBlend,240,100,{blend:40,protection:'off'},()=>{},()=>true);
 const seam=blended.getContext('2d').getImageData(59,50,2,1).data;
 if(Math.abs(seam[0]-seam[4])>12||Math.abs(seam[0]-seam[6])>2)throw Error('Unequal tiles produced an asymmetric seam');
+const rampTiles=[
+ {p:solidPhoto('#000'),x:0,y:0,w:.5,h:1},
+ {p:solidPhoto('#fff'),x:.5,y:0,w:.5,h:1}
+];
+const ramp=await compose(rampTiles,240,100,{blend:40,protection:'off'},()=>{},()=>true);
+const rampPixels=ramp.getContext('2d').getImageData(75,50,90,1).data;
+if(rampPixels[0]>5||rampPixels.at(-4)<250)throw Error('Ramp does not span both photos');
+for(let i=4;i<rampPixels.length;i+=4){
+ if(rampPixels[i]+1<rampPixels[i-4])throw Error('Neighboring photo weights reversed across the seam at '+(75+i/4));
+}
+const fallbackSource=createCanvas(80,80),fallbackCtx=fallbackSource.getContext('2d');
+fallbackCtx.fillStyle='#183c8a';fallbackCtx.fillRect(0,0,80,80);
+fallbackCtx.fillStyle='#ef3020';fallbackCtx.fillRect(24,16,32,48);
+const fallbackPhoto={...solidPhoto('#183c8a'),file:fallbackSource.toBuffer('image/png'),w:80,h:80,
+ regionsManual:[{x:.1,y:.1,w:.8,h:.8,kind:'manual',priority:1}]};
+const fallbackNeighbor=await compose([
+ {p:fallbackPhoto,x:0,y:0,w:.6,h:1},
+ {p:solidPhoto('#00ff00'),x:.6,y:0,w:.4,h:1}
+],240,100,{blend:40,protection:'strict',protectMargin:0},()=>{},()=>true);
+if(!fallbackNeighbor.protectionReport.fallback)throw Error('Large protected tile did not exercise the photographic fallback');
+const fallbackRamp=fallbackNeighbor.getContext('2d').getImageData(99,5,90,1).data;
+if(fallbackRamp[1]>100||fallbackRamp.at(-3)<250)throw Error('Missing neighbor transition');
+for(let i=4;i<fallbackRamp.length;i+=4){
+ if(fallbackRamp[i+1]+1<fallbackRamp[i-3])throw Error('Neighbor/fallback green mix reversed at '+(99+i/4));
+}
 const hard=await compose(tilesForBlend,240,100,{blend:0,protection:'off'},()=>{},()=>true);
 const edge=hard.getContext('2d').getImageData(59,50,2,1).data;
 if(edge[0]!==255||edge[6]!==255)throw Error('Zero blend did not preserve a hard edge');
@@ -309,6 +335,26 @@ if(strict.clipped!==0||!strict.fallback||prefer.clipped!==0||!prefer.fallback)th
 app.photos=photos;photos[7].regionsManual=[{x:.2,y:.2,w:.3,h:.3,kind:'manual',priority:1,label:'test'}];app.main=1;
 if(!selectPhotos({...settings,maxPhotos:2}).some(p=>p.id===photos[7].id))throw Error('manual marked photo excluded when limit allows it');
 const im=await loadImage(files[0]);app.aiObject={detect:async(c)=>[{bbox:[c.width*.05,c.height*.1,c.width*.3,c.height*.6],class:'dog',score:.94},{bbox:[c.width*.52,c.height*.05,c.width*.3,c.height*.9],class:'person',score:.87}]};app.aiFace={estimateFaces:async(c)=>[{topLeft:[c.width*.6,c.height*.08],bottomRight:[c.width*.7,c.height*.23],probability:[.90]}]};const detected=await detectRegions(im,{x:.5,y:.5});if(!detected.some(r=>r.kind==='animal'&&r.label==='Hund')||!detected.some(r=>r.kind==='face')||!detected.some(r=>r.kind==='person'))throw Error('AI mapping failed');console.log('Simulated AI detection mapping:',detected.map(r=>r.kind+':'+r.label));
+const noCategories={aiPeople:false,aiAnimals:false,aiFaces:false,aiObjects:false};
+const originalDetector=app.aiObject.detect;
+app.aiObject.detect=async c=>[...await originalDetector(c),{class:'car',score:.94,bbox:[0,0,c.width*.4,c.height*.4]}];
+for(const [key,kind] of Object.entries({aiPeople:'person',aiAnimals:'animal',aiFaces:'face',aiObjects:'object'})){
+ const one={...noCategories,[key]:true,analysisMode:'ai',headFallback:false};
+ const found=await detectRegions(im,{x:.5,y:.5},one);
+ if(!found.length||found.some(r=>r.kind!==kind))throw Error('Unexpected detection for '+key);
+ const filtered=activeRegions({regionsAuto:[...detected,...found],regionsManual:[manual]},one);
+ if(!filtered.some(r=>r.kind==='manual')||!filtered.some(r=>r.kind===kind)||filtered.some(r=>!['manual',kind].includes(r.kind)))throw Error('Cached category filtering failed for '+key);
+}
+app.aiObject.detect=originalDetector;
+console.log('PASS individual AI categories, cached regions and manual protection');
+const faceModel=app.aiFace,objectModel=app.aiObject;
+app.aiObject=null;
+for(const [confidence,expected] of [[.81,false],[.999,true]]){
+ app.aiFace={estimateFaces:async c=>[{topLeft:[c.width*.25,c.height*.15],bottomRight:[c.width*.55,c.height*.45],probability:[confidence]}]};
+ const standalone=await detectRegions(im,{x:.5,y:.5},{...noCategories,aiFaces:true,faceScan:'fast'});
+ if(standalone.some(r=>r.kind==='face')!==expected)throw Error('Standalone face confidence filter failed');
+}
+app.aiFace=faceModel;app.aiObject=objectModel;
 // A face only recognized on the extra person crop, not in the entire photo.
 let calls=0;app.aiFace={estimateFaces:async c=>++calls===1?[]:[{topLeft:[c.width*.4,c.height*.2],bottomRight:[c.width*.6,c.height*.4],probability:[.9]}]};
 const extra=await detectRegions(im,{x:.5,y:.5},{faceScan:'person',headFallback:true});if(calls<2||!extra.some(r=>r.kind==='face'&&r.label.includes('Personenausschnitt')))throw Error('extra face pass failed');

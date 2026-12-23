@@ -1,5 +1,15 @@
 # Änderungen / Changelog
 
+## 2.11.0
+- Die Gesichtserkennung lädt das BlazeFace-Skript und seine Modelldaten wieder über funktionierende Adressen.
+- Face detection now loads the BlazeFace browser script and model weights from working sources.
+- Die Gesichtssuche bewertet unsichere Treffer außerhalb erkannter Personen strenger, um Fehlalarme auf Landschaften und Gegenständen zu reduzieren.
+- Face detection applies stricter confidence checks outside detected people to reduce false positives on landscapes and objects.
+- Personen, Gesichter, Tiere und Objekte lassen sich einzeln auswählen. Abgewählte Kategorien beeinflussen den automatischen Ausschnitt nicht mehr. Die Auswahl wird im Projekt gespeichert.
+- Die erweiterte Gesichtssuche prüft auch überlappende Personen einzeln. Bei großem Motivschutz bleibt mehr Fotofläche erhalten. An Übergängen ersetzen echte Nachbarfotos einen Teil der Randfüllung.
+- Choose people, faces, animals and objects individually. Disabled categories no longer guide automatic cropping. Projects remember the selection.
+- Enhanced face detection checks overlapping people individually. Large protected areas retain more of the photo, and neighboring photos replace part of the edge fill.
+
 ## 2.10.2
 - Die Option „Motiv-Doppelbilder in der Füllung reduzieren“ führt die Randfarben des Fotos fort. Dadurch tauchen Gesichter und Gegenstände bei großem Motivschutz nicht erneut im Hintergrund auf.
 - Bei geschätzten Motiven lässt die Kopfbereichsoption in quadratischen und hochformatigen Fotos mehr Platz über den Augen, sofern der Zuschnitt es zulässt. Manuelle Ausschnitte bleiben erhalten.
