@@ -19,6 +19,7 @@ Die Anwendung enthält unter anderem Layout- und Motivgrößensteuerung, ein- un
 - Nutzeranweisungen haben Vorrang. Der Nutzer wünscht automatische Commits und Pushes auf `main` sowie ein GitHub-Release für jeden Commit.
 - Vor einer Veröffentlichung Arbeitsbaum, Branch und aktuellen Remote-Head prüfen. Fremde oder parallel entstandene Änderungen erhalten und niemals zurücksetzen.
 - Anwendung, Versionsnummer, `package.json`, Changelog und Tests gemeinsam aktualisieren. Changelog-Einträge auf Deutsch und Englisch formulieren.
+- Die Versionshinweise unter `### Deutsch` und `### English` als Aufzählung ins Changelog schreiben. Der Release-Workflow übernimmt sie in das Fenster mit den Neuerungen. Für die lokal geöffnete Entwicklungsdatei auch `ffReleaseNotes` aktualisieren.
 - Vor Veröffentlichung `npm test` ausführen. KI-Mock-Tests prüfen die Programmabläufe, belegen jedoch keine echte Modellgenauigkeit.
 - Bei Renderer-Änderungen repräsentative Browser-Szenarien mit 10, 20, 30 und 50 gemeinfreien oder sonst nachweislich kostenfrei verfügbaren Stockfotos ausführen. Szenarien sollen realistische Nutzeraktionen und variierende Layout-, Analyse-, Schutz-, Übergangs-, Seitenleisten- und Exportoptionen enthalten.
 - Lokale Fotodateien ausschließlich in `tests/.artifacts/` ablegen. Quellen der Stockfotos im Testbericht notieren.

@@ -2,7 +2,7 @@ const {join}=require('node:path');
 const {appFile,artifact,fixtureDir}=require('./support/paths.cjs');
 const fs=require('fs'),vm=require('vm'),{createCanvas,loadImage}=require('@napi-rs/canvas');
 const source=fs.readFileSync(appFile,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
-const elements=new Map();const document={getElementById(id){if(!elements.has(id))elements.set(id,{classList:{toggle(){},add(){},remove(){}},style:{},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return elements.get(id)},createElement(tag){if(tag==='canvas')return createCanvas(1,1);return {append(){}}},querySelectorAll(){return []},addEventListener(){}};
+const elements=new Map();const document={getElementById(id){if(!elements.has(id))elements.set(id,{classList:{toggle(){},add(){},remove(){}},style:{},focus(){},replaceChildren(){},addEventListener(){},setAttribute(){},value:'',checked:false});return elements.get(id)},createElement(tag){if(tag==='canvas')return createCanvas(1,1);return {append(){}}},querySelectorAll(){return []},addEventListener(){}};
 const context=vm.createContext({document,window:{addEventListener(){}},console,setTimeout,clearTimeout,localStorage:{getItem(){return null},setItem(){}},createImageBitmap:async file=>{const im=await loadImage(file);im.close=()=>{};return im},Image:class {},URL,Float32Array,Uint8Array,Math,Promise,requestAnimationFrame:cb=>cb()});
 vm.runInContext(source+'\n;globalThis.test={app,statsFrom,selectPhotos,makeLayout,compose,targetSize,cropFor,tileBounds,weight1,gridLayout,planPlacement,normalizeRegion,activeRegions,detectRegions,annotateRegions};',context);
 const {app,statsFrom,makeLayout,compose,planPlacement,tileBounds,normalizeRegion,activeRegions,detectRegions,selectPhotos}=context.test;

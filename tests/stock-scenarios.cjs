@@ -412,6 +412,9 @@ async function updateHandoff(page,n){
  assert.ok(html.includes('mosaumio-project-handoff'));
  assert.doesNotMatch(html,/stock-002\.jpg/);
  await popup.waitForURL(/^blob:/);
+ await popup.locator('#releaseNotesDialog').waitFor({state:'visible'});
+ assert.match(await popup.locator('#releaseNotesTitle').innerText(),/999\.0\.0/);
+ await popup.locator('#closeReleaseNotes').click();
  await ready(popup,n);
  await popup.waitForFunction(()=>updateState.state==='current');
  assert.equal(await popup.locator('#updateNotice').isVisible(),false,'The installed release should produce no update notice');
@@ -438,6 +441,9 @@ async function run(){
    try{
     await context.route('https://api.github.com/**',route=>route.fulfill({status:404}));
     await page.goto(pathToFileURL(appFile).href);
+    await page.locator('#releaseNotesDialog').waitFor({state:'visible'});
+    assert.ok(await page.locator('#releaseNotesList li').count());
+    await page.locator('#closeReleaseNotes').click();
     await openGroup(page,'size');
     await page.locator('#resolution').selectOption('1200');
     await page.locator('#maxPhotos').fill(String(n));

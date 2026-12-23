@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.11.2
+### Deutsch
+- Beim ersten Start nach einem Update zeigt Mosaumio die Neuerungen der Version in einem Fenster an.
+- Die Hinweise lassen sich jederzeit über „Updates“ erneut öffnen.
+
+### English
+- On the first launch after an update, Mosaumio shows what changed in that version.
+- You can reopen the notes at any time from Updates.
+
 ## 2.11.1
 - Das Logo öffnet das Mosaumio-Repository auf GitHub in einem neuen Tab.
 - The logo opens the Mosaumio GitHub repository in a new tab.

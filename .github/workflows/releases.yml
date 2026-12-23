@@ -57,17 +57,42 @@ jobs:
               const source=git('show',sha+':'+file);
               const marker='<meta id="ffReleaseBuild" name="mosaumio-release" content="">';
               const html=source.toString('utf8');
-              const releaseAsset=html.includes(marker)
+              let releaseAsset=html.includes(marker)
                 ? html.replace(marker,marker.replace('content=""','content="'+sha+'"'))
                 : source;
+              const commitNotes=git('log','-1','--format=%B',sha).toString('utf8').trim();
+              let releaseNotes=commitNotes;
+              const notesPattern=/<script id="ffReleaseNotes" type="application\/json">[\s\S]*?<\/script>/;
+              if(typeof releaseAsset==='string'&&notesPattern.test(releaseAsset)){
+                const changelog=git('show',sha+':CHANGELOG.md').toString('utf8');
+                const versionSection=changelog.split(/^## /m).find(section=>section.split(/\r?\n/,1)[0].trim()===version);
+                const sections=(versionSection||'').split(/^### /m).slice(1);
+                function notesFor(language){
+                  const section=sections.find(part=>part.split(/\r?\n/,1)[0].trim()===language);
+                  return (section||'').split(/\r?\n/).filter(line=>line.startsWith('- ')).map(line=>line.slice(2).trim()).filter(Boolean);
+                }
+                const localized={de:notesFor('Deutsch'),en:notesFor('English')};
+                const parentChangelog=spawnSync('git',['show',sha+'^:CHANGELOG.md'],{encoding:'utf8'});
+                if(parentChangelog.status===0&&parentChangelog.stdout===changelog){
+                  const summary=commitNotes.split(/\r?\n/,1)[0];
+                  localized.de.unshift(summary);
+                  localized.en.unshift(summary);
+                }
+                if(localized.de.length&&localized.en.length){
+                  const json=JSON.stringify(localized).replace(/</g,'\\u003c');
+                  releaseAsset=releaseAsset.replace(notesPattern,()=>'<script id="ffReleaseNotes" type="application/json">'+json+'</script>');
+                  releaseNotes='### Deutsch\n\n'+localized.de.map(line=>'- '+line).join('\n')+
+                    '\n\n### English\n\n'+localized.en.map(line=>'- '+line).join('\n')+'\n\n'+commitNotes;
+                }
+              }
               writeFileSync(asset,releaseAsset);
               const notes=join(work,'notes.md');
-              writeFileSync(notes,git('log','-1','--format=%B',sha));
+              writeFileSync(notes,releaseNotes);
 
               const latest=gh('api','repos/'+GH_REPO+'/git/ref/heads/main','--jq','.object.sha').trim()===sha;
               if(existing.status===0){
                 gh('release','upload',tag,asset,'--clobber');
-                gh('release','edit',tag,'--draft=false','--latest='+latest);
+                gh('release','edit',tag,'--draft=false','--notes-file',notes,'--latest='+latest);
               }else{
                 gh('release','create',tag,asset,'--target',sha,
                   '--title',brand+' '+version+' ('+sha.slice(0,7)+')',
