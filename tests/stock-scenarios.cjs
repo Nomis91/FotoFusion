@@ -211,7 +211,10 @@ async function protection(page,n){
  assert.equal(marked.shape||'rect',shape);
  if(shape==='circle')assert.ok(Math.abs(marked.w*box.width-marked.h*box.height)<1);
  if(shape==='freehand')assert.ok(marked.points.length>4);
- if(shape!=='rect')assert.equal(await page.locator('.region-box.shaped canvas').count(),1);
+ await image.evaluate(img=>img.decode());
+ const outline=page.locator(shape==='rect'?'.region-box.manual':'.region-box.shaped canvas');
+ await outline.waitFor({state:'visible'});
+ assert.equal(await outline.count(),1);
  await page.locator('#doneFocus').click();
  await openGroup(page,'protection');
  await page.locator('#showRegions').check();

@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.13.1
+### Deutsch
+- Beim schnellen Blättern in der Motivauswahl verschwinden die bisherigen Konturen sofort. Die Markierungen erscheinen passend zur Größe des neu geladenen Fotos.
+- Aus 2.13.0 sind die abgerundeten Übergänge sowie Kreis, Oval und Freihand unter „Motive“ enthalten.
+
+### English
+- When you browse subjects quickly, previous outlines clear immediately. Selections appear at the correct size once the next photo loads.
+- Includes the rounded transitions and Circle, Oval and Freehand selections introduced in 2.13.0.
+
 ## 2.13.0
 ### Deutsch
 - „Geschwungen“ rundet die Fotoecken an Übergängen ab. Auch bei großen KI-Erkennungen laufen die Bildränder weicher aus. Gesichter und Prio-1-Motive behalten ihren Schutz.
