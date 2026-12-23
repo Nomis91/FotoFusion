@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 2.11.1
+- Das Logo öffnet das Mosaumio-Repository auf GitHub in einem neuen Tab.
+- The logo opens the Mosaumio GitHub repository in a new tab.
+
 ## 2.11.0
 - Die Gesichtserkennung lädt das BlazeFace-Skript und seine Modelldaten wieder über funktionierende Adressen.
 - Face detection now loads the BlazeFace browser script and model weights from working sources.
