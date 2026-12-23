@@ -228,9 +228,22 @@ async function transitions(page,n){
  await page.locator('#blendShape').selectOption('straight');
  await ready(page,n);
  assert.deepEqual(await previewTiles(page),initialTiles,'Transition settings changed the arrangement');
+ const spread=async()=>{
+  const areas=(await previewTiles(page)).map(t=>t.w*t.h);
+  return Math.max(...areas)/Math.min(...areas);
+ };
+ await rememberLayout(page);
+ await range(page,'variation','Home');
+ await ready(page,n);
+ assert.ok(await spread()<1.001,'Zero variation should give equal area in Automatic');
+ assert.equal(await page.locator('#variationValue').innerText(),'0 %');
  await rememberLayout(page);
  await page.locator('#blendShape').selectOption('organic');
  await range(page,'variation','End');
+ await ready(page,n);
+ assert.ok(await spread()>6,'Full variation did not produce both small and large photos');
+ assert.equal(await page.locator('#variationValue').innerText(),'100 %');
+ await rememberLayout(page);
  await page.locator('#colorMatch').check();
  await openGroup(page,'protection');
  await page.locator('#protection').selectOption(n>=30?'prefer':'strict');
@@ -324,9 +337,17 @@ async function panels(page,n){
  await page.waitForFunction(()=>window.testCopiedDebug===document.getElementById('issueDebugText').value);
  await page.locator('#helpClose').click();
 
+ await page.locator('[data-mode="equal"]').click();
+ assert.ok(await page.locator('#variation').isDisabled());
  await rememberLayout(page);
  await page.locator('[data-mode="rows"]').click();
  await ready(page,n);
+ assert.ok(await page.locator('#variation').isEnabled());
+ const grid=await previewTiles(page);
+ await rememberLayout(page);
+ await range(page,'variation','Home');
+ await ready(page,n);
+ assert.notDeepEqual(await previewTiles(page),grid,'Photo grid ignored size variation');
  // Open every section, then verify scrolling stays inside the panels.
  await page.locator('#settingsSidebar summary').evaluateAll(summaries=>summaries.forEach(s=>{s.parentElement.open=true}));
  await page.setViewportSize(n===20||n===30?{width:390,height:740}:{width:1250,height:650});

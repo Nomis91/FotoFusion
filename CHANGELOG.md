@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.14.0
+### Deutsch
+- In „Automatisch“ ohne Sternbild verteilt 0 % Größenvariation die Fläche gleichmäßig. Höhere Werte erzeugen deutlichere Größenunterschiede. Versetzte Bildkanten unterbrechen lange Trennlinien.
+- Der Regler wirkt jetzt auch im Fotogitter und auf passende freie Flächen neben fixierten Bildern. „Gleichmäßig“ zeigt den Regler deaktiviert an. Fixierte Fotos behalten ihre Position und Größe.
+
+### English
+- In Automatic without a starred photo, 0% size variation gives photos equal areas. Higher values produce more distinct sizes. Staggered edges break up long seams.
+- The slider now works in Photo grid and on adjacent free areas around pinned photos. It is disabled in Equal tiles. Pinned photos keep their position and size.
+
 ## 2.13.1
 ### Deutsch
 - Beim schnellen Blättern in der Motivauswahl verschwinden die bisherigen Konturen sofort. Die Markierungen erscheinen passend zur Größe des neu geladenen Fotos.

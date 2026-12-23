@@ -335,6 +335,54 @@ console.log('PASS large protected transitions, background fills, and keyboard na
 const files=fs.readdirSync(fixtureDir).map(file=>join(fixtureDir,file)).sort(),photos=[];
 for(const f of files){const im=await loadImage(f),stats=statsFrom(im);photos.push({id:photos.length+1,name:f,file:f,w:im.width,h:im.height,thumb:'',enabled:true,manual:false,focus:stats.focus,auto:stats.focus,mean:stats.mean,quality:stats.quality,regionsAuto:[],regionsManual:[]})}
 const settings={seed:123,mode:'mix',variation:60,blend:40,best:true,maxPhotos:100,protection:'strict',protectMargin:8,useAutoRegions:true,colorMatch:false};
+function checkPartition(tiles,n){
+ if(tiles.length!==n||new Set(tiles.map(t=>t.p.id)).size!==n)throw Error('Incorrect photo count');
+ if(Math.abs(tiles.reduce((v,t)=>v+t.w*t.h,0)-1)>1e-8)throw Error('Layout left a gap');
+ for(const [i,t] of tiles.entries()){
+  if(!(t.w>0&&t.h>0&&t.x>=-1e-8&&t.y>=-1e-8&&t.x+t.w<=1+1e-8&&t.y+t.h<=1+1e-8))throw Error('Invalid tile');
+  for(const u of tiles.slice(0,i)){
+   if(Math.min(t.x+t.w,u.x+u.w)-Math.max(t.x,u.x)>1e-8&&Math.min(t.y+t.h,u.y+u.h)-Math.max(t.y,u.y)>1e-8)throw Error('Overlapping tiles');
+  }
+ }
+}
+const areaRatio=tiles=>{
+ const areas=tiles.map(t=>t.w*t.h);
+ return Math.max(...areas)/Math.min(...areas);
+};
+app.photos=Array.from({length:20},(_,i)=>({...photos[i%photos.length],id:i+1,
+ regionsAuto:i%3===0?[{...manual,kind:'face'}]:[],regionsManual:i===2?[manual]:[]}));
+app.main=null;app.arrangement=null;app.pinSlots=null;
+for(const mode of ['mix','rows','equal']){
+ const layouts=[0,50,100].map(variation=>makeLayout({...settings,mode,variation},1200,800));
+ for(const tiles of layouts)checkPartition(tiles,20);
+ const [low,mid,high]=layouts.map(areaRatio);
+ if(mode==='mix'&&(low>1.00001||mid<2||mid>3||high<6))throw Error('Wrong area range: '+[low,mid,high]);
+ if(mode==='rows'&&!(low<mid&&mid<high))throw Error('Grid did not respond to size variation');
+ if(mode==='equal'&&JSON.stringify(layouts[0])!==JSON.stringify(layouts[2]))throw Error('Equal mode changed with slider');
+}
+const {staggeredLayout,weightedPhotos,rng:layoutRng}=vm.runInContext('({staggeredLayout,weightedPhotos,rng})',context);
+for(const n of [5,10,16,20]){
+ const random=layoutRng(n),items=weightedPhotos(app.photos.slice(0,n),settings,random);
+ const layout=staggeredLayout(items,1200,800,settings,random);
+ checkPartition(layout,n);
+ for(const [axis,span] of [['x','h'],['y','w']])for(const t of layout){
+  if(t[axis]<1e-8)continue;
+  const length=layout.filter(u=>Math.abs(u[axis]-t[axis])<1e-8).reduce((v,u)=>v+u[span],0);
+  if(length>.999999)throw Error('Staggered layout contains a full-length seam');
+ }
+}
+app.photos=app.photos.slice(0,3);
+app.pinSlots=[{id:1,x:0,y:0,w:.4,h:1},{id:null,x:.4,y:0,w:.6,h:.5},{id:null,x:.4,y:.5,w:.6,h:.5}];
+for(const variation of [0,100]){
+ const layout=makeLayout({...settings,variation},1200,800);
+ checkPartition(layout,3);
+ const pin=layout.find(t=>t.p.id===1);
+ if(pin.x!==0||pin.y!==0||pin.w!==.4||pin.h!==1)throw Error('Size variation moved a pin');
+ const ratio=areaRatio(layout.filter(t=>t!==pin));
+ if(variation===0?ratio>1.0001:ratio<1.4)throw Error('Free cells did not resize alongside a pin');
+}
+app.pinSlots=null;
+console.log('PASS size variation, staggered edges, full coverage and fixed photo geometry');
 // Seam width must not alter automatic layout or photo coordinates, including
 // a manual crop and a protected subject. Rendered seams still become soft.
 app.photos=Array.from({length:8},(_,i)=>({...photos[i%photos.length],id:i+1,
