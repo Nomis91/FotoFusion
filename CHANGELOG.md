@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.12.0
+### Deutsch
+- Die Übergangsform „Geschwungen“ verbindet Fotos mit weich auslaufenden Bögen. Beim Mischen entstehen neue Kurven. Der Bildausschnitt bleibt beim Verstellen der Übergangsstärke erhalten.
+- Einzelne kleine Fotos begrenzen die Breite der Überblendungen in der gesamten Collage nicht mehr. Für klare Kanten bleibt die Einstellung 0 % verfügbar.
+
+### English
+- Curved transitions blend photos along soft arcs that vary with each shuffle. Adjusting the blend strength keeps the same photo crops.
+- A single small photo no longer limits the blend width across the whole collage. Set the strength to 0% for sharp edges.
+
 ## 2.11.3
 ### Deutsch
 - „Weiche Übergänge“ verändert die Breite der Überblendung. Bildausschnitte und Anordnung bleiben beim Verstellen erhalten.

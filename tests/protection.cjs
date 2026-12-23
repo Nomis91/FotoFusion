@@ -163,6 +163,35 @@ if(edge[0]!==255||edge[6]!==255)throw Error('Zero blend did not preserve a hard 
 const curve=await compose(tilesForBlend,240,100,{blend:40,blendShape:'organic',protection:'off'},()=>{},()=>true);
 const reds=curve.getContext('2d').getImageData(60,0,1,100).data.filter((_,i)=>i%4===0);
 if(Math.max(...reds)-Math.min(...reds)<70)throw Error('The curved seam stayed straight');
+// Track the centre and width of a long shared seam across six columns.
+// The fractional row height deliberately rounds differently at export size.
+async function sampleSeam(seed,scale=1,blend=24){
+ const W=600*scale,H=200*scale,split=.473;
+ const grid=Array.from({length:12},(_,i)=>({
+  p:solidPhoto(i<6?'#f00':'#00f'),x:(i%6)/6,y:i<6?0:split,w:1/6,h:i<6?split:1-split
+ }));
+ const image=await compose(grid,W,H,{seed,blend,blendShape:'organic',protection:'off'},()=>{},()=>true);
+ const pixels=image.getContext('2d').getImageData(0,0,W,H).data;
+ const heights=[],widths=[];
+ for(let x=5*scale;x<W;x+=10*scale){
+  let mid=0,width=0;
+  for(let y=0;y<H;y++){
+   const offset=4*(y*W+x),red=pixels[offset];
+   if(red+pixels[offset+2]<253)throw Error('Gap at a curved grid junction');
+   if(red>=128)mid++;
+   if(red>25&&red<230)width++;
+  }
+  heights.push(mid/scale);widths.push(width/scale);
+ }
+ return {heights,width:widths.sort((a,b)=>a-b)[Math.floor(widths.length/2)]};
+}
+const previewSeam=await sampleSeam(37),exportSeam=await sampleSeam(37,2),remixSeam=await sampleSeam(93);
+const trace=previewSeam.heights;
+if(previewSeam.width<20||Math.max(...trace)-Math.min(...trace)<12)throw Error('Long seam is too narrow or too straight');
+if(trace.some((y,i)=>Math.abs(y-exportSeam.heights[i])>2))throw Error('Preview and export curves disagree');
+if(trace.every((y,i)=>Math.abs(y-remixSeam.heights[i])<4))throw Error('Remixing did not vary the curves');
+const zeroSeam=await sampleSeam(37,1,0);
+if(zeroSeam.width||zeroSeam.heights.some(y=>y!==95))throw Error('Zero blend must disable curves');
 const junction=[
  {p:solidPhoto('#f99'),x:0,y:0,w:.5,h:1},
  {p:solidPhoto('#9f9'),x:.5,y:0,w:.5,h:.45},
