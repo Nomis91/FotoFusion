@@ -289,6 +289,29 @@ console.log('PASS large protected transitions, background fills, and keyboard na
 const files=fs.readdirSync(fixtureDir).map(file=>join(fixtureDir,file)).sort(),photos=[];
 for(const f of files){const im=await loadImage(f),stats=statsFrom(im);photos.push({id:photos.length+1,name:f,file:f,w:im.width,h:im.height,thumb:'',enabled:true,manual:false,focus:stats.focus,auto:stats.focus,mean:stats.mean,quality:stats.quality,regionsAuto:[],regionsManual:[]})}
 const settings={seed:123,mode:'mix',variation:60,blend:40,best:true,maxPhotos:100,protection:'strict',protectMargin:8,useAutoRegions:true,colorMatch:false};
+// Seam width must not alter automatic layout or photo coordinates, including
+// a manual crop and a protected subject. Rendered seams still become soft.
+app.photos=Array.from({length:8},(_,i)=>({...photos[i%photos.length],id:i+1,
+ crop:i===0?{x:.08,y:-.04,zoom:1.15}:null,
+ regionsManual:i===1?[{x:.35,y:.3,w:.2,h:.2,kind:'manual',priority:1}]:[]}));
+app.main=null;app.arrangement=null;
+for(const mode of ['mix','hero','equal','rows']){
+ const layouts=[0,24,55].map(blend=>makeLayout({...settings,mode,blend},1200,800,{fresh:true}));
+ const signature=tiles=>JSON.stringify(tiles.map(t=>[t.p.id,t.x,t.y,t.w,t.h]));
+ if(layouts.some(t=>signature(t)!==signature(layouts[0])))throw Error('Blend changed '+mode+' layout');
+ const tiles=layouts[0],reference=Math.round(Math.min(...tiles.map(t=>Math.min(t.w*1200,t.h*800)))*.24);
+ for(const tile of tiles){
+  const plans=[0,24,55].map(blend=>{
+   const edge=Math.round(Math.min(...tiles.map(t=>Math.min(t.w*1200,t.h*800)))*blend/100);
+   const b=tileBounds(tile,1200,800,blend,edge,reference),p=planPlacement(tile.p,b,{...settings,mode,blend});
+   return [p.scale,p.dx+b.x,p.dy+b.y,...p.projected.flatMap(r=>[r.x+b.x,r.y+b.y,r.w,r.h])];
+  });
+  if(plans.some(p=>p.length!==plans[0].length||p.some((v,i)=>Math.abs(v-plans[0][i])>1e-6)))throw Error('Blend changed photo framing or protection');
+ }
+}
+const softPixel=blended.getContext('2d').getImageData(59,50,1,1).data;
+if(softPixel[0]<50||softPixel[2]<50)throw Error('Soft transition did not mix the neighboring photos');
+console.log('PASS blend preserves layout, crop and protection while softening seams');
 let tested=0,fallback=0;
 for(let n of [1,2,8,25,100]){app.photos=Array.from({length:n},(_,i)=>({...photos[i%photos.length],id:i+1,regionsManual:[{x:0,y:.02,w:.18,h:.4,kind:'manual',label:'Linkes Motiv'},{x:.85,y:.65,w:.15,h:.35,kind:'manual',label:'Rechtes Motiv'}]}));app.main=1;for(const mode of ['mix','hero','equal','rows']){const s={...settings,mode};const tiles=makeLayout(s,2400,1600);if(tiles.length!==n)throw Error('wrong tile count');const sum=tiles.reduce((v,t)=>v+t.w*t.h,0);if(Math.abs(sum-1)>1e-8)throw Error('bad area: '+sum);
  for(const t of tiles){const b=tileBounds(t,2400,1600,s.blend),plan=planPlacement(t.p,b,s);tested++;fallback+=plan.fallback?1:0;if(plan.clipped)throw Error('Strict clipped '+JSON.stringify(plan));for(const r of plan.projected){const c=plan.core;if(r.x<c.x-1e-4||r.y<c.y-1e-4||r.x+r.w>c.x+c.w+1e-4||r.y+r.h>c.y+c.h+1e-4)throw Error('region out of core')}}

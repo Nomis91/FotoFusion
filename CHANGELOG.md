@@ -1,5 +1,12 @@
 # Änderungen / Changelog
 
+## 2.11.3
+### Deutsch
+- „Weiche Übergänge“ verändert die Breite der Überblendung. Bildausschnitte und Anordnung bleiben beim Verstellen erhalten.
+
+### English
+- Soft transitions adjusts the width of the blend while keeping photo crops and the layout fixed.
+
 ## 2.11.2
 ### Deutsch
 - Beim ersten Start nach einem Update zeigt Mosaumio die Neuerungen der Version in einem Fenster an.

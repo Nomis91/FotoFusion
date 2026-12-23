@@ -210,11 +210,13 @@ async function protection(page,n){
  await ready(page,n);
 }
 async function transitions(page,n){
+ const initialTiles=await previewTiles(page);
  await rememberLayout(page);
  await openGroup(page,'layout');
  await range(page,'blend','End');
  await page.locator('#blendShape').selectOption('straight');
  await ready(page,n);
+ assert.deepEqual(await previewTiles(page),initialTiles,'Transition settings changed the arrangement');
  await rememberLayout(page);
  await page.locator('#blendShape').selectOption('organic');
  await range(page,'variation','End');
