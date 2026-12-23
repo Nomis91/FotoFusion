@@ -213,6 +213,23 @@ const largeMark={x:0,y:0,w:1,h:1,kind:'manual',priority:1};
 const guardedTiles=[{...solidPhoto('#f00'),regionsManual:[largeMark]},{...solidPhoto('#00f'),regionsManual:[largeMark]}]
  .map((p,i)=>({p,x:i*.5,y:0,w:.5,h:1}));
 const maxBlend={blend:55,blendShape:'organic',protection:'strict',protectMargin:0};
+const triangle=[{x:0,y:0},{x:1,y:.5},{x:0,y:1}];
+for(const shape of ['circle','oval','freehand']){
+ const raw={...largeMark,shape,...(shape==='freehand'?{points:triangle}:{}),h:shape==='oval'?.62:1};
+ const area=normalizeRegion(JSON.parse(JSON.stringify(raw)),'manual');
+ if(area.shape!==shape||area.priority!==1||JSON.stringify(area.points)!==JSON.stringify(raw.points))throw Error('Shape lost on load: '+shape);
+ const img=await compose([
+  {p:{...solidPhoto('#f00'),regionsManual:[area]},x:0,y:0,w:.5,h:1},
+  {p:solidPhoto('#00f'),x:.5,y:0,w:.5,h:1}
+ ],240,120,{...maxBlend,protection:'off'},()=>{},()=>true);
+ const region=img.protectionReport.regions[0],ctx=img.getContext('2d');
+ const blueAt=(x,y)=>ctx.getImageData(Math.floor(region.x+x*region.w),Math.floor(region.y+y*region.h),1,1).data[2];
+ if(blueAt(.91,.5)>1)throw Error('Neighbor entered P1 '+shape);
+ if(Math.max(blueAt(.985,.015),blueAt(.985,.985))<10)throw Error('The bounding box was protected instead of the '+shape);
+}
+if(normalizeRegion({...largeMark,shape:'freehand',points:[{},null,{}]}))throw Error('Invalid freehand path was accepted');
+if(normalizeRegion(largeMark).shape)throw Error('Legacy rectangular area changed shape');
+console.log('PASS round, oval and freehand protection, including manual P1 in free crop');
 const guarded=await compose(guardedTiles,240,120,maxBlend,()=>{},()=>true);
 const gc=guarded.getContext('2d');
 const cut=maxChannelStep(gc.getImageData(85,60,70,1).data);

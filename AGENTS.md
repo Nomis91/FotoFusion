@@ -26,18 +26,10 @@ Die Anwendung enthält unter anderem Layout- und Motivgrößensteuerung, ein- un
 - Visuelle Ergebnisse auf echte Fehler wie verdeckte Gesichter, Motivdopplungen, dunkle Lücken, Nahtstellen, gestreckte Motive und starke Farbstreifen untersuchen. Übergänge nicht allein nach technischen Kennzahlen bewerten.
 - Nach erfolgreicher Prüfung automatisch committen und auf `main` pushen. Das Projekt-Release-Workflow erzeugt für jeden Commit ein Release. Actions und Release danach verifizieren.
 
-## Modellrouting
-
-- Für substantielle Analyse, Testplanung und visuelle Beurteilung die vom Nutzer gewünschte Rolle Astra 6.3 mit hoher Reasoning-Stufe einsetzen, falls diese Rolle verfügbar ist.
-- Programmierung und Umsetzung der Codeänderungen mit Terra und mittlerer Reasoning-Stufe durchführen. Aktuell gewünschte Umsetzung ist GPT-6 Terra mit mittlerem Reasoning.
-- Die Wurzelmodellrolle lässt sich nicht durch eine Anweisung im Projekt umstellen. Falls die genaue gewünschte Rolle nicht verfügbar ist, die Einschränkung wahrheitsgemäß nennen und mit der verfügbaren Rolle fortfahren.
-- Pro Aufgabe höchstens eine Spezialistenrolle gleichzeitig verwenden. Verantwortlichkeiten und zu bearbeitende Dateien genau zuweisen. Spezialisten sollen keine weiteren Agenten starten.
-- Vor der Ausführung prüfen, ob eine echte Projektaufgabe vorliegt und die delegierte Arbeit einen Qualitätsgewinn erwarten lässt.
-
 ## Aktueller Stand der Bildübergänge
 
 - Version 2.10.2 entfernt die meisten doppelten Motive in Füllflächen und schafft in passenden geschätzten Kopfbereichen zusätzlichen Platz über den Augen.
-- Astra 6.3 hat 20 gerenderte Collagen und sechs Detailausschnitte visuell untersucht. Doppelte Gesichter und verdeckte Augen wurden weitgehend beseitigt.
+- Die Sichtprüfung umfasste 20 gerenderte Collagen und sechs Detailausschnitte. Doppelte Gesichter und verdeckte Augen wurden weitgehend beseitigt.
 - Noch sichtbar waren breite senkrechte Farbstreifen bei starkem Motivschutz, ein graues Band in einem automatischen Layout und eine kleine Stufe an einer roten Kante.
 - Seit 2.11.0 ersetzt die Gewichtung von Nachbarbildern nur den Füllanteil. Die Regressionstests müssen die tatsächliche Naht und beide Endfarben erfassen.
 - KI-Kategorien einzeln prüfen, einschließlich gespeicherter Erkennungen, manuell geschützter Bereiche und des Kontrastmodus. Alte Projekte aktivieren standardmäßig alle vier Kategorien.

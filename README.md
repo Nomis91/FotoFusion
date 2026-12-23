@@ -14,6 +14,8 @@ Mosaumio läuft als einzelne HTML-Datei im Browser. Du kannst Motive per KI oder
 2. Fotos hinzufügen, Collage-Stil wählen und bei Bedarf den Motivschutz anpassen.
 3. Über **Bild exportieren** die Collage speichern. Über **Projekt speichern** bleiben auch Originale, Einstellungen und Markierungen bearbeitbar.
 
+Unter **Motive → Markierungsform** stehen Rechteck, Kreis, Oval und Freihand zur Auswahl. Beim Loslassen schließt sich die Freihandkontur. Die Übergangsform **Geschwungen** rundet die Ecken zwischen Fotos ab. Die Stärke bestimmst du mit **Weiche Übergänge**.
+
 Ältere Projektdateien mit der Endung `.fotofusion` lassen sich weiterhin öffnen.
 
 Die Fotos werden lokal verarbeitet. Die optionale KI lädt beim ersten Aktivieren öffentliche Modelldateien. **Pack & Go** kann sie für den Offline-Betrieb in die HTML-Datei einbetten. Hilfe, Diagnose und der Sprachschalter befinden sich direkt in der Anwendung.
@@ -27,6 +29,8 @@ Mosaumio runs as a single HTML file in your browser. Detect subjects using AI or
 1. Download [Mosaumio.html](Mosaumio.html) and open it locally in Chrome or Edge.
 2. Add photos, choose a collage style, and adjust subject protection as needed.
 3. Select **Export image** to save the collage. **Save project** keeps the original photos, settings, and marks editable.
+
+In **Subjects → Selection shape**, choose Rectangle, Circle, Oval or Freehand. Freehand paths close on release. **Curved** rounds the corners where photos meet. Adjust the strength with **Soft transitions**.
 
 You can still open older project files with the `.fotofusion` extension.
 

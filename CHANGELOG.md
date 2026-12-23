@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.13.0
+### Deutsch
+- „Geschwungen“ rundet die Fotoecken an Übergängen ab. Auch bei großen KI-Erkennungen laufen die Bildränder weicher aus. Gesichter und Prio-1-Motive behalten ihren Schutz.
+- Unter „Motive“ kannst du Rechtecke, Kreise, Ovale und Freihandformen zeichnen. Freihand schließt sich beim Loslassen. Das Projekt speichert die Form und die Priorität jeder Markierung.
+
+### English
+- Curved transitions round the corners where photos meet. Edges blend more gently around large AI detections while faces and priority-one subjects stay protected.
+- In Subjects, you can draw rectangles, circles, ovals and freehand selections. Freehand paths close on release. The project saves the shape and priority of each selection.
+
 ## 2.12.0
 ### Deutsch
 - Die Übergangsform „Geschwungen“ verbindet Fotos mit weich auslaufenden Bögen. Beim Mischen entstehen neue Kurven. Der Bildausschnitt bleibt beim Verstellen der Übergangsstärke erhalten.
