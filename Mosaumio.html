@@ -161,6 +161,8 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
  .work:not([data-photos="right"],[data-photos="top"],[data-photos="bottom"]):not(:has(>.sidebar[hidden])){grid-template-rows:minmax(0,1.5fr) repeat(2,minmax(0,1fr))}
 }
 #previewPins{position:absolute;pointer-events:none;inset:0;overflow:hidden}
+.photo-locator{position:absolute;pointer-events:none;border:2px solid #fff;box-shadow:inset 0 0 0 2px #007a60,0 0 0 2px #007a60,0 0 0 9999px #0a111870;border-radius:4px}
+.photo:focus-within,.photo:hover{border-color:#75e5c4}
 .preview-pin{position:absolute;border:1px dashed #ffdc8c;padding:3px;color:#ffe4a0;line-height:1;text-shadow:0 1px 3px #000;background:transparent}
 .stage.pin-mode canvas{touch-action:none}
 .preview-pin-label{position:absolute;top:3px;left:4px;pointer-events:none}
@@ -175,6 +177,15 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .crop-tools[hidden]{display:none}
 .crop-tools input{max-width:110px}
 .workflow-toolbar,.crop-tools{flex:none}
+.preview-info{display:flex;justify-content:center;flex-wrap:wrap;column-gap:18px;text-align:center;max-height:3em;overflow:auto}
+@media(min-width:801px){
+ .preview-controls :is(.toolbar,.workflow-toolbar){gap:6px;padding:7px 10px}
+ .preview-controls :is(.toolbar,.workflow-toolbar) button{padding:7px 9px;font-size:13px}
+ .workflow-toolbar #undoEdit{margin-left:auto}
+ .photo .mini-actions{gap:3px}
+ .photo .mini-actions button{padding-inline:4px}
+ .photo .mini-actions input{margin-inline:0 2px}
+}
 @media(max-width:800px){
  .workflow-toolbar,.crop-tools{flex-wrap:nowrap;overflow-x:auto;padding:5px 8px;white-space:nowrap}
  .workflow-toolbar>*,.crop-tools>*{flex:none}
@@ -234,7 +245,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
     <button class="primary small" id="viewUpdate" aria-haspopup="dialog">Update ansehen</button>
     <button class="small" id="dismissUpdate">Später</button>
   </div>
-  <div class="brand"><a class="brand-link" href="https://github.com/Nomis91/FotoFusion" target="_blank" rel="noopener noreferrer" aria-label="Mosaumio auf GitHub öffnen" title="Mosaumio auf GitHub öffnen"><img class="brandmark" alt="" width="36" height="36" src="data:image/png;base64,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"></a>Mosaumio <span class="version">2.15.0</span></div><div class="spacer"></div>
+  <div class="brand"><a class="brand-link" href="https://github.com/Nomis91/FotoFusion" target="_blank" rel="noopener noreferrer" aria-label="Mosaumio auf GitHub öffnen" title="Mosaumio auf GitHub öffnen"><img class="brandmark" alt="" width="36" height="36" src="data:image/png;base64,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"></a>Mosaumio <span class="version">2.16.0</span></div><div class="spacer"></div>
   <div class="actions"><select id="language" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select><button id="updatesBtn" aria-haspopup="dialog">Updates</button><button id="helpBtn" title="Anleitung, Diagnose und Fehlerbehebung">? Hilfe</button><button id="packBtn" title="Portable Offline-ZIP erstellen">Pack &amp; Go</button><button id="openProject">Projekt öffnen</button><button id="saveProject" disabled>Projekt speichern</button><button id="exportTop" class="primary" disabled>Bild exportieren</button></div>
 </header>
 <main class="work" id="workspace">
@@ -244,9 +255,9 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
   <div class="photo-tools"><button id="addFiles">Fotos hinzufügen</button><button id="addFolder" title="Einen Ordner mit Bildern auswählen">Ordner</button></div>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Fotos auswählen oder hierher ziehen"><div class="plus">+</div><strong>Fotos hierher ziehen</strong><span class="sub">JPG, PNG, WebP, AVIF …</span></div>
   <label class="check" style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)"><input id="skipDuplicates" type="checkbox" checked> Doppelte Dateien überspringen</label><div id="importNote" class="tip" role="status"></div><div class="photo-summary"><span id="photoCount" class="sub">Keine Fotos</span><button class="small danger" id="clear" disabled>Alle entfernen</button></div>
-  <div class="tip" id="photoHint">Das Sternbild bleibt dabei. In „Automatisch“ und „Hauptmotiv“ wird es hervorgehoben. Klick auf ein Foto oder „Motive“, um Schutzbereiche zu bearbeiten.</div>
+  <div class="tip" id="photoHint">Bewege die Maus über ein Foto, um es in der Collage zu finden. Ein Klick öffnet den Motivschutz. Der Stern wählt das Hauptmotiv.</div>
   <div class="batch-tools"><button id="selectAll">Alle wählen</button><button id="selectNone">Alle abwählen</button></div>
-  <div class="filter-tools"><input id="photoSearch" type="search" placeholder="Fotos suchen …" aria-label="Fotos suchen"><select id="photoFilter" aria-label="Fotos filtern"><option value="all">Alle Fotos</option><option value="enabled">Ausgewählte Fotos</option><option value="manual">Manuell markierte Fotos</option><option value="unmarked">Ohne manuelle Markierung</option><option value="detected">Erkannte Personen / Tiere / Objekte</option></select></div>
+  <div class="filter-tools"><input id="photoSearch" type="search" placeholder="Fotos suchen …" aria-label="Fotos suchen"><select id="photoFilter" aria-label="Fotos filtern"><option value="all">Alle Fotos</option><option value="enabled">Ausgewählte Fotos</option><option value="used">In der Collage</option><option value="omitted">Ausgewählt, aber nicht verwendet</option><option value="pinned">Fixierte Fotos</option><option value="separated">In Trenngruppen</option><option value="manual">Manuell markierte Fotos</option><option value="unmarked">Ohne manuelle Markierung</option><option value="detected">Erkannte Personen / Tiere / Objekte</option></select><button class="small" id="resetPhotoFilter" hidden>Alle Fotos anzeigen</button></div>
   <div id="photoList" class="photo-list"></div>
   <input id="files" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.avif,.bmp,.gif" multiple hidden>
   <input id="folder" type="file" webkitdirectory directory multiple hidden>
@@ -256,7 +267,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 </aside>
 <section class="middle">
   <div class="preview-controls">
-  <div class="toolbar"><div class="panel-toggles"><button id="togglePhotos" aria-controls="photoSidebar" aria-expanded="true">Fotoleiste</button><button id="toggleSettings" aria-controls="settingsSidebar" aria-expanded="true">Einstellungen</button></div><button id="shuffle" disabled>↻ Neu mischen</button><button id="autoFocus" disabled>Motive analysieren</button><div class="spacer"></div><button id="stopScan" class="danger" hidden>Analyse stoppen</button><span class="sub" id="usedCount">0 Fotos verwendet</span><button id="editPreview" disabled title="Ein Foto direkt in der Collage anklicken und bearbeiten">Motiv anklicken</button><button id="pinPreview" aria-pressed="false" disabled>Position fixieren</button><button id="clearPins" hidden>Fixierungen lösen</button><button id="zoom" disabled>Vollbild-Vorschau</button></div>
+  <div class="toolbar"><div class="panel-toggles"><button id="togglePhotos" aria-controls="photoSidebar" aria-expanded="true">Fotoleiste</button><button id="toggleSettings" aria-controls="settingsSidebar" aria-expanded="true">Einstellungen</button></div><button id="shuffle" disabled>↻ Neu mischen</button><button id="autoFocus" disabled>Motive analysieren</button><div class="spacer"></div><button id="stopScan" class="danger" hidden>Analyse stoppen</button><button id="editPreview" disabled title="Ein Foto direkt in der Collage anklicken und bearbeiten">Motiv anklicken</button><button id="pinPreview" aria-pressed="false" disabled>Position fixieren</button><button id="clearPins" hidden>Fixierungen lösen</button><button id="zoom" disabled>Vollbild-Vorschau</button></div>
   <div class="workflow-toolbar">
     <button id="compareRemixes" disabled>Varianten vergleichen</button><button id="swapPhotos" disabled>Nur Fotos tauschen</button>
     <button id="separatePhotos" disabled><span>Fotos trennen</span><span id="separationCount"></span></button>
@@ -279,7 +290,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
       <div class="empty" id="empty"><div class="empty-art" aria-hidden="true"><span></span><span></span><span></span></div><h1>Aus Fotos wird eine Collage.</h1><p>Wähle deine Bilder aus. Mosaumio findet automatisch eine Anordnung und verbindet die Bilder mit weichen Übergängen.</p><button class="primary" id="emptyAdd">Fotos auswählen</button></div>
       <div id="separationError" hidden role="alert"><h2>Keine passende Anordnung gefunden</h2><p>Diese Fotos sollen getrennt bleiben. Mische erneut, löse Fixierungen oder ändere die Gruppen. Der Bildexport ist bis dahin gesperrt.</p><button id="editSeparation" class="primary">Gruppen bearbeiten</button></div>
       <canvas id="canvas" hidden></canvas><div id="previewPins"></div>
-    </div><span id="dimensionInfo" class="sub"></span></div>
+    </div><div class="preview-info sub"><span id="usedCount">0 Fotos verwendet</span><span id="dimensionInfo"></span></div></div>
   </div>
   <div class="statusbar"><span id="status" role="status" aria-live="polite">Bereit. Fotos hinzufügen, um zu beginnen.</span><span>Lokale Bildverarbeitung</span></div>
 </section>
@@ -381,7 +392,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 </dialog>
 
 <div class="overlay" id="helpDialog" hidden><div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
- <div class="dialog-top"><h2 id="helpTitle">Mosaumio 2.15.0 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
+ <div class="dialog-top"><h2 id="helpTitle">Mosaumio 2.16.0 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
  <div class="help-body"><section><input id="helpSearch" class="help-search" type="search" placeholder="Hilfe durchsuchen …" aria-label="Hilfe durchsuchen">
  <h3>Schnellstart</h3>
  <details open><summary>1. Fotos importieren und Collage erstellen</summary><p>Fotos oder einen Ordner hinzufügen. Wähle den Stil und die gewünschte Anzahl Fotos, danach „Neu mischen“. Mit Stern markierst du ein Hauptmotiv. Das Bildlimit bestimmt, wie viele ausgewählte Fotos tatsächlich verwendet werden.</p></details>
@@ -413,7 +424,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
  </div></div>
 <div class="overlay" id="packDialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="packTitle"><div class="dialog-top"><h2 id="packTitle">Pack &amp; Go – Offline-ZIP</h2><button id="packClose">Schließen</button></div>
  <p class="sub">Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.</p>
- <div class="pack-summary"><strong>Enthalten</strong><ul><li>Mosaumio 2.15.0 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
+ <div class="pack-summary"><strong>Enthalten</strong><ul><li>Mosaumio 2.16.0 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
  <label class="pack-check"><input id="packIncludeProject" type="checkbox"> <span>Aktuelles Projekt einschließlich aller Originalfotos und Markierungen mitnehmen <span id="packPhotoCount" class="sub"></span></span></label>
  <p class="tip">Nur öffentliche KI-Dateien werden aus dem Cache bzw. Internet geladen; Fotos werden niemals hochgeladen. Auf dem Zielgerät ZIP entpacken und Mosaumio.html öffnen. Bei großen Fotoprojekten am PC exportieren.</p>
  <div class="pack-progress"><div id="packBar"></div></div><p id="packStatus" class="pack-status" role="status">Bereit.</p><div class="buttons"><button id="packStart" class="primary">Offline-ZIP erstellen</button></div></div></div>
@@ -447,11 +458,11 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 <div id="settingHelpBubble" class="setting-help-bubble" aria-hidden="true" hidden></div>
 
 <script id="ffPackData" type="application/json">{}</script>
-<script id="ffReleaseNotes" type="application/json">{"de":["Collagen können bis zu 200 Fotos enthalten. In der Vollbild-Vorschau folgt die Lupe dem Mauszeiger mit 2×, 4× oder 8× Vergrößerung. Ein Klick fixiert oder löst den Ausschnitt.","Unter „Fotos trennen“ legst du Gruppen ähnlicher Fotos fest. Fotos derselben Gruppe dürfen sich nur an den Ecken berühren. Findet Mosaumio keine passende Anordnung, zeigt es den Konflikt an und sperrt den Bildexport.","Wähle für jede Markierung und jede automatische Motivkategorie eine Priorität von P1 bis P9. P1 hat den höchsten Vorrang. Gruppen und Prioritäten bleiben im Projekt gespeichert."],"en":["Collages now support up to 200 photos. In full-screen preview, the magnifier follows the pointer at 2×, 4× or 8×. Click to freeze or release the view.","Use “Keep photos apart” to group similar photos. Photos in the same group may only touch at corners. If Mosaumio cannot find a suitable layout, it explains the conflict and blocks image export.","Set a priority from P1 to P9 for each mark and each automatic subject category. P1 has the highest priority. Groups and priorities are saved with the project."]}</script>
+<script id="ffReleaseNotes" type="application/json">{"de":["Große Collagen werden schneller neu gemischt. Mosaumio berechnet mögliche Aufteilungen effizienter und verwendet bereits berechnete Farben der Fotokanten erneut. Der Fortschrittsbalken zeigt auch Zwischenschritte an.","Bewege die Maus über ein Foto in der Fotoleiste oder steuere seine Bedienelemente per Tabulatortaste an. Ein Rahmen zeigt seine Position in der Collage.","Filtere nach verwendeten, ausgewählten aber ausgelassenen, fixierten oder gruppierten Fotos. „Alle Fotos anzeigen“ setzt Suche und Filter zurück.","Die Werkzeugleiste lässt mehr Platz für die Vorschau. Die Fotoanzahl steht neben der Exportgröße. Schutzbereiche lassen sich in der fertigen Vorschau sofort ein- und ausblenden."],"en":["Large collages shuffle faster. Mosaumio evaluates possible layouts more efficiently and reuses previously calculated photo edge colors. The progress bar shows intermediate steps.","Hover over a photo in the photo panel or tab to its controls. An outline shows its position in the collage.","Filter by photos in the collage, selected but unused photos, pinned photos or photos in separation groups. “Show all photos” clears the search and filter.","A compact toolbar leaves more room for the preview. The photo count now appears beside the export dimensions. Toggle protected regions instantly once the preview is ready."]}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const FF_VERSION='2.15.0';
+const FF_VERSION='2.16.0';
 const FF_EMBEDDED=(()=>{try{return JSON.parse($('ffPackData').textContent||'{}')}catch{return {}}})();
 const FF_SOURCE=document.documentElement?'<!doctype html>\n'+document.documentElement.outerHTML:'';
 const ENGLISH_UI={
@@ -577,11 +588,17 @@ const ENGLISH_UI={
  "Doppelte Dateien überspringen": "Skip duplicate files",
  "Keine Fotos": "No photos",
  "Alle entfernen": "Remove all",
- "Das Sternbild bleibt dabei. In „Automatisch“ und „Hauptmotiv“ wird es hervorgehoben. Klick auf ein Foto oder „Motive“, um Schutzbereiche zu bearbeiten.": "The starred photo is always included. Automatic and Hero layouts give it more space. Select a photo or “Subjects” to edit protected areas.",
+ "Bewege die Maus über ein Foto, um es in der Collage zu finden. Ein Klick öffnet den Motivschutz. Der Stern wählt das Hauptmotiv.": "Hover over a photo to find it in the collage. Click to edit protected areas. The star selects the main photo.",
  "Alle wählen": "Select all",
  "Alle abwählen": "Deselect all",
  "Alle Fotos": "All photos",
  "Ausgewählte Fotos": "Selected photos",
+ "In der Collage":"In the collage",
+ "Ausgewählt, aber nicht verwendet":"Selected but not used",
+ "Fixierte Fotos":"Pinned photos",
+ "In Trenngruppen":"In separation groups",
+ "Alle Fotos anzeigen":"Show all photos",
+ "Nutzen":"Use",
  "Manuell markierte Fotos": "Manually marked photos",
  "Ohne manuelle Markierung": "Without manual marks",
  "Erkannte Personen / Tiere / Objekte": "Detected people / animals / objects",
@@ -717,7 +734,7 @@ const ENGLISH_UI={
  "Lupe fixiert · Klick oder Eingabe zum Lösen": "Lens pinned · Click or press Enter to release",
  "Details nicht verfügbar · Vorschau aktiv": "Details unavailable · Using preview",
  "Vorschau schließen": "Close preview",
- "Mosaumio 2.15.0 – Hilfe & Diagnose": "Mosaumio 2.15.0 – Help & diagnostics",
+ "Mosaumio 2.16.0 – Hilfe & Diagnose": "Mosaumio 2.16.0 – Help & diagnostics",
  "Schließen": "Close",
  "Schnellstart": "Quick start",
  "1. Fotos importieren und Collage erstellen": "1. Import photos and create a collage",
@@ -745,7 +762,7 @@ const ENGLISH_UI={
  "Pack & Go – Offline-ZIP": "Pack & Go – Offline ZIP",
  "Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.": "Creates a portable ZIP that requires no installation. The included HTML file contains the libraries and model weights.",
  "Enthalten": "Included",
- "Mosaumio 2.15.0 mit integrierter Hilfe": "Mosaumio 2.15.0 with built-in help",
+ "Mosaumio 2.16.0 mit integrierter Hilfe": "Mosaumio 2.16.0 with built-in help",
  "COCO-SSD 2.2.2 mit Modellgewichten": "COCO-SSD 2.2.2 with model weights",
  "BlazeFace 0.1.0 mit Modellgewichten": "BlazeFace 0.1.0 with model weights",
  "Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis": "Current settings, instructions, and component list",
@@ -1308,11 +1325,31 @@ function updateButtons(){syncSizeControls();const any=app.photos.some(p=>p.enabl
  if(!$('separationError').hidden)for(const id of ['exportTop','export','previewExports'])$(id).disabled=true;
  updateHistoryButtons();}
 function createEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function filteredPhotos(){
+function filteredPhotos(settings=readSettings()){
  const q=($('photoSearch').value||'').trim().toLowerCase(),f=$('photoFilter').value;
+ const used=f==='used'||f==='omitted'?new Set((app.layout||[]).filter(t=>!t.fillOnly).map(t=>t.p.id)):null;
+ const pinned=f==='pinned'?pinIds():null,grouped=f==='separated'?new Set(app.separations.flat()):null;
  return app.photos.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(
+ f==='used'?used.has(p.id):f==='omitted'?p.enabled&&!used.has(p.id):
+ f==='pinned'?pinned.has(p.id):f==='separated'?grouped.has(p.id):
  f==='enabled'?p.enabled:f==='manual'?(p.regionsManual||[]).length:
- f==='unmarked'?!(p.regionsManual||[]).length:f==='detected'?detectedRegions(p,analysisMode()).some(a=>a.kind!=='guess'&&a.kind!=='head'):true));
+ f==='unmarked'?!(p.regionsManual||[]).length:f==='detected'?detectedRegions(p,settings.analysisMode,settings).some(a=>a.kind!=='guess'&&a.kind!=='head'):true));
+}
+function refreshLayoutFilter(){
+ if(['used','omitted','pinned'].includes($('photoFilter').value))updateList();
+}
+$('resetPhotoFilter').onclick=()=>{
+ $('photoSearch').value='';$('photoFilter').value='all';updateList();$('photoSearch').focus();
+};
+let highlightedPhoto=null;
+function locatePhoto(p){
+ highlightedPhoto=p;
+ $('previewPins').querySelector?.('.photo-locator')?.remove();
+ if(!p||$('canvas').hidden||pinDrag)return;
+ const tile=app.layout?.find(t=>!t.fillOnly&&t.p===p);
+ if(!tile)return;
+ const outline=createEl('span','photo-locator');
+ outline.setAttribute('aria-hidden','true');placePinIndicator(outline,tile);$('previewPins').append(outline);
 }
 function cleanGroups(groups){
  const available=new Set(app.photos.map(p=>p.id));
@@ -1388,18 +1425,26 @@ $('applySeparation').onclick=()=>{
  $('separationDialog').close();updateList();queuePreview();
 };
 function updateList(){
+ if(highlightedPhoto)locatePhoto(null);
+ const settings=readSettings();
+ $('resetPhotoFilter').hidden=!$('photoSearch').value&&$('photoFilter').value==='all';
  app.separations=cleanGroups(app.separations);
  $('separationCount').textContent=app.separations.length?' · '+app.separations.length:'';
  const list=$('photoList');list.replaceChildren();let n=app.photos.filter(p=>p.enabled).length;
- const visible=filteredPhotos();$('selectAll').textContent=visible.length<app.photos.length?trUI('Sichtbare wählen'):trUI('Alle wählen');$('selectNone').textContent=visible.length<app.photos.length?trUI('Sichtbare abwählen'):trUI('Alle abwählen');for(const p of visible){
- const el=createEl('div','photo'+(!p.enabled?' off':'')+(p.id===app.main?' main':'')),im=createEl('img');im.src=p.thumb;im.alt=p.name;im.title=trUI('Schutzbereiche bearbeiten');im.addEventListener('click',()=>openFocus(p));el.append(im);
+ const visible=filteredPhotos(settings);$('selectAll').textContent=visible.length<app.photos.length?trUI('Sichtbare wählen'):trUI('Alle wählen');$('selectNone').textContent=visible.length<app.photos.length?trUI('Sichtbare abwählen'):trUI('Alle abwählen');for(const p of visible){
+ const el=createEl('div','photo'+(!p.enabled?' off':'')+(p.id===app.main?' main':'')),im=createEl('img');
+ el.onpointerenter=()=>locatePhoto(p);
+ el.onpointerleave=()=>{if(highlightedPhoto===p)locatePhoto(null)};
+ el.addEventListener('focusin',el.onpointerenter);
+ el.addEventListener('focusout',el.onpointerleave);
+ im.loading='lazy';im.decoding='async';im.src=p.thumb;im.alt=p.name;im.title=trUI('Schutzbereiche bearbeiten');im.addEventListener('click',()=>openFocus(p));el.append(im);
  const info=createEl('div'),name=createEl('span','name',p.name);name.title=p.name;info.append(name);
- const m=(p.regionsManual||[]).length,a=detectedRegions(p,analysisMode()).filter(r=>r.kind!=='guess'&&r.kind!=='head').length;
+ const m=(p.regionsManual||[]).length,a=detectedRegions(p,settings.analysisMode,settings).filter(r=>r.kind!=='guess'&&r.kind!=='head').length;
  info.append(createEl('div','details'+(m?' marked':''),p.w+' × '+p.h+' · '+(m?m+trUI(' manuell'):p.manual?trUI('Punktfokus'):'Auto')+(a?' · '+a+trUI(' erkannt'):'')+(manualP1(p)?trUI(' · ★ Prio 1'):m?' · P'+bestManualPriority(p):'')));
  const groups=app.separations.flatMap((group,i)=>group.includes(p.id)?[i+1]:[]);
  if(groups.length)info.append(createEl('div','details marked',trUI('Getrennt halten')+' · '+groups.join(', ')));
  const actions=createEl('div','mini-actions'),lab=createEl('label'),ck=createEl('input');ck.type='checkbox';ck.checked=p.enabled;ck.setAttribute('aria-label',trUI('Foto verwenden: ')+p.name);
- ck.onchange=()=>{p.enabled=ck.checked;if(!p.enabled&&app.main===p.id)app.main=null;updateList();queuePreview()};lab.append(ck,'Nutzen');
+ ck.onchange=()=>{p.enabled=ck.checked;if(!p.enabled&&app.main===p.id)app.main=null;updateList();queuePreview()};lab.append(ck,trUI('Nutzen'));
  const mark=createEl('button',manualP1(p)?'p1-active':m?'on':'',trUI('Motive'));mark.title=trUI('Schutzbereiche für ')+p.name;mark.onclick=()=>openFocus(p);
  const star=createEl('button',p.id===app.main?'on':'',p.id===app.main?'★':'☆');star.title=trUI('Als Hauptmotiv festlegen');star.setAttribute('aria-label',trUI('Hauptmotiv: ')+p.name);
  star.onclick=()=>{app.main=app.main===p.id?null:p.id;if(app.main)p.enabled=true;updateList();queuePreview()};
@@ -1544,8 +1589,8 @@ function initPanels(){
 function analysisMode(){return $('analysisMode').value==='contrast'?'contrast':'ai'}
 function categoryEnabled(kind,s=readSettings()){return kind==='person'?s.aiPeople!==false:kind==='head'?s.aiFaces!==false&&s.headFallback!==false:kind==='face'?s.aiFaces!==false:kind==='animal'?s.aiAnimals!==false:kind==='object'?s.aiObjects!==false:true}
 function detectedRegions(p,mode,s=readSettings()){return mode==='contrast'?(p.regionsContrast||[]):(p.regionsAuto||[]).filter(r=>categoryEnabled(r.kind,s))}
-function autoFocusFor(p,mode){return regionFocus(detectedRegions(p,mode),p.contrastFocus||{x:.5,y:.5})}
-function focusFor(p,mode){return p.manual||p.regionsManual?.length?p.focus:autoFocusFor(p,mode)||p.focus}
+function autoFocusFor(p,mode,s){return regionFocus(detectedRegions(p,mode,s),p.contrastFocus||{x:.5,y:.5})}
+function focusFor(p,mode,s){return p.manual||p.regionsManual?.length?p.focus:autoFocusFor(p,mode,s)||p.focus}
 function guessRegion(focus){return normalizeRegion({x:focus.x-.16,y:focus.y-.16,w:.32,h:.32,kind:'guess',label:'Kontrastmotiv (Schätzung)'})}
 const ANIMALS=new Set(['bird','cat','dog','horse','sheep','cow','elephant','bear','zebra','giraffe']);
 const GERMAN_CLASSES={person:'Person',bird:'Vogel',cat:'Katze',dog:'Hund',horse:'Pferd',sheep:'Schaf',cow:'Kuh',elephant:'Elefant',bear:'Bär',zebra:'Zebra',giraffe:'Giraffe',bicycle:'Fahrrad',car:'Auto',motorcycle:'Motorrad',airplane:'Flugzeug',train:'Zug',boat:'Boot',cake:'Kuchen','teddy bear':'Teddybär','sports ball':'Ball','potted plant':'Pflanze',backpack:'Rucksack',handbag:'Tasche',umbrella:'Regenschirm',bottle:'Flasche'};
@@ -1803,20 +1848,38 @@ function selectPhotos(s){
  if(main&&!out.includes(main)&&!fixed.has(out.at(-1)?.id))out[out.length-1]=main;
  const pool=enabled.filter(p=>!out.includes(p)),r=rng(s.seed^1234567);
  if(!s.best)return out.concat(pool.sort((a,b)=>photoPriority(a,s)-photoPriority(b,s)).slice(0,limit-out.length));
- while(out.length<limit){let best=-1,score=-Infinity;for(let i=0;i<pool.length;i++){const p=pool[i],distance=out.length?Math.min(...out.map(q=>Math.hypot(...p.mean.map((v,k)=>(v-q.mean[k])/255)))):0;
- const semantic=priorityWeight(photoPriority(p,s))*.23;
- const q=p.quality*.5+distance*.20+semantic+r()*.025;if(q>score){best=i;score=q}}out.push(pool.splice(best,1)[0])}return out
+ // Each selection only adds one new color distance per remaining photo.
+ const candidates=pool.map(p=>({p,nearest:Infinity,semantic:priorityWeight(photoPriority(p,s))*.23}));
+ function include(q){
+  for(const c of candidates){
+   const a=c.p.mean,b=q.mean;
+   c.nearest=Math.min(c.nearest,Math.hypot((a[0]-b[0])/255,(a[1]-b[1])/255,(a[2]-b[2])/255));
+  }
+ }
+ for(const p of out)include(p);
+ while(out.length<limit){
+  let best=-1,score=-Infinity;
+  for(const [i,c] of candidates.entries()){
+   const value=c.p.quality*.5+(out.length?c.nearest:0)*.20+c.semantic+r()*.025;
+   if(value>score){best=i;score=value}
+  }
+  const {p}=candidates.splice(best,1)[0];out.push(p);include(p);
+ }
+ return out;
 }
 function activeRegions(p,s){
+ if(s.regionCache?.has(p))return s.regionCache.get(p);
  const man=p.regionsManual||[],aut=s.useAutoRegions===false?[]:detectedRegions(p,s.analysisMode,s);
  const raw=s.protection==='off'?man.filter(r=>r.priority===1):man.concat(man.length?aut.filter(r=>r.kind!=='guess'):aut);
- return raw.map(r=>{
+ const result=raw.map(r=>{
   const priority=regionPriority(r,s);if(!priority)return null;
   // Expand actual detector boxes so the subject's outer silhouette is fully opaque.
   const pad=r.kind==='manual'?0:(s.subjectPad===undefined?.15:clamp(Number(s.subjectPad)/100,0,.4))*(r.kind==='face'||r.kind==='head'?1.5:r.kind==='person'?1:0.65);
   const x=clamp(r.x-r.w*pad,0,1),y=clamp(r.y-r.h*pad,0,1),right=clamp(r.x+r.w*(1+pad),0,1),bottom=clamp(r.y+r.h*(1+pad),0,1);
   return {...r,x,y,w:right-x,h:bottom-y,priority};
  }).filter(Boolean);
+ s.regionCache?.set(p,result);
+ return result;
 }
 
 function costCell(p,w,h,s={}){const a=Math.max(.0001,w/h),b=p.w/p.h,keep=Math.min(a/b,b/a),rs=activeRegions(p,s),u=unionRegions(rs);
@@ -1842,11 +1905,55 @@ function weightedPhotos(photos,s,r){
  }
  return items;
 }
-function recursive(items,rect,r,variation,mode,s){if(items.length===1)return [{p:items[0].p,...rect}];const {x,y,w,h}=rect;let best=null;const total=items.reduce((a,t)=>a+t.weight,0); // Evaluate several cuts, with crop aspect and area in mind.
-const attempts=Math.min(10,items.length+4);
-for(let tr=0;tr<attempts;tr++){let ordered=tr===0?items.slice().sort((a,b)=>a.p.w/a.p.h-b.p.w/b.p.h):shuf(items,r);for(const vertical of [true,false]){for(let k=1;k<ordered.length;k++){const a=ordered.slice(0,k),b=ordered.slice(k),frac=a.reduce((n,t)=>n+t.weight,0)/total;if(frac<.10||frac>.90)continue;const wa=vertical?w*frac:w,ha=vertical?h:h*frac,wb=vertical?w*(1-frac):w,hb=vertical?h:h*(1-frac);const est=(group,gW,gH)=>{if(group.length===1)return costCell(group[0].p,gW,gH,s);const avg=group.reduce((v,t)=>v+Math.log(t.p.w/t.p.h),0)/group.length;const ratio=Math.log(gW/gH);let min=Infinity;for(let cols=1;cols<=group.length;cols++){const rows=Math.ceil(group.length/cols),v=Math.abs(ratio+Math.log(rows/cols)-avg);if(v<min)min=v}return min*.72};const val=est(a,wa,ha)*a.length/items.length+est(b,wb,hb)*b.length/items.length+Math.abs(a.length-b.length)/items.length*.055+(Math.min(wa,ha,wb,hb)<.045?.5:0)+r()*.12;if(!best||val<best.val)best={a,b,vertical,frac,val}}}}
-if(!best){const k=Math.max(1,Math.floor(items.length/2));best={a:items.slice(0,k),b:items.slice(k),vertical:w>=h,frac:k/items.length}}
-const {a,b,vertical,frac}=best;let ra,rb;if(vertical){ra={x,y,w:w*frac,h};rb={x:x+w*frac,y,w:w*(1-frac),h}}else{ra={x,y,w,h:h*frac};rb={x,y:y+h*frac,w,h:h*(1-frac)}}return recursive(a,ra,r,variation,mode,s).concat(recursive(b,rb,r,variation,mode,s))}
+// Candidate groups of the same size have identical grid aspect ratios.
+// Keep their descending order so a binary search can find the nearest fit.
+const gridAspects=new Map();
+function estimateGroup(count,ratio,avg){
+ let values=gridAspects.get(count);
+ if(!values){
+  values=Array.from({length:count},(_,i)=>Math.log(Math.ceil(count/(i+1))/(i+1)));
+  gridAspects.set(count,values);
+ }
+ let lo=0,hi=count-1;
+ while(lo<hi){
+  const mid=(lo+hi)>>1;
+  if(ratio+values[mid]>avg)lo=mid+1;else hi=mid;
+ }
+ const diff=Math.abs(ratio+values[lo]-avg);
+ return (lo?Math.min(diff,Math.abs(ratio+values[lo-1]-avg)):diff)*.72;
+}
+function recursive(items,rect,r,variation,mode,s){
+ const n=items.length;
+ if(n===1)return [{p:items[0].p,...rect}];
+ const {x,y,w,h}=rect,total=items.reduce((a,t)=>a+t.weight,0);
+ const weights=new Float64Array(n+1),aspects=new Float64Array(n+1);
+ let best=null;
+ for(let tr=0;tr<Math.min(10,n+4);tr++){
+  const ordered=tr===0?items.slice().sort((a,b)=>a.p.w/a.p.h-b.p.w/b.p.h):shuf(items,r);
+  // Reuse prefix sums for every cut in both directions. Only the winning
+  // cut needs new arrays. Preserve the seed's original draw order.
+  for(let i=0;i<n;i++){
+   const t=ordered[i];
+   weights[i+1]=weights[i]+t.weight;
+   aspects[i+1]=aspects[i]+Math.log(t.p.w/t.p.h);
+  }
+  for(const vertical of [true,false])for(let k=1;k<n;k++){
+   const frac=weights[k]/total;
+   if(frac<.10||frac>.90)continue;
+   const wa=vertical?w*frac:w,ha=vertical?h:h*frac,wb=vertical?w*(1-frac):w,hb=vertical?h:h*(1-frac);
+   const left=k===1?costCell(ordered[0].p,wa,ha,s):estimateGroup(k,Math.log(wa/ha),aspects[k]/k);
+   const right=n-k===1?costCell(ordered[n-1].p,wb,hb,s):estimateGroup(n-k,Math.log(wb/hb),(aspects[n]-aspects[k])/(n-k));
+   const val=left*k/n+right*(n-k)/n+Math.abs(2*k-n)/n*.055+(Math.min(wa,ha,wb,hb)<.045?.5:0)+r()*.12;
+   if(!best||val<best.val)best={ordered,k,vertical,frac,val};
+  }
+ }
+ if(!best){const k=Math.max(1,Math.floor(n/2));best={ordered:items,k,vertical:w>=h,frac:k/n}}
+ const {ordered,k,vertical,frac}=best;
+ const a=ordered.slice(0,k),b=ordered.slice(k);
+ const ra=vertical?{x,y,w:w*frac,h}:{x,y,w,h:h*frac};
+ const rb=vertical?{x:x+w*frac,y,w:w*(1-frac),h}:{x,y:y+h*frac,w,h:h*(1-frac)};
+ return recursive(a,ra,r,variation,mode,s).concat(recursive(b,rb,r,variation,mode,s));
+}
 function gridLayout(photos,W,H,r){const n=photos.length,average=photos.reduce((a,p)=>a+p.w/p.h,0)/n;let rows=1,best=Infinity;for(let k=1;k<=n;k++){const cols=Math.ceil(n/k),cell=W/cols/(H/k),loss=Math.abs(Math.log(cell/average))+(cols*k-n)/n*.22;if(loss<best){best=loss;rows=k}}let pos=0,tiles=[];for(let row=0;row<rows;row++){const cnt=Math.floor(n/rows)+(row<n%rows?1:0);for(let col=0;col<cnt;col++){tiles.push({p:photos[pos++],x:col/cnt,y:row/rows,w:1/cnt,h:1/rows})}}return tiles}
 // In the photo grid, keep every row intact but vary its height and the
 // widths inside it. Incomplete rows still use the full canvas.
@@ -2189,6 +2296,8 @@ function separateLayout(tiles,s,W,H,rules){
  return null;
 }
 function makeLayout(s,W,H,options={}){
+ // Never reuse detections across edits, category switches or projects.
+ s={...s,regionCache:new Map()};
  const tiles=baseLayout(s,W,H,options);
  if(!app.separations?.length)return tiles;
  const rules=separationRules();
@@ -2296,7 +2405,7 @@ function planPlacementCore(p,b,s,useCrop=true){
  function bounds(scale){
   return {x0:safe.x-u.x*sw*scale,x1:safe.x+safe.w-(u.x+u.w)*sw*scale,y0:safe.y-u.y*sh*scale,y1:safe.y+safe.h-(u.y+u.h)*sh*scale};
  }
- const focus=focusFor(p,s.analysisMode);
+ const focus=focusFor(p,s.analysisMode,s);
  let scale=cover,dx=clamp(W/2-focus.x*sw*scale,W-sw*scale,0),dy=clamp(H/2-focus.y*sh*scale,H-sh*scale,0),fallback=false;
  if(u){
   const idealX=safe.x+safe.w/2-(u.x+u.w/2)*sw*scale,idealY=safe.y+safe.h/2-(u.y+u.h/2)*sh*scale,L=bounds(scale);
@@ -2379,8 +2488,10 @@ function photoFeather(plan,tw,th,blend){
 // cannot introduce a second, displaced copy of a subject or landscape.
 // Keep uniform edge texture, but soften long streaks where the edge differs
 // from nearby pixels. Sample the source once per side, not protected subjects.
-function softenBackdropEdge(tc,im,side,x,y,w,h){
- if(w<=0||h<=0)return;
+// The sampled colors depend only on the original file and side. Retain at
+// most four 16 KiB fields per file. Opacity still depends on the new crop.
+const edgeFields=new WeakMap();
+function sampleEdgeField(im,side){
  const sw=im.width,sh=im.height,vertical=side==='left'||side==='right';
  const sample=cv(vertical?2:32,vertical?32:2),sc=sample.getContext('2d',{willReadFrequently:true});
  const edge=side==='left'||side==='top'?0:(vertical?sw-1:sh-1);
@@ -2388,28 +2499,48 @@ function softenBackdropEdge(tc,im,side,x,y,w,h){
  if(vertical){sc.drawImage(im,edge,0,1,sh,0,0,1,32);sc.drawImage(im,inner,0,1,sh,1,0,1,32)}
  else{sc.drawImage(im,0,edge,sw,1,0,0,32,1);sc.drawImage(im,0,inner,sw,1,0,1,32,1)}
  const pixels=sc.getImageData(0,0,sample.width,sample.height).data;
- for(let i=3;i<pixels.length;i+=4)if(pixels[i]<255)return;
+ for(let i=3;i<pixels.length;i+=4)if(pixels[i]<255)return null;
  let diff=0;for(let i=0;i<32;i++)for(let k=0;k<3;k++)diff+=Math.abs(pixels[(vertical?i*2:i)*4+k]-pixels[(vertical?i*2+1:32+i)*4+k]);
- if(diff/96<.5)return;
+ if(diff/96<.5)return null;
  // A compact field smooths along the edge more strongly farther from the
  // source. This removes long color streaks without duplicating subjects.
- const length=128,steps=32,cw=vertical?steps:length,ch=vertical?length:steps,tmp=cv(cw,ch),ctx=tmp.getContext('2d');
+ const length=128,steps=32,cw=vertical?steps:length,ch=vertical?length:steps,data=new Uint8ClampedArray(cw*ch*4);
  const edgeColors=Array.from({length},(_,i)=>{const pos=i*31/(length-1),lo=Math.floor(pos),hi=Math.min(31,lo+1),t=pos-lo;return [0,1,2].map(k=>pixels[(vertical?lo*2:lo)*4+k]*(1-t)+pixels[(vertical?hi*2:hi)*4+k]*t)});
- const mean=[0,1,2].map(k=>edgeColors.reduce((sum,c)=>sum+c[k],0)/length),field=ctx.createImageData(cw,ch),near=side==='left'||side==='top',depth=vertical?w:h;
+ const mean=[0,1,2].map(k=>edgeColors.reduce((sum,c)=>sum+c[k],0)/length),near=side==='left'||side==='top';
  for(let d=0;d<steps;d++){
   const distance=d/(steps-1),radius=Math.round(distance*20),mix=distance*.35;
   for(let i=0;i<length;i++){
    const lo=Math.max(0,i-radius),hi=Math.min(length-1,i+radius),pos=near?steps-1-d:d,index=(vertical?i*cw+pos:pos*cw+i)*4;
-   for(let k=0;k<3;k++){let sum=0;for(let j=lo;j<=hi;j++)sum+=edgeColors[j][k];field.data[index+k]=(sum/(hi-lo+1))*(1-mix)+mean[k]*mix}
-   // Match the corner pixel at each end. Otherwise an averaged edge strip
-   // ends abruptly where it meets the corner extension.
+   for(let k=0;k<3;k++){let sum=0;for(let j=lo;j<=hi;j++)sum+=edgeColors[j][k];data[index+k]=(sum/(hi-lo+1))*(1-mix)+mean[k]*mix}
+  }
+ }
+ return data;
+}
+function softenBackdropEdge(tc,im,side,x,y,w,h,file){
+ if(w<=0||h<=0)return;
+ let fields=file&&edgeFields.get(file);
+ if(!fields){
+  fields={};
+  if(file&&typeof file==='object')edgeFields.set(file,fields);
+ }
+ if(!(side in fields))fields[side]=sampleEdgeField(im,side);
+ if(!fields[side])return;
+ const vertical=side==='left'||side==='right',near=side==='left'||side==='top',depth=vertical?w:h;
+ const length=128,steps=32,cw=vertical?steps:length,ch=vertical?length:steps;
+ const tmp=cv(cw,ch),ctx=tmp.getContext('2d'),field=ctx.createImageData(cw,ch);
+ field.data.set(fields[side]);
+ for(let d=0;d<steps;d++){
+  const distance=d/(steps-1),radius=Math.round(distance*20),pos=near?steps-1-d:d;
+  const opacity=255*Math.min(1,distance*depth/8);
+  for(let i=0;i<length;i++){
+   // Match the corner pixel at each end of the edge strip.
    const endFade=smooth(Math.min(i,length-1-i)/Math.max(1,radius*.45));
-   field.data[index+3]=Math.round(255*Math.min(1,distance*depth/8)*endFade);
+   field.data[(vertical?i*cw+pos:pos*cw+i)*4+3]=Math.round(opacity*endFade);
   }
  }
  ctx.putImageData(field,0,0);tc.drawImage(tmp,x,y,w,h);
 }
-function paintPhotoBackdrop(tc,im,tw,th,plan){
+function paintPhotoBackdrop(tc,im,tw,th,plan,file){
  const {dx,dy,w,h}=plan,sw=im.width,sh=im.height;
  const left=Math.max(0,dx),right=Math.max(0,tw-dx-w);
  const top=Math.max(0,dy),bottom=Math.max(0,th-dy-h);
@@ -2421,10 +2552,10 @@ function paintPhotoBackdrop(tc,im,tw,th,plan){
  if(right&&top)tc.drawImage(im,sw-1,0,1,1,dx+w,0,right,top);
  if(left&&bottom)tc.drawImage(im,0,sh-1,1,1,0,dy+h,left,bottom);
  if(right&&bottom)tc.drawImage(im,sw-1,sh-1,1,1,dx+w,dy+h,right,bottom);
- if(left)softenBackdropEdge(tc,im,'left',0,dy,left+1,h);
- if(right)softenBackdropEdge(tc,im,'right',dx+w-1,dy,right+1,h);
- if(top)softenBackdropEdge(tc,im,'top',dx,0,w,top+1);
- if(bottom)softenBackdropEdge(tc,im,'bottom',dx,dy+h-1,w,bottom+1);
+ if(left)softenBackdropEdge(tc,im,'left',0,dy,left+1,h,file);
+ if(right)softenBackdropEdge(tc,im,'right',dx+w-1,dy,right+1,h,file);
+ if(top)softenBackdropEdge(tc,im,'top',dx,0,w,top+1,file);
+ if(bottom)softenBackdropEdge(tc,im,'bottom',dx,dy+h-1,w,bottom+1,file);
  tc.drawImage(im,dx,dy,w,h);
 }
 function paintProtectedPhoto(tc,im,plan,tw,th,blend){
@@ -2642,27 +2773,40 @@ async function compose(tiles,W,H,s,onProgress,valid){
   const plan=planPlacement(t.p,b,s);
   report.fallback+=hasPhotoFill(plan,tw,th)?1:0;report.clipped+=plan.clipped;
   for(const a of plan.projected)report.regions.push({...a,x:a.x+b.x,y:a.y+b.y,photo:t.p.name});
-  const crop=hasPhotoFill(plan,tw,th)?(s.avoidGhosts===false?cropFor(t.p,tw,th,t.p.w,t.p.h,focusFor(t.p,s.analysisMode)):{}):null;
+  const crop=hasPhotoFill(plan,tw,th)?(s.avoidGhosts===false?cropFor(t.p,tw,th,t.p.w,t.p.h,focusFor(t.p,s.analysisMode,s)):{}):null;
   prepared.push({t,b,tw,th,plan,crop});
  }
  // Limit the temporary pixel buffers independently of the export dimensions.
  const stripHeight=Math.max(1,Math.floor(1536000/W));
+ let lastYield=Date.now();
  for(let base=0;base<H;base+=stripHeight){
   const height=Math.min(stripHeight,H-base);
   const accum=new Float32Array(W*height*4);
   const mask=report.regions.length?new Uint8ClampedArray(W*height*4):null;
   const fill=prepared.some(({plan,tw,th})=>hasPhotoFill(plan,tw,th))?new Float32Array(W*height*4):null;
   const preferred=fill?new Float32Array(W*height*4):null;
-  for(const {t,b,tw,th,plan,crop} of prepared){
+  const strip=prepared.filter(({b,th})=>b.y+th>base&&b.y<base+height);
+  let pending=null;
+  try{
+  for(const [index,{t,b,tw,th,plan,crop}] of strip.entries()){
    const from=Math.max(0,base-b.y),to=Math.min(th,base+height-b.y);
-   if(from>=to)continue;
    if(!valid())throw new Error('CANCEL');
    const tmp=cv(tw,to-from),tc=tmp.getContext('2d',{willReadFrequently:true});
    tc.translate(0,-from);
    tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality='high';
-   const {im,release}=await decode(t.p.file);
+   const current=await (pending||decode(t.p.file));
+   pending=null;
+   if(current.error)throw current.error;
+   const {im,release}=current;
    let data,backdrop;
    try{
+    if(!valid())throw new Error('CANCEL');
+    // Overlap decoding with pixel work for one small photo at a time.
+    // Never hold two large camera originals in memory simultaneously.
+    const next=strip[index+1]?.t.p;
+    if(next&&next.w*next.h<=2000000&&t.p.w*t.p.h<=2000000){
+     pending=decode(next.file).catch(error=>({error}));
+    }
     if(crop){
      paintProtectedPhoto(tc,im,plan,tw,th,s.blend);
      data=tc.getImageData(0,0,tw,to-from).data;
@@ -2670,7 +2814,7 @@ async function compose(tiles,W,H,s,onProgress,valid){
      tc.fillStyle='rgb('+t.p.mean.map(Math.round).join(',')+')';
      tc.fillRect(0,from,tw,to-from);
      if(s.avoidGhosts===false){const {sx,sy,sw,sh}=crop;tc.drawImage(im,sx,sy,sw,sh,0,0,tw,th)}
-     else paintPhotoBackdrop(tc,im,tw,th,plan);
+     else paintPhotoBackdrop(tc,im,tw,th,plan,t.p.file);
      backdrop=tc.getImageData(0,0,tw,to-from).data;
     }else{
      tc.fillStyle='rgb('+t.p.mean.map(Math.round).join(',')+')';
@@ -2765,8 +2909,18 @@ async function compose(tiles,W,H,s,onProgress,valid){
     }
    }
   }}
-  tmp.width=1;tmp.height=1;await sleep();
- }
+   tmp.width=1;tmp.height=1;
+   if(Date.now()-lastYield>=16){
+    if(!valid())throw new Error('CANCEL');
+    onProgress((base+height*(index+1)/(strip.length+1))/H);
+    if(globalThis.scheduler?.yield)await globalThis.scheduler.yield();else await sleep();
+    lastYield=Date.now();
+   }
+  }
+  }finally{
+   // A newer shuffle can cancel the job while the next file is loading.
+   if(pending)(await pending).release?.();
+  }
   if(!valid())throw new Error('CANCEL');
   const image=ctx.createImageData(W,height),pix=image.data;
   for(let i=0;i<pix.length;i+=4){
@@ -2788,9 +2942,25 @@ async function compose(tiles,W,H,s,onProgress,valid){
 }
 function annotateRegions(canvas,report){const ctx=canvas.getContext('2d'),scale=Math.max(1,canvas.width/1000);ctx.save();ctx.lineWidth=2*scale;ctx.font=Math.round(12*scale)+'px system-ui';for(const r of report.regions){ctx.strokeStyle=r.kind==='manual'&&r.priority===1?'#ffbe72':r.kind==='manual'?'#79ebbd':r.kind==='guess'||r.kind==='head'?'#ffca76':'#79d4ff';ctx.setLineDash(r.kind==='guess'?[4*scale,3*scale]:[]);regionPath(ctx,r);ctx.stroke();if(r.w>32*scale&&r.h>16*scale){const text='P'+r.priority+' '+(r.kind==='manual'?trUI('Manuell'):regionLabel(r.label));ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(r.x,r.y,Math.min(r.w,ctx.measureText(text).width+8*scale),16*scale);ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,16*scale);ctx.clip();ctx.fillStyle='#10212a';ctx.fillText(text,r.x+3*scale,r.y+12*scale);ctx.restore()}}ctx.restore()}
 
-function queuePreview(){editHistory.current=editSnapshot();clearTimeout(app.previewTimer);app.job++;syncUI();if(app.loading||app.exporting)return;app.previewTimer=setTimeout(renderPreview,180)}
+let cleanPreview=null;
+function discardPreview(){
+ if(cleanPreview){cleanPreview.image.width=cleanPreview.image.height=1;cleanPreview=null}
+}
+function toggleRegionOverlay(){
+ if(!cleanPreview||cleanPreview.job!==app.job){queuePreview();return}
+ syncUI();
+ const canvas=$('canvas'),source=cleanPreview.image;
+ canvas.getContext('2d').drawImage(source,0,0);
+ if($('showRegions').checked)annotateRegions(canvas,source.protectionReport);
+}
+function queuePreview(delay=180){
+ editHistory.current=editSnapshot();clearTimeout(app.previewTimer);app.job++;
+ discardPreview();syncUI();
+ if(app.loading||app.exporting)return;
+ app.previewTimer=setTimeout(renderPreview,typeof delay==='number'?delay:180);
+}
 async function renderPreview(){if(app.exporting||app.loading)return;const job=++app.job,s=readSettings(),d=targetSize(s),sc=Math.min(1,1280/Math.max(d.w,d.h)),W=Math.max(1,Math.round(d.w*sc)),H=Math.max(1,Math.round(d.h*sc));try{const tiles=makeLayout(s,d.w,d.h);const used=new Set(tiles.map(t=>t.p.id)).size;const unusedMarked=app.photos.filter(p=>p.enabled&&p.regionsManual?.length&&!tiles.some(t=>t.p.id===p.id)).length;$('usedCount').textContent=tiles.separationFailed?'':used+' '+(used===1?trUI('Foto'):trUI('Fotos'))+trUI(' verwendet')+(used>s.maxPhotos?trUI(' · Hauptbild und Prio-1-Fotos berücksichtigt'):'')+(unusedMarked?' · '+unusedMarked+trUI(' markierte nicht im Bildlimit'):'');$('separationError').hidden=!tiles.separationFailed;
- if(!tiles.length){showFillingRecommendations(null);$('canvas').hidden=true;$('empty').hidden=!!tiles.separationFailed;app.layout=null;if(app.cropMode)syncCropControls();drawPreviewPins();$('dimensionInfo').textContent='';progress(null);setStatus(trUI(tiles.separationFailed?'Keine passende Anordnung gefunden':'Fotos hinzufügen oder auswählen.'));updateButtons();return}setStatus(trUI('Vorschau wird berechnet …'));progress(0,true);const c=await compose(tiles,W,H,s,p=>{if(job===app.job)progress(p)},()=>job===app.job&&!app.exporting);if(job!==app.job)return;const canvas=$('canvas');canvas.width=W;canvas.height=H;canvas.style.setProperty('--preview-ratio',String(W/H));canvas.getContext('2d',{alpha:false}).drawImage(c,0,0);const report=c.protectionReport||{regions:[],fallback:0,clipped:0};if(s.showRegions)annotateRegions(canvas,report);c.width=1;c.height=1;canvas.hidden=false;$('empty').hidden=true;$('dimensionInfo').textContent='Export: '+d.w+' × '+d.h+' px';app.layout=tiles;updateButtons();if(app.cropMode)syncCropControls();showFillingRecommendations(fillingRecommendations(tiles,W,H,s));drawPreviewPins();setStatus(trUI('Collage bereit · ')+used+trUI(' Fotos · ')+report.regions.length+trUI(' Schutzbereiche')+(report.fallback?' · '+report.fallback+trUI(' Fotos mit Hintergrundfüllung'):'')+(report.clipped?trUI(' · Achtung: ')+report.clipped+trUI(' Bereiche am Rand'):'')+trUI(' · Übergänge ')+s.blend+' %');updateButtons()}catch(e){if(e.message!=='CANCEL'&&job===app.job)setStatus(trUI('Vorschau fehlgeschlagen: ')+e.message)}finally{if(job===app.job)progress(null)}}
+ if(!tiles.length){showFillingRecommendations(null);$('canvas').hidden=true;$('empty').hidden=!!tiles.separationFailed;app.layout=null;refreshLayoutFilter();if(app.cropMode)syncCropControls();drawPreviewPins();$('dimensionInfo').textContent='';progress(null);setStatus(trUI(tiles.separationFailed?'Keine passende Anordnung gefunden':'Fotos hinzufügen oder auswählen.'));updateButtons();return}setStatus(trUI('Vorschau wird berechnet …'));progress(0,true);const c=await compose(tiles,W,H,s,p=>{if(job===app.job)progress(p)},()=>job===app.job&&!app.exporting);if(job!==app.job){c.width=c.height=1;return}const canvas=$('canvas');canvas.width=W;canvas.height=H;canvas.style.setProperty('--preview-ratio',String(W/H));canvas.getContext('2d',{alpha:false}).drawImage(c,0,0);const report=c.protectionReport||{regions:[],fallback:0,clipped:0};if(s.showRegions)annotateRegions(canvas,report);discardPreview();cleanPreview={image:c,job};canvas.hidden=false;$('empty').hidden=true;$('dimensionInfo').textContent='Export: '+d.w+' × '+d.h+' px';app.layout=tiles;refreshLayoutFilter();if(app.cropMode)syncCropControls();showFillingRecommendations(fillingRecommendations(tiles,W,H,s));drawPreviewPins();setStatus(trUI('Collage bereit · ')+used+trUI(' Fotos · ')+report.regions.length+trUI(' Schutzbereiche')+(report.fallback?' · '+report.fallback+trUI(' Fotos mit Hintergrundfüllung'):'')+(report.clipped?trUI(' · Achtung: ')+report.clipped+trUI(' Bereiche am Rand'):'')+trUI(' · Übergänge ')+s.blend+' %');updateButtons()}catch(e){if(e.message!=='CANCEL'&&job===app.job)setStatus(trUI('Vorschau fehlgeschlagen: ')+e.message)}finally{if(job===app.job)progress(null)}}
 async function exportImage(){if(app.exporting||app.loading)return;const s=readSettings(),d=targetSize(s),tiles=makeLayout(s,d.w,d.h);if(!tiles.length)return;app.exporting=true;clearTimeout(app.previewTimer);app.job++;updateButtons();setStatus(trUI('Collage in voller Auflösung wird berechnet …'));progress(0);try{const c=await compose(tiles,d.w,d.h,s,progress,()=>true),type='image/'+s.format,b=await toBlob(c,type,s.quality/100);c.width=1;c.height=1;const ext=b.type==='image/png'?'png':b.type==='image/webp'?'webp':'jpg',stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');hrefBlob(b,'Mosaumio_'+stamp+'.'+ext);setStatus(trUI('Export erstellt · ')+d.w+' × '+d.h+' px · '+(b.size/1048576).toFixed(2)+' MB')}catch(e){setStatus(trUI('Export fehlgeschlagen: ')+e.message+trUI(' – versuche eine kleinere Auflösung.'))}finally{progress(null);app.exporting=false;updateButtons();queuePreview()}}
 async function saveProject(){if(app.loading||app.exporting||!app.photos.length)return;const total=app.photos.reduce((n,p)=>n+p.file.size,0);if(total>150e6&&!confirm(trUI('Dieses Projekt enthält über 150 MB Originalfotos. Trotzdem speichern?')))return;app.exporting=true;app.job++;updateButtons();try{const data={version:2,app:'Mosaumio',settings:readSettings(),mainIndex:app.photos.findIndex(p=>p.id===app.main),pinSlots:savedPinSlots(),arrangedSlots:savedArrangement(),separations:savedGroups(),photos:[]};for(let i=0;i<app.photos.length;i++){const p=app.photos[i];setStatus(trUI('Projekt wird gespeichert … ')+(i+1)+'/'+app.photos.length);progress((i+1)/app.photos.length);data.photos.push({name:p.name,enabled:p.enabled,focus:p.focus,manual:p.manual,crop:p.crop,regionsManual:p.regionsManual||[],regionsAuto:p.regionsAuto||[],regionsContrast:p.regionsContrast||[],data:await asDataURL(p.file)})}hrefBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'Mosaumio_Projekt.mosaumio');setStatus(trUI('Projektdatei gespeichert.'))}catch(e){setStatus(trUI('Projekt konnte nicht gespeichert werden: ')+e.message)}finally{app.exporting=false;progress(null);updateButtons();queuePreview()}}
 function dataToFile(data,name){if(typeof data!=='string'||!/^data:image\/[a-z0-9.+-]+;base64,/i.test(data))throw new Error(trUI('Ungültiges eingebettetes Bild'));const comma=data.indexOf(','),type=data.slice(5,comma).split(';')[0],bin=atob(data.slice(comma+1)),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new File([bytes],name,{type})}
@@ -3307,7 +3477,7 @@ $('clear').onclick=()=>{if(confirm(trUI('Alle Fotos aus dem Projekt entfernen?')
  app.arrangement=null;
  setStatus(trUI('Collage wird neu gemischt …'));
  progress(0,true);
- queuePreview();
+ queuePreview(0);
 };$('autoFocus').onclick=analyzeAll;$('loadAI').onclick=loadAI;$('stopScan').onclick=()=>{app.scanCancel=true;liveText('stopScan',()=>trUI('Warte auf aktuelles Foto …'));setStatus(trUI('Analyse wird nach dem aktuellen Foto gestoppt …'))};$('photoSearch').addEventListener('input',updateList);$('photoFilter').addEventListener('change',updateList);$('selectAll').onclick=()=>{for(const p of filteredPhotos())p.enabled=true;updateList();queuePreview()};$('selectNone').onclick=()=>{for(const p of filteredPhotos()){p.enabled=false;if(app.main===p.id)app.main=null}updateList();queuePreview()};$('export').onclick=$('exportTop').onclick=exportImage;$('saveProject').onclick=saveProject;$('openProject').onclick=()=>$('project').click();$('project').onchange=e=>{openProject(e.target.files[0]);e.target.value=''};
 $('language').addEventListener('change',()=>{
  applyLanguage($('language').value);
@@ -3328,7 +3498,7 @@ $('analysisMode').addEventListener('change',()=>{
  if(analysisMode()==='ai'&&(app.aiObject||app.aiFace||'FaceDetector' in window))analyzeAll();
  else queuePreview();
 });
-for(const b of document.querySelectorAll('.mode'))b.onclick=()=>{if(app.mode===b.dataset.mode)return;rememberEdit();app.mode=b.dataset.mode;app.arrangement=null;queuePreview()};for(const id of ['mainSize','mainPosition','blend','blendShape','variation','maxPhotos','best','colorMatch','ratio','resolution','customW','customH','protection','protectMargin','useAutoRegions','showRegions','prioFace','prioPerson','prioAnimal','prioObject','prioGuess','subjectPad','avoidGhosts'])bindSettingHistory(id,queuePreview);for(const id of ['format','quality','scanScope','skipDuplicates','faceScan'])bindSettingHistory(id,syncUI);for(const id of ['aiPeople','aiFaces','aiAnimals','aiObjects','headFallback'])bindSettingHistory(id,()=>{syncUI();updateList();queuePreview()});
+for(const b of document.querySelectorAll('.mode'))b.onclick=()=>{if(app.mode===b.dataset.mode)return;rememberEdit();app.mode=b.dataset.mode;app.arrangement=null;queuePreview()};for(const id of ['mainSize','mainPosition','blend','blendShape','variation','maxPhotos','best','colorMatch','ratio','resolution','customW','customH','protection','protectMargin','useAutoRegions','prioFace','prioPerson','prioAnimal','prioObject','prioGuess','subjectPad','avoidGhosts'])bindSettingHistory(id,queuePreview);bindSettingHistory('showRegions',toggleRegionOverlay);for(const id of ['format','quality','scanScope','skipDuplicates','faceScan'])bindSettingHistory(id,syncUI);for(const id of ['aiPeople','aiFaces','aiAnimals','aiObjects','headFallback'])bindSettingHistory(id,()=>{syncUI();updateList();queuePreview()});
 const zoomDialog=$('zoomDialog'),zoomImg=$('zoomImg'),zoomStage=$('zoomStage'),lens=$('zoomLens');
 let loupe=null;
 function zoom(){
@@ -3583,6 +3753,7 @@ function drawPreviewPins(){
   }
   layer.append(badge);
  }
+ if(highlightedPhoto)locatePhoto(highlightedPhoto);
  nextFocus?.focus({preventScroll:true});
 }
 function setPreviewMode(mode){
@@ -3614,7 +3785,7 @@ $('clearPins').onclick=()=>{
  if(app.loading||app.exporting)return;
  rememberEdit();
  retainArrangement(app.layout||[]);
- app.pinSlots=null;drawPreviewPins();queuePreview();setStatus(trUI('Fixierungen gelöst.'));
+ app.pinSlots=null;refreshLayoutFilter();drawPreviewPins();queuePreview();setStatus(trUI('Fixierungen gelöst.'));
 };
 bindPinDrag($('canvas'),event=>{
  if(!app.pinPreview)return;
@@ -3640,6 +3811,7 @@ $('canvas').onclick=e=>{
  rememberEdit();
  retainArrangement(app.layout);
  app.pinSlots=ids.size?app.layout.map(({p,x,y,w,h,fillOnly})=>({x,y,w,h,id:!fillOnly&&ids.has(p.id)?p.id:null})):null;
+ refreshLayoutFilter();
  drawPreviewPins();
  editHistory.current=editSnapshot();
  setStatus(trUI(wasPinned?'Position gelöst.':'Position fixiert.'));

@@ -228,6 +228,16 @@ async function protection(page,n){
  await ready(page,n);
  if(n===30){
   assert.equal(await page.evaluate(()=>app.photos[0].regionsManual.at(-1).priority),7);
+  await page.waitForFunction(()=>cleanPreview?.job===app.job);
+  const firstPhoto=page.locator('.photo').first();
+  await firstPhoto.hover();
+  await page.locator('.photo-locator').waitFor({state:'visible'});
+  await page.mouse.move(0,0);
+  await page.locator('.photo-locator').waitFor({state:'detached'});
+  await page.evaluate(()=>{window.overlayLayout=app.layout});
+  await page.locator('#showRegions').uncheck();
+  await page.locator('#showRegions').check();
+  assert.equal(await page.evaluate(()=>app.layout===window.overlayLayout&&cleanPreview.job===app.job),true);
   const pair=await page.evaluate(()=>{
    const first=app.layout[0],other=app.layout.find(t=>t!==first&&sharedEdge(first,t));
    return [first.p.id,other.p.id];
@@ -240,6 +250,10 @@ async function protection(page,n){
    await ready(page,n);
    assert.equal(await page.evaluate(()=>app.separations.length===1&&!violatesSeparation(app.layout)),true);
   }
+  await page.locator('#photoFilter').selectOption('separated');
+  assert.equal(await page.locator('.photo').count(),2);
+  await page.locator('#resetPhotoFilter').click();
+  assert.equal(await page.locator('.photo').count(),n);
   await page.locator('#zoom').click();
   await page.locator('#zoomImg').evaluate(img=>img.decode());
   await page.locator('#zoomToggle').click();
@@ -252,6 +266,20 @@ async function protection(page,n){
  }
 }
 async function transitions(page,n){
+ if(n===20){
+  await rememberLayout(page);
+  await page.locator('#maxPhotos').fill('12');
+  await page.waitForFunction(()=>app.layout?.length===12);
+  await page.locator('#photoFilter').selectOption('used');
+  assert.equal(await page.locator('.photo').count(),12);
+  await page.locator('#photoFilter').selectOption('omitted');
+  assert.equal(await page.locator('.photo').count(),8);
+  await rememberLayout(page);
+  await page.locator('#maxPhotos').fill(String(n));
+  await ready(page,n);
+  assert.equal(await page.locator('.photo').count(),0);
+  await page.locator('#resetPhotoFilter').click();
+ }
  const initialTiles=await previewTiles(page);
  await rememberLayout(page);
  await openGroup(page,'layout');

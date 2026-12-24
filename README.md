@@ -18,6 +18,8 @@ Unter **Motive → Markierungsform** stehen Rechteck, Kreis, Oval und Freihand z
 
 Bei großen Collagen kannst du die **Maximale Bildanzahl** auf bis zu 200 erhöhen. In der **Vollbild-Vorschau** folgt die **Lupe** dem Mauszeiger mit 2×, 4× oder 8× Vergrößerung. Ein Klick hält den Ausschnitt fest, ein weiterer löst ihn. Die Pfeiltasten verschieben den Ausschnitt.
 
+Bewege die Maus über einen Eintrag in der Fotoleiste oder springe mit Tab zu seinen Bedienelementen. Ein Rahmen zeigt die Position des Fotos in der Vorschau. Mit **Ausgewählt, aber nicht verwendet** findest du Fotos, die trotz Auswahl fehlen. **Alle Fotos anzeigen** setzt die Suche und den Filter zurück.
+
 Mit **Fotos trennen** kannst du ähnliche Fotos in einer oder mehreren Gruppen zusammenfassen. Innerhalb einer Gruppe sind gemeinsame Kanten ausgeschlossen, diagonaler Kontakt ist erlaubt. Bei einem Konflikt kannst du neu mischen, Fixierungen lösen oder die Gruppe ändern. Der Bildexport bleibt bis zur Lösung gesperrt.
 
 Unter **Motive** wählst du die Priorität vor dem Zeichnen oder änderst sie direkt am markierten Bereich. P1 hat den höchsten Vorrang und bleibt auch bei freiem Zuschnitt geschützt. P9 hat den niedrigsten Vorrang.
@@ -39,6 +41,8 @@ Mosaumio runs as a single HTML file in your browser. Detect subjects using AI or
 In **Subjects → Selection shape**, choose Rectangle, Circle, Oval or Freehand. Freehand paths close on release. **Curved** rounds the corners where photos meet. Adjust the strength with **Soft transitions**.
 
 For large collages, raise the photo limit to 200. In full-screen preview, the **Magnifier** follows the pointer at 2×, 4× or 8×. Click to freeze the view and click again to release it. Use the arrow keys to move the magnifier.
+
+Hover over a photo in the photo panel or tab to its controls to highlight its position in the preview. **Selected but not used** shows photos that were left out. **Show all photos** clears the search and filter.
 
 Use **Keep photos apart** to place similar photos in one or more groups. Photos in the same group can touch at corners but cannot share an edge. If there is a conflict, shuffle again, unpin photos or edit the group. Image export stays disabled until the conflict is resolved.
 

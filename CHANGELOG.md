@@ -1,5 +1,18 @@
 # Änderungen / Changelog
 
+## 2.16.0
+### Deutsch
+- Große Collagen werden schneller neu gemischt. Mosaumio berechnet mögliche Aufteilungen effizienter und verwendet bereits berechnete Farben der Fotokanten erneut. Der Fortschrittsbalken zeigt auch Zwischenschritte an.
+- Bewege die Maus über ein Foto in der Fotoleiste oder steuere seine Bedienelemente per Tabulatortaste an. Ein Rahmen zeigt seine Position in der Collage.
+- Filtere nach verwendeten, ausgewählten aber ausgelassenen, fixierten oder gruppierten Fotos. „Alle Fotos anzeigen“ setzt Suche und Filter zurück.
+- Die Werkzeugleiste lässt mehr Platz für die Vorschau. Die Fotoanzahl steht neben der Exportgröße. Schutzbereiche lassen sich in der fertigen Vorschau sofort ein- und ausblenden.
+
+### English
+- Large collages shuffle faster. Mosaumio evaluates possible layouts more efficiently and reuses previously calculated photo edge colors. The progress bar shows intermediate steps.
+- Hover over a photo in the photo panel or tab to its controls. An outline shows its position in the collage.
+- Filter by photos in the collage, selected but unused photos, pinned photos or photos in separation groups. “Show all photos” clears the search and filter.
+- A compact toolbar leaves more room for the preview. The photo count now appears beside the export dimensions. Toggle protected regions instantly once the preview is ready.
+
 ## 2.15.0
 ### Deutsch
 - Collagen können bis zu 200 Fotos enthalten. In der Vollbild-Vorschau folgt die Lupe dem Mauszeiger mit 2×, 4× oder 8× Vergrößerung. Ein Klick fixiert oder löst den Ausschnitt.

@@ -336,6 +336,28 @@ const files=fs.readdirSync(fixtureDir).map(file=>join(fixtureDir,file)).sort(),p
 for(const f of files){const im=await loadImage(f),stats=statsFrom(im);photos.push({id:photos.length+1,name:f,file:f,w:im.width,h:im.height,thumb:'',enabled:true,manual:false,focus:stats.focus,auto:stats.focus,mean:stats.mean,quality:stats.quality,regionsAuto:[],regionsManual:[]})}
 const settings={seed:123,mode:'mix',variation:60,blend:40,best:true,maxPhotos:100,protection:'strict',protectMargin:8,useAutoRegions:true,colorMatch:false};
 {
+ const {estimateGroup}=vm.runInContext('({estimateGroup})',context);
+ for(let n=2;n<=200;n++)for(const ratio of [-6,-2.5,-.4,0,.7,1.3,5.25]){
+  const avg=.37;
+  let exact=Infinity;
+  for(let cols=1;cols<=n;cols++)exact=Math.min(exact,Math.abs(ratio+Math.log(Math.ceil(n/cols)/cols)-avg));
+  if(estimateGroup(n,ratio,avg)!==exact*.72)throw Error('Optimized split score differs from exhaustive search');
+ }
+ const originalDecode=vm.runInContext('decode',context);
+ let opened=0,closed=0;
+ context.testDecode=async(file)=>{
+  const image=await originalDecode(file);opened++;
+  return {im:image.im,release(){closed++;image.release()}};
+ };
+ vm.runInContext('decode=testDecode',context);
+ try{
+  const pair=photos.slice(0,2).map((p,i)=>({p,x:i/2,y:0,w:.5,h:1}));
+  await require('node:assert/strict').rejects(compose(pair,180,120,settings,()=>{},()=>opened<2),/CANCEL/);
+  if(opened!==2||closed!==2)throw Error('Cancelled render held a decoded photo');
+ }finally{context.originalDecode=originalDecode;vm.runInContext('decode=originalDecode',context)}
+ console.log('PASS grid search 2–200 and cancellation during prefetch');
+}
+{
  const {sharedEdge,violatesSeparation,savedGroups,restoreGroups,priorityWeight}=vm.runInContext(
   '({sharedEdge,violatesSeparation,savedGroups,restoreGroups,priorityWeight})',context);
  app.main=null;app.arrangement=null;app.pinSlots=null;
