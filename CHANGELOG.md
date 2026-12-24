@@ -1,5 +1,16 @@
 # Änderungen / Changelog
 
+## 2.15.0
+### Deutsch
+- Collagen können bis zu 200 Fotos enthalten. In der Vollbild-Vorschau folgt die Lupe dem Mauszeiger mit 2×, 4× oder 8× Vergrößerung. Ein Klick fixiert oder löst den Ausschnitt.
+- Unter „Fotos trennen“ legst du Gruppen ähnlicher Fotos fest. Fotos derselben Gruppe dürfen sich nur an den Ecken berühren. Findet Mosaumio keine passende Anordnung, zeigt es den Konflikt an und sperrt den Bildexport.
+- Wähle für jede Markierung und jede automatische Motivkategorie eine Priorität von P1 bis P9. P1 hat den höchsten Vorrang. Gruppen und Prioritäten bleiben im Projekt gespeichert.
+
+### English
+- Collages now support up to 200 photos. In full-screen preview, the magnifier follows the pointer at 2×, 4× or 8×. Click to freeze or release the view.
+- Use “Keep photos apart” to group similar photos. Photos in the same group may only touch at corners. If Mosaumio cannot find a suitable layout, it explains the conflict and blocks image export.
+- Set a priority from P1 to P9 for each mark and each automatic subject category. P1 has the highest priority. Groups and priorities are saved with the project.
+
 ## 2.14.0
 ### Deutsch
 - In „Automatisch“ ohne Sternbild verteilt 0 % Größenvariation die Fläche gleichmäßig. Höhere Werte erzeugen deutlichere Größenunterschiede. Versetzte Bildkanten unterbrechen lange Trennlinien.

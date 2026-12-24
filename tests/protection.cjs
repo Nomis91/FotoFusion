@@ -335,6 +335,49 @@ console.log('PASS large protected transitions, background fills, and keyboard na
 const files=fs.readdirSync(fixtureDir).map(file=>join(fixtureDir,file)).sort(),photos=[];
 for(const f of files){const im=await loadImage(f),stats=statsFrom(im);photos.push({id:photos.length+1,name:f,file:f,w:im.width,h:im.height,thumb:'',enabled:true,manual:false,focus:stats.focus,auto:stats.focus,mean:stats.mean,quality:stats.quality,regionsAuto:[],regionsManual:[]})}
 const settings={seed:123,mode:'mix',variation:60,blend:40,best:true,maxPhotos:100,protection:'strict',protectMargin:8,useAutoRegions:true,colorMatch:false};
+{
+ const {sharedEdge,violatesSeparation,savedGroups,restoreGroups,priorityWeight}=vm.runInContext(
+  '({sharedEdge,violatesSeparation,savedGroups,restoreGroups,priorityWeight})',context);
+ app.main=null;app.arrangement=null;app.pinSlots=null;
+ const tile={x:0,y:0,w:.5,h:.5};
+ if(sharedEdge(tile,{...tile,x:.5,y:.5})||!sharedEdge(tile,{...tile,y:.5,x:.25}))throw Error('Incorrect diagonal or partial edge');
+ app.photos=Array.from({length:9},(_,i)=>{
+  const priority=9-i,area=normalizeRegion({...manual,priority});
+  if(area.priority!==priority||priorityWeight(priority)<=priorityWeight(priority+1))throw Error('Missing priority '+priority);
+  return {...photos[0],id:priority,regionsManual:[area]};
+ });
+ if(normalizeRegion({...manual,priority:undefined}).priority!==2)throw Error('Legacy mark lost its normal priority');
+ for(let limit=1;limit<9;limit++){
+  const chosen=selectPhotos({...settings,maxPhotos:limit});
+  if(chosen.length!==limit||chosen.some((p,i)=>p.id!==i+1))throw Error('Manual priority order ignored');
+ }
+ app.photos=Array.from({length:201},(_,i)=>({...photos[i%photos.length],id:i+1,file:'test-'+i}));
+ const many=makeLayout({...settings,maxPhotos:200},1200,800);
+ if(many.length!==200||new Set(many.map(t=>t.p.id)).size!==200)throw Error('200-photo layout lost photos');
+ app.photos=app.photos.slice(0,20);
+ app.separations=[[1,2,3,4],[4,5,6]];
+ const files=app.photos.map(p=>p.file),groups=savedGroups();
+ if(JSON.stringify(restoreGroups(groups,files))!==JSON.stringify(app.separations))throw Error('Separation group round trip failed');
+ app.main=1;
+ for(const mode of ['mix','hero','rows','equal'])for(let seed=1;seed<=10;seed++){
+  const s={...settings,mode,seed},layout=makeLayout(s,1200,800);
+  checkPartition(layout,20);
+  if(violatesSeparation(layout))throw Error('Group neighbors in '+mode);
+  if(layout.map(t=>t.p.id).join()!==makeLayout(s,1200,800).map(t=>t.p.id).join())throw Error('Unstable separation');
+ }
+ app.main=null;app.separations=[[1,2]];
+ app.pinSlots=[{id:1,x:0,y:0,w:.5,h:.5},{id:2,x:.5,y:0,w:.5,h:.5},{id:null,x:0,y:.5,w:1,h:.5}];
+ if(!makeLayout(settings,1200,800).separationFailed)throw Error('Conflicting pins were moved or ignored');
+ app.pinSlots=null;app.photos=app.photos.slice(0,3);
+ const three=makeLayout(settings,1200,800);
+ if(three.length!==3||violatesSeparation(three))throw Error('Could not separate two of three photos');
+ app.photos.pop();
+ const blocked=makeLayout(settings,1200,800);
+ if(!blocked.separationFailed||blocked.length)throw Error('Impossible pair silently displayed');
+ await require('node:assert/strict').rejects(compose(blocked,240,160,settings,()=>{},()=>true),/Anordnung|arrangement/);
+ app.separations=[];
+ console.log('PASS 200 photos, P1–P9, overlapping groups, blocked pins and export protection');
+}
 function checkPartition(tiles,n){
  if(tiles.length!==n||new Set(tiles.map(t=>t.p.id)).size!==n)throw Error('Incorrect photo count');
  if(Math.abs(tiles.reduce((v,t)=>v+t.w*t.h,0)-1)>1e-8)throw Error('Layout left a gap');

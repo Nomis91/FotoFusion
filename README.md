@@ -16,6 +16,12 @@ Mosaumio läuft als einzelne HTML-Datei im Browser. Du kannst Motive per KI oder
 
 Unter **Motive → Markierungsform** stehen Rechteck, Kreis, Oval und Freihand zur Auswahl. Beim Loslassen schließt sich die Freihandkontur. Die Übergangsform **Geschwungen** rundet die Ecken zwischen Fotos ab. Die Stärke bestimmst du mit **Weiche Übergänge**.
 
+Bei großen Collagen kannst du die **Maximale Bildanzahl** auf bis zu 200 erhöhen. In der **Vollbild-Vorschau** folgt die **Lupe** dem Mauszeiger mit 2×, 4× oder 8× Vergrößerung. Ein Klick hält den Ausschnitt fest, ein weiterer löst ihn. Die Pfeiltasten verschieben den Ausschnitt.
+
+Mit **Fotos trennen** kannst du ähnliche Fotos in einer oder mehreren Gruppen zusammenfassen. Innerhalb einer Gruppe sind gemeinsame Kanten ausgeschlossen, diagonaler Kontakt ist erlaubt. Bei einem Konflikt kannst du neu mischen, Fixierungen lösen oder die Gruppe ändern. Der Bildexport bleibt bis zur Lösung gesperrt.
+
+Unter **Motive** wählst du die Priorität vor dem Zeichnen oder änderst sie direkt am markierten Bereich. P1 hat den höchsten Vorrang und bleibt auch bei freiem Zuschnitt geschützt. P9 hat den niedrigsten Vorrang.
+
 Ältere Projektdateien mit der Endung `.fotofusion` lassen sich weiterhin öffnen.
 
 Die Fotos werden lokal verarbeitet. Die optionale KI lädt beim ersten Aktivieren öffentliche Modelldateien. **Pack & Go** kann sie für den Offline-Betrieb in die HTML-Datei einbetten. Hilfe, Diagnose und der Sprachschalter befinden sich direkt in der Anwendung.
@@ -31,6 +37,12 @@ Mosaumio runs as a single HTML file in your browser. Detect subjects using AI or
 3. Select **Export image** to save the collage. **Save project** keeps the original photos, settings, and marks editable.
 
 In **Subjects → Selection shape**, choose Rectangle, Circle, Oval or Freehand. Freehand paths close on release. **Curved** rounds the corners where photos meet. Adjust the strength with **Soft transitions**.
+
+For large collages, raise the photo limit to 200. In full-screen preview, the **Magnifier** follows the pointer at 2×, 4× or 8×. Click to freeze the view and click again to release it. Use the arrow keys to move the magnifier.
+
+Use **Keep photos apart** to place similar photos in one or more groups. Photos in the same group can touch at corners but cannot share an edge. If there is a conflict, shuffle again, unpin photos or edit the group. Image export stays disabled until the conflict is resolved.
+
+Under **Subjects**, set the priority before drawing or change it on an existing mark. P1 has the highest priority and remains protected even with free cropping. P9 has the lowest priority.
 
 You can still open older project files with the `.fotofusion` extension.
 

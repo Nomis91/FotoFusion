@@ -215,10 +215,41 @@ async function protection(page,n){
  const outline=page.locator(shape==='rect'?'.region-box.manual':'.region-box.shaped canvas');
  await outline.waitFor({state:'visible'});
  assert.equal(await outline.count(),1);
+ if(n===30){
+  await page.locator('#drawPriority').selectOption('9');
+  await page.locator('#wholePhoto').click();
+  const priority=page.locator('.area-priority').last();
+  assert.equal(await priority.inputValue(),'9');
+  await priority.selectOption('7');
+ }
  await page.locator('#doneFocus').click();
  await openGroup(page,'protection');
  await page.locator('#showRegions').check();
  await ready(page,n);
+ if(n===30){
+  assert.equal(await page.evaluate(()=>app.photos[0].regionsManual.at(-1).priority),7);
+  const pair=await page.evaluate(()=>{
+   const first=app.layout[0],other=app.layout.find(t=>t!==first&&sharedEdge(first,t));
+   return [first.p.id,other.p.id];
+  });
+  await page.locator('#separatePhotos').click();
+  for(const id of pair)await page.locator('#separationPhotos [data-photo-id="'+id+'"]').click();
+  for(const action of ['applySeparation','shuffle']){
+   await rememberLayout(page);
+   await page.locator('#'+action).click();
+   await ready(page,n);
+   assert.equal(await page.evaluate(()=>app.separations.length===1&&!violatesSeparation(app.layout)),true);
+  }
+  await page.locator('#zoom').click();
+  await page.locator('#zoomImg').evaluate(img=>img.decode());
+  await page.locator('#zoomToggle').click();
+  await page.locator('#zoomLevels button').last().click();
+  await page.waitForFunction(()=>loupe?.detail?.width>1280&&loupe.factor===8,null,{timeout:60000});
+  await page.locator('#zoomImg').click();
+  assert.equal(await page.evaluate(()=>loupe.pinned),true);
+  await page.keyboard.press('Escape');
+  await page.locator('#zoomDialog').waitFor({state:'hidden'});
+ }
 }
 async function transitions(page,n){
  const initialTiles=await previewTiles(page);
