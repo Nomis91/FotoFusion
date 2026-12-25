@@ -238,6 +238,10 @@ const guardedRegions=guarded.protectionReport.regions;
 for(const [i,r] of guardedRegions.entries()){
  const pixel=gc.getImageData(Math.floor(r.x+r.w/2),Math.floor(r.y+r.h/2),1,1).data;
  if(pixel[i*2]!==255||pixel[2-i*2]!==0)throw Error('The protected subject was blended');
+ const interior=gc.getImageData(Math.ceil(r.x),Math.ceil(r.y),Math.floor(r.w)-1,Math.floor(r.h)-1).data;
+ for(let offset=0;offset<interior.length;offset+=4){
+  if(interior[offset+i*2]!==255||interior[offset+2-i*2]!==0)throw Error('A seam entered a fully protected P1 photo');
+ }
 }
 const filled=await compose([{p:guardedTiles[0].p,x:0,y:0,w:1,h:1}],220,120,maxBlend,()=>{},()=>true);
 const fillStep=maxChannelStep(filled.getContext('2d').getImageData(25,60,60,1).data);
@@ -252,6 +256,33 @@ for(const x of [5,20,35,65,80,95]){
  if(pixel[0]>40)throw Error('Edge fill duplicated an interior subject at '+x);
 }
 if(edgeOut.getImageData(50,20,1,1).data[0]<200)throw Error('Edge fill lost the original subject');
+// A sloping silhouette must continue through the spare space without
+// becoming a long vertical extrusion or an increasingly blurry column.
+const paintBackdrop=vm.runInContext('paintPhotoBackdrop',context);
+for(const side of ['top','bottom','left','right']){
+ const source=createCanvas(160,160),sc=source.getContext('2d');
+ const rotated=side==='left'||side==='right',near=side==='top'||side==='left';
+ sc.fillStyle='#eee';sc.fillRect(0,0,160,160);sc.fillStyle='#222';
+ for(let d=0;d<160;d++){
+  const i=near?d:159-d,cut=80+Math.floor(d/2);
+  if(rotated)sc.fillRect(i,0,1,cut);else sc.fillRect(0,i,cut,1);
+ }
+ const w=rotated?220:160,h=rotated?160:220;
+ const output=createCanvas(w,h).getContext('2d');
+ paintBackdrop(output,source,w,h,{dx:rotated?30:0,dy:rotated?0:30,w:160,h:160});
+ const sample=(u,d)=>{const i=near?29-d:160+30+d;return output.getImageData(rotated?i:u,rotated?u:i,1,1).data[0]};
+ if(sample(62,23)>70||sample(74,23)<190)throw Error('Lost directional edge at '+side+' '+[62,68,72,74,78,82].map(u=>sample(u,23)));
+ if(Math.abs(sample(70,-1)-sample(70,0))>12)throw Error('Visible join at '+side);
+}
+console.log('PASS directional continuation on all four canvas edges');
+// Very deep gaps must not extrude a dark lock of hair into a tall column.
+const hair=createCanvas(200,150),hc=hair.getContext('2d');
+hc.fillStyle='#bbb';hc.fillRect(0,0,200,150);hc.fillStyle='#222';
+hc.beginPath();hc.ellipse(100,50,53,56,0,0,Math.PI*2);hc.fill();
+const wall=createCanvas(200,220).getContext('2d');
+paintBackdrop(wall,hair,200,220,{dx:0,dy:70,w:200,h:150});
+const lightAt=y=>wall.getImageData(100,y,1,1).data[0];
+if(lightAt(70)>40||lightAt(65)>75||lightAt(10)<125)throw Error('A hair streak extends into the distant background');
 const texture=cvTexture();
 function cvTexture(){
  const canvas=createCanvas(60,108),ctx=canvas.getContext('2d');

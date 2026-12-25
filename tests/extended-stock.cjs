@@ -32,6 +32,7 @@ async function run(){
  const version=require('../package.json').version;
  const report={version,people:credits.filter(e=>e.people).length,sources:['stock/credits.json','stock/pexels-credits.json'],checks:[]};
  async function scenario(name,input,limit,check,{models=false}={}){
+  if(process.argv.includes('--portraits')&&name!=='mandatory')return;
   const p=await browser.newPage({viewport:{width:1600,height:1000},acceptDownloads:true});
   const errors=[],result={name,photos:input.length,limit,pass:false},start=Date.now();
   report.checks.push(result);
@@ -84,6 +85,18 @@ async function run(){
     assert.ok(result.detected>0,'No people or faces found on any annotated photo');
     for(const c of people.filter(c=>c.category==='portrait'))assert.ok(!result.missed.includes(c.file),'Missed portrait '+c.file);
     if(models.people)assert.ok(found['stock-091.jpg'].includes('animal'),'Dogs were not detected');
+    if(models.faces){
+     await p.click('#selectNone');
+     for(const i of [53,54,55])await p.check('.photo input[aria-label$="stock-0'+i+'.jpg"]');
+     await p.uncheck('#aiPeople');await p.uncheck('#aiObjects');await p.uncheck('#aiAnimals');
+     await ready(p);
+     const faces=await p.evaluate(()=>cleanPreview.image.protectionReport.regions.filter(r=>r.kind==='face').map(r=>r.photo));
+     assert.equal(new Set(faces).size,3);
+     assert.equal(await p.evaluate(()=>cleanPreview.image.protectionReport.clipped),0);
+     await snapshot(p,'extended-'+version+'-faces');
+     await p.check('#aiPeople');await p.check('#aiObjects');await p.check('#aiAnimals');
+     await p.click('#selectAll');await ready(p);
+    }
     await p.click('#reviewSubjects');await p.click('#checkEyes');
     await p.waitForFunction(()=>/Augenprüfung abgeschlossen|nicht verfügbar/.test(document.querySelector('#workflowStatus').innerText),null,{timeout:180000});
     result.eyes=await p.innerText('#workflowStatus');
@@ -111,6 +124,46 @@ async function run(){
    for(let i=0;i<3;i++)names.push(await markOmitted(p,i));
    assert.equal(new Set(names).size,3);
    assert.deepEqual((await slots(p)).map(t=>t[0]).sort(),names.sort(),'Three mandatory photos must override a limit of two');
+   const stats=await p.evaluate(()=>{
+    const image=cleanPreview.image,{width,height}=image,regions=image.protectionReport.regions;
+    const coverage=regions.reduce((sum,r)=>sum+r.w*r.h,0)/(width*height);
+    const pixels=image.getContext('2d').getImageData(0,0,width,height).data;
+    // Measure the actual outer strips vs the adjacent protected photo,
+    // excluding the seams where the photos intentionally blend together.
+    const strips=[];
+    for(const r of regions){
+     for(const top of [true,false]){
+      const gap=top?r.y:height-r.y-r.h;
+      if(gap<10||gap>height*.2)continue;
+      function detail(row){
+       let sum=0;
+       for(let x=Math.round(r.x+r.w*.1);x<r.x+r.w*.9;x++){
+        const i=(width*row+x)*4;
+        for(let c=0;c<3;c++)sum+=Math.abs(pixels[i+c]-pixels[i+c-4]);
+       }
+       return sum;
+      }
+      const row=d=>top?Math.floor(d):height-1-Math.floor(d);
+      strips.push({photo:r.photo,top,gap,outer:detail(row(gap*.4)),inner:detail(row(gap+2))});
+     }
+    }
+    return {coverage,strips};
+   });
+   console.log('Protected portraits',JSON.stringify(stats));
+   assert.ok(stats.coverage>.69,'Too little real photo area in the three-portrait collage');
+   assert.ok(stats.strips.length>=2);
+   for(const strip of stats.strips)assert.ok(strip.outer>=strip.inner*.32,'Outer edge lost texture on '+strip.photo);
+   const ratio=await p.evaluate(()=>fillingRecommendations(app.layout,1280,853,readSettings())?.tips.find(t=>t.changes?.ratio)?.value);
+   assert.equal(ratio,'16:9','Offer a better fit for these three complete photos');
+   await p.locator('[data-settings-group="size"] summary').click();
+   await p.selectOption('#ratio',ratio);await ready(p);
+   const coverage=await p.evaluate(()=>{
+    const c=cleanPreview.image;
+    return c.protectionReport.regions.reduce((a,r)=>a+r.w*r.h,0)/(c.width*c.height);
+   });
+   assert.ok(coverage>stats.coverage+.04);
+   await snapshot(p,'extended-'+version+'-wide');
+   await p.selectOption('#ratio','3:2');await ready(p);
   });
   await scenario('separate',files.slice(10,30),20,async p=>{
    await p.click('#separatePhotos');
@@ -172,7 +225,7 @@ async function run(){
  }finally{
   await browser.close();
   const json=JSON.stringify(report,null,2)+'\n';
-  const file=process.argv.includes('--ai')?'ai-stock-report':'extended-stock-report';
+  const file=process.argv.includes('--ai')?'ai-stock-report':process.argv.includes('--portraits')?'portrait-report':'extended-stock-report';
   for(const suffix of ['','-'+version])await fs.writeFile(artifact(file+suffix+'.json'),json);
  }
 }

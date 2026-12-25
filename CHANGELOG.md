@@ -1,5 +1,16 @@
 # Änderungen / Changelog
 
+## 2.17.2
+### Deutsch
+- Geschützte Dreiercollagen nutzen die Seitenverhältnisse der Fotos für eine passendere Aufteilung.
+- An den Außenrändern werden Konturen aus mehreren Pixelreihen fortgesetzt. Bei vollständig geschützten Bildern liegt die Überblendung zwischen den tatsächlichen Fotorändern.
+- Bei drei großflächig geschützten Bildern vergleichen die Füllhinweise mehrere Ausgabeformate und schlagen das passendste zur Vorschau vor.
+
+### English
+- Three-photo collages with large protected areas now use the original aspect ratios to find a better fit.
+- Outer edges continue contours sampled from multiple rows of pixels. Fully protected photos blend across the gap between their actual edges.
+- For three photos with large protected areas, fill recommendations compare multiple aspect ratios and suggest the best fit for preview.
+
 ## 2.17.1
 ### Deutsch
 - Nach „Nur Fotos tauschen“ berücksichtigt die Collage neue P1-Markierungen auch bei erreichtem Bildlimit. Die übrigen Fotos behalten nach Möglichkeit ihre Plätze.
