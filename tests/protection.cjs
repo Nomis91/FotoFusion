@@ -213,6 +213,55 @@ const largeMark={x:0,y:0,w:1,h:1,kind:'manual',priority:1};
 const guardedTiles=[{...solidPhoto('#f00'),regionsManual:[largeMark]},{...solidPhoto('#00f'),regionsManual:[largeMark]}]
  .map((p,i)=>({p,x:i*.5,y:0,w:.5,h:1}));
 const maxBlend={blend:55,blendShape:'organic',protection:'strict',protectMargin:0};
+// A protected outside tile should touch the paper, not float on a blurred
+// strip. Internal seams must retain a real transition and room for P1.
+for(const shape of ['organic','straight']){
+ for(const blend of [0,24,55]){
+  const options={...maxBlend,blend,blendShape:shape,protectMargin:12};
+  const tiles=['#ff0000','#00ff00','#0000ff','#ffff00'].map((color,i)=>({
+   p:{...solidPhoto(color),regionsManual:[largeMark]},x:i%2/2,y:Math.floor(i/2)/2,w:.5,h:.5
+  }));
+  const result=await compose(tiles,400,300,options,()=>{},()=>true);
+  const regions=result.protectionReport.regions;
+  for(const [i,r] of regions.entries()){
+   const x=i%2?r.x+r.w-400:r.x,y=i>1?r.y+r.h-300:r.y;
+   if(Math.abs(x)>.01||Math.abs(y)>.01)throw Error('Outer corner inset '+[i,x,y,blend,shape]);
+   if(Math.abs(r.w-r.h)>.01||result.protectionReport.clipped)throw Error('Outer alignment changed the source aspect or cut P1');
+  }
+  if(regions[0].x+regions[0].w>=200||regions[0].y+regions[0].h>=150)throw Error('Lost internal guard');
+  const row=result.getContext('2d').getImageData(0,0,400,1).data;
+  if(row[0]!==255||row[1]!==0||row.at(-3)!==255)throw Error('Outer corners faded');
+  if(blend&&!row.some((v,i)=>i%4===0&&v>10&&v<245))throw Error('Internal seam ended abruptly at the canvas');
+ }
+}
+// Real source detail has to survive at the very last pixel, including a
+// narrow edge the organic transition would round off on an interior tile.
+const rim=createCanvas(120,120),rc=rim.getContext('2d');
+rc.fillStyle='#ff0000';rc.fillRect(0,0,120,120);
+rc.fillStyle='#00ff00';rc.fillRect(0,0,5,120);rc.fillRect(0,0,120,5);
+const cornerSource={...solidPhoto('#f00'),w:120,h:120,file:rim.toBuffer('image/png'),
+ regionsAuto:[{x:0,y:0,w:1,h:1,kind:'person',priority:2}]};
+const framed=await compose([cornerSource,solidPhoto('#00f'),solidPhoto('#00f'),solidPhoto('#00f')].map((p,i)=>({
+ p,x:i%2/2,y:Math.floor(i/2)/2,w:.5,h:.5
+})),240,240,{...maxBlend,protectMargin:8},()=>{},()=>true);
+for(const [x,y] of [[0,0],[0,40],[40,0],[10,10]]){
+ const pixel=framed.getContext('2d').getImageData(x,y,1,1).data;
+ if(pixel[x&&y?0:1]<248)throw Error('Original border detail lost at '+[x,y]+': '+pixel);
+}
+console.log('PASS hard outer edges, soft internal seams and protected corners');
+// An optional detector halo must not leave the top and bottom of a
+// full-height portrait covered in synthesized hair and clothing.
+for(const vertical of [true,false]){
+ const tile=vertical?{x:0,y:0,w:.52,h:1}:{x:0,y:0,w:1,h:.52};
+ const bounds=tileBounds(tile,vertical?1200:800,vertical?800:1200,24);
+ const face={x:.25,y:.25,w:.5,h:.5,kind:'face',priority:1};
+ const photo={...solidPhoto('#fff'),w:vertical?800:683,h:vertical?683:800,regionsAuto:[face]};
+ const plan=planPlacement(photo,bounds,{...maxBlend,analysisMode:'ai',subjectPad:15,protectMargin:8});
+ if(plan.dx>.01||plan.dy>.01||plan.dx+plan.w<tile.w*bounds.frameW-.01||plan.dy+plan.h<tile.h*bounds.frameH-.01)
+  throw Error('Detector padding exposed an outer border');
+ const r=plan.projected[0];
+ if(plan.clipped||r.w<plan.w*face.w-.01||r.h<plan.h*face.h-.01)throw Error('Face lost to edge fitting');
+}
 const triangle=[{x:0,y:0},{x:1,y:.5},{x:0,y:1}];
 for(const shape of ['circle','oval','freehand']){
  const raw={...largeMark,shape,...(shape==='freehand'?{points:triangle}:{}),h:shape==='oval'?.62:1};

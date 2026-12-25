@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.17.3
+### Deutsch
+- Randfotos schließen direkt mit der Außenkante ab. Nur zwischen benachbarten Fotos bleiben weiche Übergänge und ein Sicherheitsabstand.
+- Bei knappem Platz haben geschützte Motive und manuell gewählte Ausschnitte weiterhin Vorrang.
+
+### English
+- Edge photos sit flush against the canvas. Feathering and transition margins apply only between neighboring photos.
+- Protected subjects and manual crops still take priority when space is limited.
+
 ## 2.17.2
 ### Deutsch
 - Geschützte Dreiercollagen nutzen die Seitenverhältnisse der Fotos für eine passendere Aufteilung.

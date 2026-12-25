@@ -90,10 +90,34 @@ async function run(){
      for(const i of [53,54,55])await p.check('.photo input[aria-label$="stock-0'+i+'.jpg"]');
      await p.uncheck('#aiPeople');await p.uncheck('#aiObjects');await p.uncheck('#aiAnimals');
      await ready(p);
+     // Replay the saved three-portrait layout. A different automatic
+     // arrangement could hide the full-height left portrait regression.
+     await p.evaluate(()=>{
+      const photo=name=>app.photos.find(p=>p.name===name);
+      const w=.5209333333333334,h=.4160868355134985;
+      retainArrangement([
+       {p:photo('stock-054.jpg'),x:0,y:0,w,h:1},
+       {p:photo('stock-053.jpg'),x:w,y:0,w:1-w,h},
+       {p:photo('stock-055.jpg'),x:w,y:h,w:1-w,h:1-h}
+      ]);
+      queuePreview();
+     });
+     await ready(p);
      const faces=await p.evaluate(()=>cleanPreview.image.protectionReport.regions.filter(r=>r.kind==='face').map(r=>r.photo));
      assert.equal(new Set(faces).size,3);
      assert.equal(await p.evaluate(()=>cleanPreview.image.protectionReport.clipped),0);
      await snapshot(p,'extended-'+version+'-faces');
+     const exposed=await p.evaluate(()=>{
+      const {width:w,height:h}=cleanPreview.image,s=readSettings();
+      const reference=sharedBlendEdge(app.layout,w,h,24);
+      return app.layout.map(t=>{
+       const b=tileBounds(t,w,h,24,reference,reference),plan=planPlacement(t.p,b,s);
+       return {name:t.p.name,gap:Math.max(0,b.x0===0?plan.dx:0,b.y0===0?plan.dy:0,
+        b.x1===w?w-b.x-plan.dx-plan.w:0,b.y1===h?h-b.y-plan.dy-plan.h:0)};
+      });
+     });
+     console.log('Face portrait edge gaps',exposed);
+     assert.ok(exposed.every(t=>t.gap<.01),'AI portrait has an uncovered outer edge');
      await p.check('#aiPeople');await p.check('#aiObjects');await p.check('#aiAnimals');
      await p.click('#selectAll');await ready(p);
     }
@@ -127,32 +151,21 @@ async function run(){
    const stats=await p.evaluate(()=>{
     const image=cleanPreview.image,{width,height}=image,regions=image.protectionReport.regions;
     const coverage=regions.reduce((sum,r)=>sum+r.w*r.h,0)/(width*height);
-    const pixels=image.getContext('2d').getImageData(0,0,width,height).data;
-    // Measure the actual outer strips vs the adjacent protected photo,
-    // excluding the seams where the photos intentionally blend together.
-    const strips=[];
-    for(const r of regions){
-     for(const top of [true,false]){
-      const gap=top?r.y:height-r.y-r.h;
-      if(gap<10||gap>height*.2)continue;
-      function detail(row){
-       let sum=0;
-       for(let x=Math.round(r.x+r.w*.1);x<r.x+r.w*.9;x++){
-        const i=(width*row+x)*4;
-        for(let c=0;c<3;c++)sum+=Math.abs(pixels[i+c]-pixels[i+c-4]);
-       }
-       return sum;
-      }
-      const row=d=>top?Math.floor(d):height-1-Math.floor(d);
-      strips.push({photo:r.photo,top,gap,outer:detail(row(gap*.4)),inner:detail(row(gap+2))});
-     }
-    }
-    return {coverage,strips};
+    const corners=regions.flatMap(r=>{
+     const tile=app.layout.find(t=>t.p.name===r.photo);
+     if(!tile||tile.w===1||tile.h===1)return [];
+     const gaps=[];
+     if(tile.x===0)gaps.push(r.x);
+     if(tile.y===0)gaps.push(r.y);
+     if(tile.x+tile.w>1-1e-8)gaps.push(width-r.x-r.w);
+     if(tile.y+tile.h>1-1e-8)gaps.push(height-r.y-r.h);
+     return gaps;
+    });
+    return {coverage,corners};
    });
    console.log('Protected portraits',JSON.stringify(stats));
    assert.ok(stats.coverage>.69,'Too little real photo area in the three-portrait collage');
-   assert.ok(stats.strips.length>=2);
-   for(const strip of stats.strips)assert.ok(strip.outer>=strip.inner*.32,'Outer edge lost texture on '+strip.photo);
+   assert.ok(stats.corners.length>=4&&stats.corners.every(gap=>Math.abs(gap)<.01),'Real photo must touch both exposed sides of each corner');
    const ratio=await p.evaluate(()=>fillingRecommendations(app.layout,1280,853,readSettings())?.tips.find(t=>t.changes?.ratio)?.value);
    assert.equal(ratio,'16:9','Offer a better fit for these three complete photos');
    await p.locator('[data-settings-group="size"] summary').click();
