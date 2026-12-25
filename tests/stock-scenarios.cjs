@@ -523,7 +523,7 @@ const cases={favorite,protection,transitions,panels,export:exportProject};
 
 async function run(){
  const photos=await preparePhotos();
- const browser=await chromium.launch({channel:'chrome',headless:true});
+ const browser=await chromium.launch({channel:process.env.MOSAUMIO_BROWSER||'chrome',headless:true});
  const report=[];
  try{
   for(const n of sizes)for(const [id,title] of variants){
@@ -559,4 +559,5 @@ async function run(){
  assert.ok(report.every(s=>s.status==='pass'),report.filter(s=>s.status==='fail').length+' of 20 scenarios failed');
 }
 
+module.exports={preparePhotos,fetchStock};
 if(require.main===module)run().catch(error=>{console.error(error);process.exitCode=1});

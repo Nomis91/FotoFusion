@@ -1,5 +1,16 @@
 # Änderungen / Changelog
 
+## 2.17.1
+### Deutsch
+- Nach „Nur Fotos tauschen“ berücksichtigt die Collage neue P1-Markierungen auch bei erreichtem Bildlimit. Die übrigen Fotos behalten nach Möglichkeit ihre Plätze.
+- Änderungen in der Motivauswahl lassen sich rückgängig machen und wiederholen.
+- 50 zusätzliche Testfotos, darunter 40 mit Personen, erweitern die Browserprüfungen auf Projekte mit bis zu 100 Fotos.
+
+### English
+- After swapping photos, new P1 selections now appear even when the photo limit has been reached. Other photos keep their positions where possible.
+- Changes in the subject editor now support undo and redo.
+- 50 additional test photos, including 40 featuring people, extend browser checks to projects with up to 100 photos.
+
 ## 2.17.0
 ### Deutsch
 - „Fotos trennen“ findet auf Wunsch ähnliche Serienbilder. Prüfe die vorgeschlagenen Gruppen und übernimm sie für die nächste Anordnung.
