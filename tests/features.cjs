@@ -1,0 +1,144 @@
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const {createCanvas}=require('@napi-rs/canvas');
+const {chromium}=require('playwright');
+const {appFile}=require('./support/paths.cjs');
+
+// Two burst frames with a small exposure/position change, three unrelated
+// subjects and one low-detail frame. No private files or network required.
+function fixture(i){
+ const c=createCanvas(400,300),ctx=c.getContext('2d');
+ ctx.fillStyle=['#283a55','#2b3d58','#a24628','#6fa133','#793a93','#aaa'][i];
+ ctx.fillRect(0,0,400,300);
+ if(i!==5){
+  ctx.fillStyle='#feeaaf';
+  for(let k=0;k<8;k++)ctx.fillRect((k*47+(i<2?i*3:i*54))%390,20+(k*(i<2?27:i*13))%220,25,60);
+ }
+ return {name:'frame-'+i+'.png',mimeType:'image/png',buffer:c.toBuffer('image/png')};
+}
+const files=Array.from({length:6},(_,i)=>fixture(i));
+const ready=p=>p.waitForFunction(()=>app.layout?.length===6&&cleanPreview?.job===app.job);
+const layout=p=>p.evaluate(()=>app.layout.map(t=>[t.p.id,t.x,t.y,t.w,t.h]));
+const cases={
+ async similarity(p){
+  await p.click('#separatePhotos');
+  await p.click('#suggestGroups');
+  assert.deepEqual(await p.evaluate(()=>groupDraft.map(g=>[...g].map(id=>app.photos.find(x=>x.id===id).name).sort())),[['frame-0.png','frame-1.png']]);
+  await p.click('#suggestGroups');
+  assert.equal(await p.locator('#separationGroups button').count(),1);
+  await p.click('#applySeparation');await ready(p);
+  for(let i=0;i<3;i++){
+   await p.click('#shuffle');await ready(p);
+   assert.equal(await p.evaluate(()=>app.separations.length===1&&!violatesSeparation(app.layout)),true);
+  }
+  assert.equal(await p.evaluate(()=>{
+   const first=app.layout.find(t=>t.p===app.photos[0]),second=app.layout.find(t=>t.p===app.photos[1]);
+   const adjacent=app.layout.find(t=>t!==first&&sharedEdge(first,t));
+   return !!swapCandidate(second,adjacent).error;
+  }),true);
+ },
+ async swap(p){
+  const before=await layout(p),b=await p.locator('#canvas').boundingBox();
+  const point=([,x,y,w,h])=>[b.x+(x+w/2)*b.width,b.y+(y+h/2)*b.height];
+  await p.mouse.move(...point(before[0]));await p.mouse.down();
+  await p.mouse.move(...point(before[1]),{steps:8});await p.mouse.up();await ready(p);
+  const expected=before.map(t=>t.slice());
+  [expected[0][0],expected[1][0]]=[expected[1][0],expected[0][0]];
+  assert.deepEqual(await layout(p),expected);
+  await p.click('#undoEdit');await ready(p);assert.deepEqual(await layout(p),before);
+  await p.click('#redoEdit');await ready(p);assert.deepEqual(await layout(p),expected);
+  await p.click('#pinPreview');await p.mouse.click(...point(before[0]));
+  await p.click('#pinPreview');
+  await p.mouse.move(...point(before[0]));await p.mouse.down();await p.mouse.move(...point(before[2]),{steps:6});await p.mouse.up();
+  assert.deepEqual(await layout(p),expected);
+  assert.ok(await p.locator('#zoomDialog').isHidden());
+ },
+ async quality(p){
+  await p.click('#reviewSubjects');
+  assert.match(await p.locator('#workflowGrid').innerText(),/frame-5\.png[^\n]*(unscharf|Schärfe|weich)/i);
+  const results=await p.evaluate(()=>{
+   const blink=(a,b)=>[{categoryName:'eyeBlinkLeft',score:a},{categoryName:'eyeBlinkRight',score:b}];
+   return [hasClosedEyes(blink(.94,.88)),hasClosedEyes(blink(.02,.91)),hasClosedEyes([]),
+    photoWarnings(app.photos[0],{clipped:1}).includes('crop'),photoWarnings(app.photos[0],{clipped:0}).includes('blur')];
+  });
+  assert.deepEqual(results,[true,false,false,true,false]);
+  await p.context().setOffline(true);
+  await p.waitForFunction(()=>!navigator.onLine);
+  await p.click('#checkEyes');
+  assert.match(await p.locator('#workflowStatus').innerText(),/fehlgeschlagen/i);
+  assert.ok(await p.isEnabled('#checkEyes'));
+  await p.context().setOffline(false);
+  await p.evaluate(()=>{window.mockCalls=0;loadEyeDetector=async()=>({detect:()=>({faceBlendshapes:[{categories:['eyeBlinkLeft','eyeBlinkRight'].map(categoryName=>({categoryName,score:++window.mockCalls<=2?.95:.01}))}]})})});
+  await p.click('#checkEyes');
+  await p.waitForFunction(()=>window.mockCalls>=12);
+  await p.locator('#workflowGrid').getByText(/Augen.*geschlossen|geschlossene Augen/i).first().waitFor();
+  assert.equal(await p.locator('#workflowGrid').getByText(/Augen.*geschlossen|geschlossene Augen/i).count(),1);
+  assert.match(await p.locator('#workflowStatus').innerText(),/Gesichter.*6.*Auffällige Fotos.*1/);
+ },
+ async recovery(p){
+  assert.equal(await p.isChecked('#autoSave'),false);
+  await p.check('#autoSave');
+  await p.locator('.photo').nth(1).locator('button[aria-label^="Hauptmotiv"]').click();
+  await p.evaluate(()=>{app.separations=[[app.photos[0].id,app.photos[2].id]];queuePreview()});
+  await ready(p);await p.waitForFunction(()=>document.getElementById('backupStatus').dataset.state==='saved');
+  await p.evaluate(()=>{app.photos[0].regionsManual=[{kind:'manual',x:.3,y:.1,w:.1,h:.2,priority:7}];queuePreview()});
+  await p.waitForFunction(()=>document.getElementById('backupStatus').dataset.state==='saved');
+  await p.reload();
+  await p.locator('#restoreBackup').click();
+  await ready(p);
+  assert.deepEqual(await p.evaluate(()=>[app.photos.find(p=>p.id===app.main)?.name,app.separations.length,app.photos.every(p=>p.file.size>0)]),['frame-1.png',1,true]);
+  assert.equal(await p.evaluate(()=>app.photos[0].regionsManual[0]?.priority),7);
+  const second=await p.context().newPage();
+  await second.goto(pathToFileURL(appFile).href);
+  await second.click('#restoreBackup');await ready(second);
+  await p.click('#shuffle');await ready(p);
+  await p.waitForFunction(()=>document.getElementById('backupStatus').dataset.state==='saved');
+  await second.click('#shuffle');
+  await second.waitForFunction(()=>document.getElementById('backupStatus').dataset.state==='error');
+  await second.close();
+  p.once('dialog',d=>d.accept());await p.uncheck('#autoSave');
+  await p.waitForFunction(()=>document.getElementById('backupStatus').dataset.state==='off');
+  await p.reload();await p.waitForFunction(()=>document.getElementById('backupStatus').dataset.state==='off');
+  assert.ok(await p.locator('#restoreBackup').isHidden());
+ },
+ async print(p){
+  await p.locator('[data-settings-group="size"]').evaluate(el=>el.open=true);
+  await p.click('#printAssistant');
+  await p.selectOption('#paper','A4');await p.selectOption('#printOrientation','portrait');
+  await p.fill('#printDpi','300');await p.fill('#bleed','3');
+  await p.click('#applyPrint');await ready(p);
+  assert.deepEqual(await p.evaluate(()=>targetSize(readSettings())),{w:2551,h:3579});
+  await p.selectOption('#language','en');
+  await p.click('#printAssistant');
+  assert.equal(await p.locator('#printTitle').innerText(),'Print assistant');
+  assert.match(await p.locator('#printResult').innerText(),/Outer dimensions/);
+  await p.click('#closePrint');
+  await p.click('#printAssistant');await p.selectOption('#paper','A2');
+  await p.selectOption('#printOrientation','landscape');await p.fill('#printDpi','600');
+  assert.match(await p.locator('#printResult').innerText(),/8000/);
+  await p.fill('#bleed','-1');assert.ok(await p.isDisabled('#applyPrint'));
+  await p.fill('#bleed','0');await p.click('#applyPrint');await ready(p);
+  assert.deepEqual(await p.evaluate(()=>targetSize(readSettings())),{w:8000,h:5657});
+  await p.click('#undoEdit');await ready(p);
+  assert.deepEqual(await p.evaluate(()=>targetSize(readSettings())),{w:2551,h:3579});
+ }
+};
+(async()=>{
+ const browser=await chromium.launch({channel:process.env.MOSAUMIO_BROWSER||'chrome',headless:true});
+ try{
+  for(const [name,test] of Object.entries(cases)){
+   const context=await browser.newContext({viewport:{width:1440,height:950}});
+   const p=await context.newPage();
+   const errors=[];p.on('pageerror',err=>errors.push(err.message));
+   p.setDefaultTimeout(15000);
+   try{
+    await context.route('https://**',route=>route.abort());
+    await p.goto(pathToFileURL(appFile).href);
+    await p.locator('#closeReleaseNotes').click();
+    await p.locator('#files').setInputFiles(files);await ready(p);
+    await test(p);assert.deepEqual(errors,[]);console.log('PASS',name);
+   }catch(e){console.error('FAIL',name,e.message.slice(0,350),errors);process.exitCode=1}
+   finally{await p.context().close()}
+  }
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

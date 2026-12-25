@@ -1,11 +1,12 @@
 {
   "name": "mosaumio",
-  "version": "2.16.0",
+  "version": "2.17.0",
   "private": true,
   "description": "Portable Fotocollagen mit Motivschutz / Portable photo collages with subject protection",
   "scripts": {
     "test": "node tests/fixtures.cjs && node tests/protection.cjs && node tests/pack.cjs",
-    "test:stock": "node tests/stock-scenarios.cjs"
+    "test:features": "node tests/features.cjs",
+    "test:stock": "node tests/features.cjs && node tests/stock-scenarios.cjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",

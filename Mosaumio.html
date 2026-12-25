@@ -163,8 +163,17 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 #previewPins{position:absolute;pointer-events:none;inset:0;overflow:hidden}
 .photo-locator{position:absolute;pointer-events:none;border:2px solid #fff;box-shadow:inset 0 0 0 2px #007a60,0 0 0 2px #007a60,0 0 0 9999px #0a111870;border-radius:4px}
 .photo:focus-within,.photo:hover{border-color:#75e5c4}
+.backup-control{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin:6px 0}
+#backupStatus[data-state="saved"]{color:#86e7bd}
+#backupStatus[data-state="error"]{color:#ffb48c}
+#recoveryNotice:not([hidden]){display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#153032;border-bottom:1px solid #406764;padding:9px 12px;max-height:23%;overflow:auto}
+#recoveryInfo{flex:1;min-width:120px;font-size:13px}
 .preview-pin{position:absolute;border:1px dashed #ffdc8c;padding:3px;color:#ffe4a0;line-height:1;text-shadow:0 1px 3px #000;background:transparent}
 .stage.pin-mode canvas{touch-action:none}
+#canvas{touch-action:none}
+.swap-target{position:absolute;border:3px solid #78f5bd;box-shadow:inset 0 0 0 1px #092a20;background:#78f5bd25;pointer-events:none}
+.swap-target.source{border:2px dashed white;background:#08121b55}
+.swap-target.blocked{border-color:#ff867c;background:#ff867c22}
 .preview-pin-label{position:absolute;top:3px;left:4px;pointer-events:none}
 .preview-pin-handle{position:absolute;pointer-events:auto;touch-action:none;min-width:0;width:24px;height:24px;padding:0;line-height:1;border:1px solid #ffdc8c;border-radius:4px;color:#ffdc8c;background:#15202a}
 .preview-pin-handle:hover,.preview-pin-handle:focus-visible{background:#374a5a}
@@ -196,6 +205,13 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .preview-fill{position:absolute;background:repeating-linear-gradient(135deg,#feca6f66 0 3px,#feca6f22 3px 6px)}
 .workflow-dialog{width:min(920px,100%);color:var(--text)}
 .workflow-dialog::backdrop{background:#000b}
+#printDialog{width:min(520px,96vw)}
+#printDialog .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#printDialog label{display:grid;gap:6px;color:var(--muted);font-size:13px;margin:6px 0}
+#printDialog :is(input,select){min-width:0;width:100%;border:1px solid var(--line);border-radius:7px;background:#14191f;padding:9px}
+#printResult{display:block;color:var(--accent);font-weight:650;margin-top:12px}
+#printStock{min-height:2.8em;margin:8px 0}
+#printDialog form{display:grid;gap:8px}
 .region-chip .area-priority{width:auto;padding:3px 5px;font-size:12px}
 #separationDialog[open]{display:flex;flex-direction:column;gap:12px;max-height:92dvh}
 #separationDialog p{margin:0}
@@ -216,6 +232,9 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .workflow-card img{display:block;width:100%;height:clamp(90px,22vh,220px);object-fit:contain}
 .workflow-card.review-card{display:grid;grid-template-columns:64px 1fr;text-align:start}
 .workflow-card.review-card img{height:52px;object-fit:cover}
+#workflowDialog:has(#checkEyes) .workflow-grid{max-height:48dvh;overflow:auto;align-content:start}
+.review-card span{overflow-wrap:anywhere}
+.review-card.warning{border-color:#e5b467}
 .workflow-format{display:flex;align-items:center;gap:4px}
 .fill-advice li button{margin:4px 0 4px 7px}
 .prio-mode .shape-picker{display:flex;align-items:center;gap:6px;font-size:12px}
@@ -245,7 +264,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
     <button class="primary small" id="viewUpdate" aria-haspopup="dialog">Update ansehen</button>
     <button class="small" id="dismissUpdate">Später</button>
   </div>
-  <div class="brand"><a class="brand-link" href="https://github.com/Nomis91/FotoFusion" target="_blank" rel="noopener noreferrer" aria-label="Mosaumio auf GitHub öffnen" title="Mosaumio auf GitHub öffnen"><img class="brandmark" alt="" width="36" height="36" src="data:image/png;base64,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"></a>Mosaumio <span class="version">2.16.0</span></div><div class="spacer"></div>
+  <div class="brand"><a class="brand-link" href="https://github.com/Nomis91/FotoFusion" target="_blank" rel="noopener noreferrer" aria-label="Mosaumio auf GitHub öffnen" title="Mosaumio auf GitHub öffnen"><img class="brandmark" alt="" width="36" height="36" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAABgDSURBVHic7X1NqK3pldbzrH1uJVY0TVBxIHGk4khEBGfiROcdSKf9IYKdSjuIAwXpbpwUiGD7E21tbTpVSSoqHasqRoUQERUVkU60O5CgYmscaKJBsNKVpO45Z+/9vetxsH7ed984aPc+915a9ju499x9vv39rN9nPWu93wWu67qu67qu67qu67qu61e2+Lxv4Lqu67qu67qu67qu67qu67qu61fzevZFlcQf+dbP/ZYX3vuuf2g3L/zWR7wZAxiCdgB3JskhkeI23G92JggQBNAoiZB2IAFocwAkdxiOm91ucwHmzg3a7XY3Q9oE7ugaIMx2vJEwKGlzaPh2+MZ4e/vhV37zh/4LSD1rcTx9BUj82OELb91vhx8ABYgwAhJBzOclQBGSBJCIXwkkQfQ/41gCEAE6CcIFoY7LA6X4bt4EBar+SQgSAcbxBgIkBhyv/bEvyN/7ns3f/xtexMsv+9MWz1NTgCS+dPe5bQcDaIAEweOpIQChAAdlAEPwAmUQBIKKo0TRRIiS5g0TeY4S+nI8KNCZl4GEPp8AGEQScFGWpyEA0rBJ+vSHvwA3Akb4+M6vwZtvHp6WnJ6KAj7y+PVh3AFkineQAFwhjWnBgisEAwCkU07tuIuQUwJNaxYUYjRCEiQTWWoAgDTyDllAexRNlCh4qD7uQYSI9Eik6gXgU3/inwHHY9yb0/XGK4+ehqweXAEv3b65GYwOwTJaAIQrxIcUKoD0ivhMJUgJpMW3CNDFEGb8TrSQKQY7VNGEEN0S1QSRmFE9FB7fzaAEprLi+L5bGrABn/joFwHuAA1RhL/+yu6h5WUPebKPPv7cBpGC0xRPF4Kv0KEWegjBInaTLQzWDwDkoZiQXUpSglEATAJkAKhBhgmDyPOReZU0M2Kxt/jbxXBHTuELgEMYOwdvHsV1aYSR9qGPjIeUFx5SAS89/twoZ6ciXJT0pLT8TJWEEwBMTlNJSfG5AMgJOEkPcQgQKSUe8swXJjAU3PJDYKhIwoCHRFWqn3pghkDV+StsQZnUTb/j970fqnMAgBn5wy89qBIeRAE/8viNYQStgAaRMbuElkYWPxAwZeZMRZWHUGF/gtwBifKIyq6B0KNICVTlhgwpUjpXnTU8zfNCpvge5lVBzZBV9wExhCLx9/7R3573VDmFIEn7Qy9tDyE3PIQCfvT+88dOgpnIyuoIj2gA0acdNqIsq5OccDEzYaffUAxLmJDCOh2VXJWCDxBlEFkxKxO+hU3HOThhauUmEa3EDkeIvGOZmMglhCIPfPnlm0tlh4dQwBhuJSwtcRpTMJI7lA8lEHIPrFEZksLIb8sBuGZNFKASO3lHaTKQC3zKGoCGIKdS+ap4zlA9VaFeDgyMOMJb1BkuK47GuS3DJ0TI1e5tv/TN/aWyw6UKeOnx5447ilaYIu+a7exiIZ4SiBS1jdpLSmDo0BFx2NNu56eEaABZyk6Ho8LTIow4hIHKDUA7ZF5b6QGWd2ignGIWdAAGKMEkQb/+t/1AlS2LYQngjvj9l3vBRQogYVqAXv3s8swATwDd4BGITMLqJ7M29w4HVSeXII0dvCJ02cl1I3qHBXvl/w5pBNzZIYgnN9WhyYwUTeUJwA5/4CO/J5UX9Udg60RZv+lyLzhbgy89fvPb5fswQj4SFHpTCWJVvClMMtJipFBSXfpMhXSi9OAmmMBoaMLTQvLqInv5TRRnUXBVqYy4Xtbe0yri+Ew1URQyaxYxEv+vfRfqDGSGqFQab3YXk0fnewDxXjJcH+79pGBWOxUAXHAq0JDW6jY+7EIoU4LIrpRHAkmP2L6kz0y+WekSIusIOiUFwKEkV2i6yovV+ts+2CAqczt8DGxDODweoHt83Supx88QgA98+AefiwJ2adWCV5HZ9RI5C9LE75ldC/WgfCDjbkR7hwM+4O6IGmzJAClwL46hyzpTSi8+SxsIO2C4CAirzKos+kCQBioKNsvjKGEbjiFiuPDVL/4SYJndGImYBZsl2KNHbz4XBXgjsyrnQy6WH1RcTgtFUaBhpYGJkByPa7HKrCEMadFBP4cwNbkhAYpQ4fAGn5Vb4jhSlKrQUvsPNON43bcztZuGPdyxP274+j/+T5mPQoGhJxZhGPH3gnVWDvjRt9/8mUhsmlgwEtfCOoTEkoQT4UX1NFyNDzxQTbMG1qIyTniO5k7z4UmypKDANwGF4tyeREScw5NfxbyOIhsor4dEXUPANoTjceD+4MCLL0wWZPWwqk8uzALnecC7d3/EM/Sg8A7rYcvBMy1KQZwl5C7+bBZhRQA1ygdh6RlVm4JRZKXwzIQgrqMqjqQRx9PkMEWpkNG/8kr7x8q1xjWHgAFiAzAk7IdwtwnGqASqkqe1peRfl/GZZylgG/7uiBVt42zf5XTjooPKXkjRFVHYuICaRj8m0rqgttJoczgMXqzCUtUeEm3pNJxIplCUqt4gYNbl7+qw7sLYHMcB7LeBQ+SWqOUtoaljJvRFlc9UATSNMKYSbNEFaquKX/v0BFQCbAyTVmkoZcYHo4J9iXxp4STng6ZlABC7hIdmyatqRi3TTLjIsjDiVXiKERgubC4MB46b43DYcBzCl//Mv5zXy1w2qeuUxfPwAMoIiC6PNLDQwO3iBa5DWoUFo55RiKa4lwouVbypYtRyxUzZ0cpKuJX0WtZWtvBPzfzRiz2tlTbiiWRG9MTgEo6bY390PD4OPD44+IKxOnezs5EnqHM+jxzgUYaKNFjbfYGiDrZdhAUod1KiJY9DOOVhjewGrbPdOxBT2p+nGVfHK+GlA1UdFappiCq1vYa5aHbJUoxDoZwxBB/CYSslCN/6+f+FYltXhjVyQOadONezR0GAw6peKnRRCVfFPU+I1x7bf1QYKZbMEq5a9LFY9IQ6ENXJlJk1o1dQSWYZJcoql8DQd2mzMaOElRKGhMMowQ/cH4XHh8Fv/ZOvd2du1muNpxpJnOSdZ6eA6nRrEScKYMPVRnNCHkwLZcfTLpzDrechAoyTDwplZERPv5UEMzYZBEtgOiM1ppiSEhHgies3CUd3HF24PWy4Owy8sxf+41/5tw0g0Hg/n1z9R8phXBSDzgpB1l0nLmMk6oLFpnjjpqMsKqEFYVciInNuQqRVmzeKHu/Sq8SXFq9plaU8WsOtMM4OSdMjPBkiZVNhG8L+MHB3cNwfibuD8Nb9Bt1uHdupJfGXEtYxgAvJoLMU0CSxRGeykrTiQuGTmGi2sVQBEnO8pMRaFlp9lvIKmxbYGL7WdH6BknvdHKrjlsBg+eb0gP3YcH8cuDsCdwfH9/YHvHU/8M2/9KXmOdCIKwzM1fxHS56XpYDzQpCToiCLGYUceirAHby7peCtmhxYgETF1aWmyV4WMQ0ZlBP5ueJkEEyGmpRokMVVpYF3LQ0hftYTaOewDdwfIuZ/9+6It+83/ve/8CXJeHqznU9WvklLbnkOCjCZAYOkVWSl3KtB0GbRtO2SKVR1Q1p5xXnrFM0kN8QA+6JjJ8pnxUTAaCiKvrgdVU1XzmExECCP3w0Fzt9vG+4Ojruj4/Yw8M7B+d/+4r+D7Alz5tKPmPl8xQQXFwJnKSBwcWfC/LBCEWYW1nJ/bf5WXH2zptZTCidWpYClFhnEOL2GJkXzMWcs2me6Gd9ggIbhjuHCcTgOQ7g9DNzvhXf2jm/vhW/85JeTHJx5Q8nHzufD7BlrMSm/rBQ+TwGkpBFDfv2pugxjE/AoppIVPCNZLnG/quaqNq0YT8qMPaQ4p+Mo+qBs122E0GIMbDWxmjd2HI7hjuNw3B+E+6Pj9jhwe+/49t0B3/hrv0gsAWxmi0J6XXotGTf5q4VmP3edB0NjYDPv12T0Zgw9ckOwkVyAu6L/Ks2qNaoGZylCiaQoayXULytsGchm9Fj0tmWzc0mWAI6bcBiObRu4G8L9ISrc790PvDOE//FXf4EYaoRWrGz4nyADuHhzrQLfrGd55goQOV21DKUonBy6qsHbsKCsrpQgFthxxnxlbzHkZ2K3K6v2VVelWduGnmSCVVoIxDQU3M5hDGxbWPx+U8V6vH234Zsf/zI9i8Y6f1W2lUNY47wn6CuPtTKAOWTwTBXglHYoT3SayqKVLKfgie+DTcgGTbptTVEYY/STtlBb3bRBYfeEtAblxDNrrLD7NVGJDQWpdhgDx6MHvt8cj/eO7xwH/utP/nzTo6yEkuAhLm+LfauPYYUiLei6VPI8PKCa6ZDlbH0R/IIZMBRoyLOkqhgagSUwjmXLkNVcbwY1WvGBMnaqAs9zsqeqWgAYSR2NARzHwNGFbRNujwP3x4G9A195+d/ANTKEawKIqnIrJwHo3nbfS3N6E2lJPdh7KRV9tgJqIsE6bk+epzpGEU7jzo3zZsmd6vv1xTWcefmBYh6i4j1tF56V/VoXsPnG/YAOm3jYjvjnP/4vBN81/JIExnabJczk2OMkhuI5+g59DvX242LyV4sBkIyG/QXrvBAkbxxeLMR6ywHU5wYYpqtWj7esfIVAqv5izerbTtUHHiKOQ7Bh+Lk/9UVoPIK2ESF4JA40i6AmDxoCM8mc7DwqaNyQLeP4qqRlgg6cll9jAuWyRaJfss4MQcvoYD6Mu7o9XTOv8U+b8z45xGO9uYg5NTGDfjKiGA5sm+GzP/6voOMxrHYb0a/xY16nuNPKQaHoqfkp5ZOQ0XrPTB96S7Cstp2mnHU6S4T2nWlD566zFCCaakipJivJWYGKoQxmnZBQsXlpz40WnmGMueNlG4F2/u7LX8K43wObg4ctmv/bWCewekSQdV59vzEuW81i5KVzzWLtCeVrFin+mg2lmM7mPF8hp1LuhbvIzlRAzOUH7zk59vTPyVJ2DMjvYY6CULOBMpz47i8f8Pm/9RXg8QE6HsmDC7l/EtuWA73NyoDcIcd65oxvW2zcQ3glE51Z0wcTM2i5v2kc2dCf9AZmmG2F4/tD7zNTQHZBmgzLD7uaTDo4YGc+Ys21bdmUjxEKw//+5T3/0c98VXq8B48jLP3+KA0HR7TMYjCavRmAVZ5WtWp2wgtzAQdP/l1wuWsXLLG9c0Ak/2Jtp6Bn7phj85choTNRkKFn5mkLvYzEMMBsZ8RuseL5mTTzGMBrH/8F4P4o3B6Ao8P3e3AAGA6O0b0VVmVAA3fJ5yfVXWGEOdPZW51K2Lbg9pxssyU09caL3giTNHYquDxP9iT5rw5ll6zz2NDozTUV2Q9bo/RIY2msCrhMkeyIz/zs1+jvDPD2KN3tgf0GbAM8eqCb7gesZWkxSpNNndvJcgNsh5+ZUAPXVgz0ua+v75M4GQyTsksSZWA8YyOqBTqlr9tzmIwLmrFoHHUkaLOKR8kREM6+tRs+/dNfhW7vhdsjeLcBhyO0OTmGMKKircTXyc6KC1oaCeIJ1V3W3HDXU9g2LX3u5FELvvJ3wcpMY/kINRFRz9xamLy0PwcP6C2e1T70GQo8Q7JXGZm43vEIr/3UL4K3B+D+ANwN4nAQh8BtSGPMSizZIJZ1da9noqAJNr1aBLn7piYXCrt36Y5Ww4kbJKxsGDt3ycjVf4MTBVXoBabnPFMFBMsTu6xLQB0WWmYmz9A9RHzmr38FeGcP7Q/A/QYcB3Qc0OagHBiTWOduB9ictI5VoWVyMmh4m+FPM0yoJom45ATyxIjr/GwlaDLl+aRz2JVzTCXvJ75zWVv4XCaJJYTJkNdU5/JvGjYSf/tv/nvgnXvw/gDuB7DfwuqPIwS/BZimGW23i5dJ5HyoZshdphTqLkrZvfM4nO6EMZqJtr8y4+VyHp1G0CeLrLW5VLB3NrvPXueFIECWXL9Zbc6bM50zRhN/56e/Bn33HtwP6v4ohvChTRGn18ImZiPq+We+W0Lck/Y2CTa0Emp8c3YL584WrxnRrgcmipqAokKO9fOQajpiGp7Ai+z/bA+YdFWNhdSmungqE2h47W98DfrOHbjfgP0RPAxgc+g4AB9g7DfNhGsnbxWYiVNttRPd1MUd/S1fYWnCSJthhyuZ1jklSkk+AWRmY2fU6F5PRMQBeT+8uBA+cyxFI2b+mVPOxbZ4NGFE4O239tDdHjxs0P0R2B+l4zG4Y9RWl8jY1d8huSS1Kcw1zK0YH0ugKe/zVGok5PkuiImB1DszIcDpvTGj5lJz5LhyXbYeZyGHNVlfIHycq4CbmxceR5nuJxFB3HUR//lPfQ26PUa8Px7gxy028o7YhjRHxI20dV9Nne1073GhoEqudWCHlJULamYziLRTz8nORM1WOqZSmj8q8i2ez+XNgPY1Ms7pwsGg8/YH3B4+VgRns4YLvPvC578O7QdxfwD2R+iQFMPmC6EmcLfrAqsKprb6QiZ1US44vn5Ts8ucCTRfkDBj+jqMlLkmLrHG/iVRp2fY7MmHZ9hS7LAkJ5yOXv+/r7MU8Mn3ffCzquG3xs1WbAr+539+C7wfwGFEbB4O5ua2YkZrpiieXjCz1IN3fO2KGrkHpHA5pzcU+pp7FOqUWlpalUOWLUWN4uYUnpYZIIdP5WQhWAqsG4sQfL7wcXYS5pKEc6tS3zsBHlw6HIUh+DET7zYmjRANe07psgXKzmqcPdnlQfsFHerpoRMjqAIxrPzJ2mCGnI5JfRuTGe1CTXMGqHkjVC3ikLsA+94F8j9/l+SQeyEg1EY3AK/82X8N7A/ZPHFi8yzja5eKEdzlMxYuqWKJNQ6aKxolcvX+Rzb0iIPM7DQZJh/UA9ULfbFEnrk3rXlz5ob9LiTnZz0bVONN3r3w8fc+8b5zZYiL9gkf/GfDDWIijha4n8YIPduIwRzPMBRNGFYMnpFzgR+ddDXjbcOV2s6OGQZWPL7Mbs4X/fncLnUSqRc+Z8VZqdjJlOb1ipaujQlVu/hp6XbOOlsBn3jfhz4WG9G9W45EDjKN7GC5J2sK0JZGBpNRbWudQJO+cvinz5f13im378Eje6GeepfEUnA1QKgCsWuLZUePKpRWP6AS7spNhLeaWfRggf9wrvxqXTTU4q6tMLVy94hGxvuRivHp4rVRznLMZC3v9cTD1nTFKQF2+iobpfc0SVdCb8mXBfuEr7UPrQRQ77pJd7I1Byw5qryutz5J8Ndf/Z2XyA+XKuCTv+6H3rXuHQQARuwHPZDPkw+MFanUn2JpsAm0hcJfNkvUhPU8AYtQWzke71cBYgb+dWMdmwKZ4zKT7WyYPDP4bEAhN5dtx5+6RHa1Ln5hk273fzl+SKs4bHOSzAHukiMqs2ooze5MsVsGM5vWyB+7hp2F0Fp0Cfi/CNZa8DOfr3yS9/XW+SQt5hFdsH7LEWr8h5LkA/73P/OnL5UdHkIBn/yNf/jHKiZk8xFwj1bedOWFYZuUwlLQLqxClfjrFHW9+inf02P1WkvOd9Hl97Rsc2IJUvVmrPkKHanGa+az9Bu1+pv9m5m23aE3P/Vgr698kJf2vfriB26YxJa/s4eG8j3E9erJLJR63AP9sg7Vqy2faKonr9xwssdv1ynx4o4WVFTvg5jCW8ZKUKTRWn/kUZoXtqWT1gKSgDHkb7z/QV/geimXdLI+cvsPNoPx1Y9+Eb5tE2PvbnqcYMqqIpL3pj6J9Q7W2QbRpCHULnNqN0QlR/YYSg1Tzc3j1TQqnqdfm9N0ysnwbWH/6jMPl7/xyUe4nAA9WQ/64tZXX/zBm6OG6IcMFTcx05kPYmYd/ysc9Fh49V+9dyF1MmxY2SFqukHD2CRtJpVhnVXXpg5UyXh5h1DnolSYLbkjXtX4VISPh1YAAHz6PR+4+YN/8nf/RI2r1GgsiqnhdP+K865lowlPO1E9Lxq/nJbcExLrC5J7M+vkftpD8rOd5cuZZnoqQFA1QwMFueRDev3V3dMQPh46BH3fyT/4x4+82RnN8m0E6vibry+foHSpYsNSp4UXYiF38CyYYnYn8koUezlgpWW/dtsx+xJNaqbyXD6piny5U7zzDBivv3LztP9PgaeqgFr2Qx/+Mdi7/zx656MtsAJQv5Bz3RSsfjkTJn0G5OvnQMvotY4PFjM6Rw/XzdoNg/vfT3AUAkDf+2dfffFSiuFXup6JAk7WBz+4w/HF3/Xove/5p9v+/gXCTHSPeR4HZbaUx8FlyCY+d0E7Gjd33ZhVVyjfeG9ykdxFuHAHDAbRZbL4PxrMCKdozke7gw77j/sbr/25Zy6H6/rVsZ69h1zXdV3XdV3XdV3XdV3XdV3XdV3XdV3XdV3Xdf1/uv4P4cTctDxx+U0AAAAASUVORK5CYII="></a>Mosaumio <span class="version">2.17.0</span></div><div class="spacer"></div>
   <div class="actions"><select id="language" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select><button id="updatesBtn" aria-haspopup="dialog">Updates</button><button id="helpBtn" title="Anleitung, Diagnose und Fehlerbehebung">? Hilfe</button><button id="packBtn" title="Portable Offline-ZIP erstellen">Pack &amp; Go</button><button id="openProject">Projekt öffnen</button><button id="saveProject" disabled>Projekt speichern</button><button id="exportTop" class="primary" disabled>Bild exportieren</button></div>
 </header>
 <main class="work" id="workspace">
@@ -254,6 +273,8 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
   <div class="photo-heading"><h2>Fotos</h2><select id="photoDock" aria-label="Position der Fotoleiste"><option value="left">Links</option><option value="bottom">Unten</option><option value="right">Rechts</option><option value="top">Oben</option></select></div>
   <div class="photo-tools"><button id="addFiles">Fotos hinzufügen</button><button id="addFolder" title="Einen Ordner mit Bildern auswählen">Ordner</button></div>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Fotos auswählen oder hierher ziehen"><div class="plus">+</div><strong>Fotos hierher ziehen</strong><span class="sub">JPG, PNG, WebP, AVIF …</span></div>
+  <label class="backup-control" title="Eine lokale Sicherung inklusive Originalfotos im Browser. Beim Ausschalten wird sie gelöscht."><input type="checkbox" id="autoSave" disabled> Automatisch lokal sichern</label>
+  <div class="tip" id="backupStatus" role="status"></div>
   <label class="check" style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)"><input id="skipDuplicates" type="checkbox" checked> Doppelte Dateien überspringen</label><div id="importNote" class="tip" role="status"></div><div class="photo-summary"><span id="photoCount" class="sub">Keine Fotos</span><button class="small danger" id="clear" disabled>Alle entfernen</button></div>
   <div class="tip" id="photoHint">Bewege die Maus über ein Foto, um es in der Collage zu finden. Ein Klick öffnet den Motivschutz. Der Stern wählt das Hauptmotiv.</div>
   <div class="batch-tools"><button id="selectAll">Alle wählen</button><button id="selectNone">Alle abwählen</button></div>
@@ -266,6 +287,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 <div class="panel-resizer" id="photosResizer" role="separator" aria-controls="photoSidebar" aria-label="Fotoleiste skalieren" title="Ziehen oder Pfeiltasten verwenden. Doppelklick setzt die Größe zurück." tabindex="0"></div>
 </aside>
 <section class="middle">
+  <div id="recoveryNotice" hidden><span id="recoveryInfo"></span><button id="restoreBackup" class="primary">Wiederherstellen</button><button id="discardBackup" class="danger">Sicherung löschen</button></div>
   <div class="preview-controls">
   <div class="toolbar"><div class="panel-toggles"><button id="togglePhotos" aria-controls="photoSidebar" aria-expanded="true">Fotoleiste</button><button id="toggleSettings" aria-controls="settingsSidebar" aria-expanded="true">Einstellungen</button></div><button id="shuffle" disabled>↻ Neu mischen</button><button id="autoFocus" disabled>Motive analysieren</button><div class="spacer"></div><button id="stopScan" class="danger" hidden>Analyse stoppen</button><button id="editPreview" disabled title="Ein Foto direkt in der Collage anklicken und bearbeiten">Motiv anklicken</button><button id="pinPreview" aria-pressed="false" disabled>Position fixieren</button><button id="clearPins" hidden>Fixierungen lösen</button><button id="zoom" disabled>Vollbild-Vorschau</button></div>
   <div class="workflow-toolbar">
@@ -289,7 +311,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
     <div class="preview-wrap"><div class="stage">
       <div class="empty" id="empty"><div class="empty-art" aria-hidden="true"><span></span><span></span><span></span></div><h1>Aus Fotos wird eine Collage.</h1><p>Wähle deine Bilder aus. Mosaumio findet automatisch eine Anordnung und verbindet die Bilder mit weichen Übergängen.</p><button class="primary" id="emptyAdd">Fotos auswählen</button></div>
       <div id="separationError" hidden role="alert"><h2>Keine passende Anordnung gefunden</h2><p>Diese Fotos sollen getrennt bleiben. Mische erneut, löse Fixierungen oder ändere die Gruppen. Der Bildexport ist bis dahin gesperrt.</p><button id="editSeparation" class="primary">Gruppen bearbeiten</button></div>
-      <canvas id="canvas" hidden></canvas><div id="previewPins"></div>
+      <canvas id="canvas" title="Zum Tauschen ein Foto auf ein anderes ziehen. Doppelklick für den Ausschnitt." hidden></canvas><div id="previewPins"></div>
     </div><div class="preview-info sub"><span id="usedCount">0 Fotos verwendet</span><span id="dimensionInfo"></span></div></div>
   </div>
   <div class="statusbar"><span id="status" role="status" aria-live="polite">Bereit. Fotos hinzufügen, um zu beginnen.</span><span>Lokale Bildverarbeitung</span></div>
@@ -340,6 +362,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
     <div class="field" id="presetField"><label for="resolution">Lange Bildkante</label><select id="resolution"><option value="1200">1.200 px – Schnell</option><option value="2400" selected>2.400 px – Standard</option><option value="3600">3.600 px – Hoch</option><option value="4000">4.000 px – Druck</option><option value="4800">4.800 px – Sehr hoch</option><option value="6000">6.000 px – XL</option><option value="8000">8.000 px – XXL</option></select></div>
     <div class="pair hidden" id="customField"><div class="field"><label for="customW">Breite (px)</label><input id="customW" type="number" min="100" max="8000" value="3000"></div><div class="field"><label for="customH">Höhe (px)</label><input id="customH" type="number" min="100" max="8000" value="2000"></div></div>
     <span id="sizeLabel" class="sub"></span>
+    <button class="wide" id="printAssistant">Druckassistent</button>
   </details>
   <details class="settings-group" data-settings-group="export"><summary>Datei und Export</summary>
     <div class="field"><label for="format">Dateiformat</label><select id="format"><option value="jpeg">JPG – kompakt</option><option value="png">PNG – verlustfrei</option><option value="webp">WebP – kompakt</option></select></div>
@@ -380,10 +403,28 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 <dialog class="dialog workflow-dialog" id="separationDialog" aria-labelledby="separationTitle">
   <div class="dialog-top"><h2 id="separationTitle">Fotos trennen</h2><button id="cancelSeparation">Abbrechen</button></div>
   <p class="sub">Wähle mindestens zwei ähnliche Fotos pro Gruppe. Innerhalb einer Gruppe dürfen Fotos keine gemeinsame Kante haben. Sie dürfen sich an den Ecken berühren.</p>
+  <div class="workflow-actions"><button id="suggestGroups">Ähnliche Fotos finden</button><span class="sub" id="similarityNote" role="status"></span></div>
   <div id="separationGroups"></div>
   <div class="workflow-actions"><input id="separationFilter" type="search" placeholder="Fotos suchen …" aria-label="Fotos suchen"><button id="addSeparation">+ Neue Gruppe</button><button id="deleteSeparation" class="danger">Gruppe entfernen</button></div>
   <div id="separationPhotos"></div>
   <div class="workflow-actions"><span class="sub" id="separationSummary" role="status"></span><button class="primary" id="applySeparation">Übernehmen</button></div>
+</dialog>
+<dialog class="dialog workflow-dialog" id="printDialog" aria-labelledby="printTitle">
+ <form id="printForm">
+  <div class="dialog-top"><h2 id="printTitle">Druckassistent</h2><button type="button" id="closePrint">Abbrechen</button></div>
+  <div class="pair">
+   <label>Papierformat<select id="paper"><option>A5</option><option selected>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option><option value="photo">10 × 15 cm</option><option value="poster">30 × 40 cm</option><option value="large">50 × 70 cm</option></select></label>
+   <label>Ausrichtung<select id="printOrientation"><option value="landscape">Querformat</option><option value="portrait">Hochformat</option></select></label>
+  </div>
+  <div class="pair">
+   <label>Auflösung (DPI)<input id="printDpi" type="number" min="72" max="1200" value="300" required></label>
+   <label>Beschnitt je Seite (mm)<input id="bleed" type="number" min="0" max="30" step=".1" value="3" required></label>
+  </div>
+  <output id="printResult" aria-live="polite"></output>
+  <div class="sub" id="printStock"></div>
+  <p class="sub">Der Beschnitt erweitert die Bildfläche an allen vier Seiten. Halte wichtige Motive vom Rand fern. Beim Drucken das angezeigte Außenmaß einstellen. Der Export übernimmt die Pixelmaße.</p>
+  <button type="submit" class="primary" id="applyPrint">Pixelmaße übernehmen</button>
+ </form>
 </dialog>
 <dialog class="dialog workflow-dialog" id="workflowDialog" aria-labelledby="workflowTitle">
   <div class="dialog-top"><h2 id="workflowTitle"></h2><button id="closeWorkflow">Schließen</button></div>
@@ -392,7 +433,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 </dialog>
 
 <div class="overlay" id="helpDialog" hidden><div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
- <div class="dialog-top"><h2 id="helpTitle">Mosaumio 2.16.0 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
+ <div class="dialog-top"><h2 id="helpTitle">Mosaumio 2.17.0 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
  <div class="help-body"><section><input id="helpSearch" class="help-search" type="search" placeholder="Hilfe durchsuchen …" aria-label="Hilfe durchsuchen">
  <h3>Schnellstart</h3>
  <details open><summary>1. Fotos importieren und Collage erstellen</summary><p>Fotos oder einen Ordner hinzufügen. Wähle den Stil und die gewünschte Anzahl Fotos, danach „Neu mischen“. Mit Stern markierst du ein Hauptmotiv. Das Bildlimit bestimmt, wie viele ausgewählte Fotos tatsächlich verwendet werden.</p></details>
@@ -401,6 +442,10 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
  <details><summary>4. Collage exportieren und Projekt sichern</summary><p>Format, Auflösung und Dateiformat bestimmen und „Bild exportieren“ wählen. „Projekt speichern“ sichert Fotos, Einstellungen und Markierungen in einer .mosaumio-Datei. Diese später über „Projekt öffnen“ laden. Ein exportiertes JPG enthält keine Projektinformationen.</p></details>
  <details><summary>Ähnliche Fotos trennen</summary><p>Öffne „Fotos trennen“ und wähle mindestens zwei Fotos pro Gruppe. Die Gruppen dürfen sich überschneiden. Fotos aus derselben Gruppe dürfen sich nur an den Ecken berühren. Bei einem Konflikt kannst du weitere Fotos auswählen, Fixierungen lösen oder die Gruppen ändern.</p></details>
  <details><summary>Große Collagen mit der Lupe prüfen</summary><p>Erhöhe die maximale Bildanzahl bei Bedarf auf 200. Öffne die Vollbild-Vorschau, aktiviere die Lupe und wähle 2×, 4× oder 8×. Bewege die Maus über das Bild oder nutze die Pfeiltasten. Ein Klick fixiert den Ausschnitt, der nächste löst ihn.</p></details>
+ <details><summary>Serienbilder und Bildtausch</summary><p>Unter „Fotos trennen“ sucht „Ähnliche Fotos finden“ nach ähnlichen Farben und Bildstrukturen. Prüfe jede Gruppe und bestätige mit „Übernehmen“. Ziehe in der normalen Vorschau ein Foto auf ein anderes. Rot markierte Ziele sind gesperrt, etwa durch eine Fixierung, das Sternbild oder eine Trenngruppe.</p></details>
+ <details><summary>Qualität und Augen prüfen</summary><p>„Problemfotos prüfen“ zeigt mögliche Unschärfe, angeschnittene Motive und Hintergrundfüllung. „Augen prüfen“ lädt ein Zusatzmodell, auch bei Pack &amp; Go. Die Analyse läuft lokal. Kleine oder verdeckte Gesichter können übersehen werden.</p></details>
+ <details><summary>Automatisch lokal sichern</summary><p>Aktiviere die Sicherung in der Fotoleiste. Die letzte Sicherung enthält Originale und Bearbeitungen. Öffne dieselbe Datei im selben Browserprofil, um sie wiederherzustellen. Ausschalten löscht die Sicherung. Speichere wichtige Projekte zusätzlich als Datei.</p></details>
+ <details><summary>Druckassistent</summary><p>Wähle unter „Format und Auflösung“ Papier, Ausrichtung, DPI und Beschnitt. Prüfe die Warnungen zu einzelnen Fotos und übernimm die Pixelmaße. Stelle beim Drucken das Außenmaß einschließlich Beschnitt ein.</p></details>
  <h3>Fehlerbehebung</h3>
  <details><summary>KI startet nicht / Download fehlgeschlagen</summary><p>Die normale HTML-Datei lokal in einem aktuellen Chrome oder Edge öffnen und auf „KI-Personen &amp; Tiere aktivieren“ klicken. Die erste Aktivierung benötigt Internetzugriff auf jsDelivr und die Google-Modellspeicher. Eine eingeschränkte Dateivorschau kann Downloads oder Dialoge blockieren. Bei erneutem Fehler die Diagnose herunterladen; lokal öffnen und erneut versuchen. Für echte Offline-Nutzung Pack &amp; Go erstellen.</p></details>
  <details><summary>KI meldet aktiv, erkennt aber keine Gesichter oder Tiere</summary><p>Kontrolliere, ob Personen-/Objektmodell und Gesichtserkennung geladen sind. Setze „Analyseumfang“ auf Alle Fotos und starte „Motive analysieren“. Nutze „Schutzbereiche in Vorschau anzeigen“. Kleine, verdeckte oder weit entfernte Motive können fehlen; markiere sie manuell. Die Diagnose zählt erkannte und geschätzte Regionen getrennt.</p></details>
@@ -424,7 +469,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
  </div></div>
 <div class="overlay" id="packDialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="packTitle"><div class="dialog-top"><h2 id="packTitle">Pack &amp; Go – Offline-ZIP</h2><button id="packClose">Schließen</button></div>
  <p class="sub">Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.</p>
- <div class="pack-summary"><strong>Enthalten</strong><ul><li>Mosaumio 2.16.0 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
+ <div class="pack-summary"><strong>Enthalten</strong><ul><li>Mosaumio 2.17.0 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
  <label class="pack-check"><input id="packIncludeProject" type="checkbox"> <span>Aktuelles Projekt einschließlich aller Originalfotos und Markierungen mitnehmen <span id="packPhotoCount" class="sub"></span></span></label>
  <p class="tip">Nur öffentliche KI-Dateien werden aus dem Cache bzw. Internet geladen; Fotos werden niemals hochgeladen. Auf dem Zielgerät ZIP entpacken und Mosaumio.html öffnen. Bei großen Fotoprojekten am PC exportieren.</p>
  <div class="pack-progress"><div id="packBar"></div></div><p id="packStatus" class="pack-status" role="status">Bereit.</p><div class="buttons"><button id="packStart" class="primary">Offline-ZIP erstellen</button></div></div></div>
@@ -458,14 +503,56 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 <div id="settingHelpBubble" class="setting-help-bubble" aria-hidden="true" hidden></div>
 
 <script id="ffPackData" type="application/json">{}</script>
-<script id="ffReleaseNotes" type="application/json">{"de":["Große Collagen werden schneller neu gemischt. Mosaumio berechnet mögliche Aufteilungen effizienter und verwendet bereits berechnete Farben der Fotokanten erneut. Der Fortschrittsbalken zeigt auch Zwischenschritte an.","Bewege die Maus über ein Foto in der Fotoleiste oder steuere seine Bedienelemente per Tabulatortaste an. Ein Rahmen zeigt seine Position in der Collage.","Filtere nach verwendeten, ausgewählten aber ausgelassenen, fixierten oder gruppierten Fotos. „Alle Fotos anzeigen“ setzt Suche und Filter zurück.","Die Werkzeugleiste lässt mehr Platz für die Vorschau. Die Fotoanzahl steht neben der Exportgröße. Schutzbereiche lassen sich in der fertigen Vorschau sofort ein- und ausblenden."],"en":["Large collages shuffle faster. Mosaumio evaluates possible layouts more efficiently and reuses previously calculated photo edge colors. The progress bar shows intermediate steps.","Hover over a photo in the photo panel or tab to its controls. An outline shows its position in the collage.","Filter by photos in the collage, selected but unused photos, pinned photos or photos in separation groups. “Show all photos” clears the search and filter.","A compact toolbar leaves more room for the preview. The photo count now appears beside the export dimensions. Toggle protected regions instantly once the preview is ready."]}</script>
+<script id="ffReleaseNotes" type="application/json">{"de":["„Fotos trennen“ findet auf Wunsch ähnliche Serienbilder. Prüfe die vorgeschlagenen Gruppen und übernimm sie für die nächste Anordnung.","Ziehe in der normalen Vorschau ein Foto auf ein anderes, um ihre Plätze zu tauschen. Fixierungen, Sternbild und Trenngruppen bleiben geschützt. Rückgängig und Wiederholen sind verfügbar.","„Problemfotos prüfen“ weist auf geringe Schärfe und ungünstige Ausschnitte hin. Die optionale Augenprüfung lädt ein zusätzliches Modell und sucht lokal nach möglicherweise geschlossenen Augen.","„Automatisch lokal sichern“ speichert nach dem Einschalten Originalfotos und Bearbeitungen im Browser. Beim nächsten Öffnen kannst du die Sicherung wiederherstellen oder löschen.","Der Druckassistent berechnet Pixelmaße mit Beschnitt, berücksichtigt die Grenze von 8000 Pixeln und prüft die Auflösung der einzelnen Fotos."],"en":["“Keep photos apart” can suggest groups of similar burst shots. Review and apply the groups to separate those photos in the layout.","Drag one photo onto another in the normal preview to swap their positions. Pins, the starred photo and separation rules are respected. Undo and redo are supported.","“Review problem photos” flags low sharpness and problematic crops. The optional eye check downloads an additional model to look for potentially closed eyes locally.","Enable automatic local saving to keep originals and edits in your browser. Restore or delete the backup the next time you open the app.","The print assistant calculates pixel dimensions including bleed, accounts for the 8000-pixel limit and checks individual photo resolution."]}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const FF_VERSION='2.16.0';
+const FF_VERSION='2.17.0';
 const FF_EMBEDDED=(()=>{try{return JSON.parse($('ffPackData').textContent||'{}')}catch{return {}}})();
 const FF_SOURCE=document.documentElement?'<!doctype html>\n'+document.documentElement.outerHTML:'';
 const ENGLISH_UI={
+ "Serienbilder und Bildtausch":"Burst shots and swapping",
+ "Unter „Fotos trennen“ sucht „Ähnliche Fotos finden“ nach ähnlichen Farben und Bildstrukturen. Prüfe jede Gruppe und bestätige mit „Übernehmen“. Ziehe in der normalen Vorschau ein Foto auf ein anderes. Rot markierte Ziele sind gesperrt, etwa durch eine Fixierung, das Sternbild oder eine Trenngruppe.":"Under “Keep photos apart”, “Find similar photos” compares colors and image structure. Review the groups and select “Apply”. Drag one photo onto another in the normal preview. Red targets are blocked by a pin, the starred photo or a separation group.",
+ "Qualität und Augen prüfen":"Check quality and eyes",
+ "„Problemfotos prüfen“ zeigt mögliche Unschärfe, angeschnittene Motive und Hintergrundfüllung. „Augen prüfen“ lädt ein Zusatzmodell, auch bei Pack & Go. Die Analyse läuft lokal. Kleine oder verdeckte Gesichter können übersehen werden.":"“Review problem photos” flags possible blur, cropped subjects and background fill. “Check eyes” downloads an extra model, even in Pack & Go. Analysis runs locally. Small or obscured faces may be missed.",
+ "Aktiviere die Sicherung in der Fotoleiste. Die letzte Sicherung enthält Originale und Bearbeitungen. Öffne dieselbe Datei im selben Browserprofil, um sie wiederherzustellen. Ausschalten löscht die Sicherung. Speichere wichtige Projekte zusätzlich als Datei.":"Enable backups in the photo panel. The latest backup includes originals and edits. Reopen the same file in the same browser profile to restore it. Turning backups off deletes the copy. Save important projects as files too.",
+ "Wähle unter „Format und Auflösung“ Papier, Ausrichtung, DPI und Beschnitt. Prüfe die Warnungen zu einzelnen Fotos und übernimm die Pixelmaße. Stelle beim Drucken das Außenmaß einschließlich Beschnitt ein.":"Choose paper, orientation, DPI and bleed under “Format and resolution”. Review the photo warnings and apply the pixel dimensions. When printing, set the outer dimensions including bleed.",
+ "Automatisch lokal sichern":"Save locally automatically",
+ "Eine lokale Sicherung inklusive Originalfotos im Browser. Beim Ausschalten wird sie gelöscht.":"One local backup in this browser including original photos. Turning it off deletes the backup.",
+ "Wiederherstellen":"Restore",
+ "Sicherung löschen":"Delete backup",
+ "Lokale Sicherung":"Local backup",
+ "Sichert Originalfotos und Bearbeitungen in diesem Browser.":"Saves original photos and edits in this browser.",
+ "Lokale Sicherung wird aktualisiert …":"Updating local backup …",
+ "Mit Originalfotos gesichert":"Saved with originals",
+ "Lokale Sicherung mit allen enthaltenen Fotos löschen? Die geöffneten Fotos bleiben erhalten.":"Delete this local backup and all photos it contains? Open photos will be kept.",
+ "Sicherung nicht verfügbar. Projekt als Datei speichern.":"Backup unavailable. Save the project as a file.",
+ "Sicherung fehlgeschlagen. Speicherplatz prüfen und Projekt als Datei speichern.":"Backup failed. Check free space and save the project as a file.",
+ "Sicherung in einem anderen Tab geändert. Projekt als Datei speichern und neu laden.":"Another tab changed the backup. Save your project as a file and reload.",
+ "Sicherung konnte nicht vollständig geladen werden.":"Could not restore the entire backup.",
+ "Druckassistent":"Print assistant",
+ "Papierformat":"Paper size",
+ "Ausrichtung":"Orientation",
+ "Querformat":"Landscape",
+ "Hochformat":"Portrait",
+ "Auflösung (DPI)":"Resolution (DPI)",
+ "Beschnitt je Seite (mm)":"Bleed per side (mm)",
+ "Der Beschnitt erweitert die Bildfläche an allen vier Seiten. Halte wichtige Motive vom Rand fern. Beim Drucken das angezeigte Außenmaß einstellen. Der Export übernimmt die Pixelmaße.":"Bleed adds space on all four sides. Keep important subjects away from the edges. Set the indicated outer dimensions when printing. The export uses the calculated pixel dimensions.",
+ "Pixelmaße übernehmen":"Apply pixel dimensions",
+ "Außenmaß":"Outer dimensions",
+ "Auf 8000 px begrenzt":"Limited to 8000 px",
+ "Bitte 72–1200 DPI und 0–30 mm Beschnitt eingeben.":"Enter 72–1200 DPI and 0–30 mm bleed.",
+ "Fotos unter der Ausgabeauflösung":"Photos below output resolution",
+ "Niedrigste Fotoauflösung":"Lowest photo resolution",
+ "Die Originalfotos reichen für diese Auflösung aus.":"The original photos support this resolution.",
+ "Zum Tauschen ein Foto auf ein anderes ziehen. Doppelklick für den Ausschnitt.":"Drag one photo onto another to swap. Double-click to crop.",
+ "Fixierte Fotos und das Sternbild bleiben an ihrem Platz.":"Pinned and starred photos stay in place.",
+ "Tausch würde eine Trenngruppe verletzen.":"Swapping would break a separation rule.",
+ "Fotos getauscht.":"Photos swapped.",
+ "Ähnliche Fotos finden":"Find similar photos",
+ "Neue Gruppen zum Prüfen":"New groups to review",
+ "Keine weiteren ähnlichen Fotos gefunden.":"No additional similar photos found.",
+ "Prüfe die Vorschläge und wähle dann „Übernehmen“.":"Review the suggestions, then choose “Apply”.",
  "Varianten vergleichen":"Compare variations",
  "Fotos trennen":"Keep photos apart",
  "Ähnliche Fotos trennen":"Keep similar photos apart",
@@ -486,6 +573,16 @@ const ENGLISH_UI={
  "Nur Fotos tauschen":"Swap photos only",
  "Bildausschnitt":"Crop",
  "Problemfotos prüfen":"Review problem photos",
+ "Geringe Schärfe oder wenig Details":"Low sharpness or little detail",
+ "Möglicherweise geschlossene Augen":"Possibly closed eyes",
+ "Augen prüfen":"Check eyes",
+ "Lädt MediaPipe von jsDelivr und das Modell von Google. Fotos bleiben lokal.":"Downloads MediaPipe from jsDelivr and the model from Google. Photos stay local.",
+ "Augenprüfung wird geladen …":"Loading eye check …",
+ "Augenprüfung fehlgeschlagen. Internetverbindung prüfen und erneut versuchen.":"Eye check failed. Check your connection and try again.",
+ "Augenprüfung abgeschlossen":"Eye check complete",
+ "Auffällige Fotos":"Flagged photos",
+ "Ohne erkanntes Gesicht":"No face detected",
+ "Nicht geprüft":"Unchecked",
  "Rückgängig":"Undo",
  "Wiederholen":"Redo",
  "Ausschnitt zurücksetzen":"Reset crop",
@@ -734,7 +831,7 @@ const ENGLISH_UI={
  "Lupe fixiert · Klick oder Eingabe zum Lösen": "Lens pinned · Click or press Enter to release",
  "Details nicht verfügbar · Vorschau aktiv": "Details unavailable · Using preview",
  "Vorschau schließen": "Close preview",
- "Mosaumio 2.16.0 – Hilfe & Diagnose": "Mosaumio 2.16.0 – Help & diagnostics",
+ "Mosaumio 2.17.0 – Hilfe & Diagnose": "Mosaumio 2.17.0 – Help & diagnostics",
  "Schließen": "Close",
  "Schnellstart": "Quick start",
  "1. Fotos importieren und Collage erstellen": "1. Import photos and create a collage",
@@ -762,7 +859,7 @@ const ENGLISH_UI={
  "Pack & Go – Offline-ZIP": "Pack & Go – Offline ZIP",
  "Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.": "Creates a portable ZIP that requires no installation. The included HTML file contains the libraries and model weights.",
  "Enthalten": "Included",
- "Mosaumio 2.16.0 mit integrierter Hilfe": "Mosaumio 2.16.0 with built-in help",
+ "Mosaumio 2.17.0 mit integrierter Hilfe": "Mosaumio 2.17.0 with built-in help",
  "COCO-SSD 2.2.2 mit Modellgewichten": "COCO-SSD 2.2.2 with model weights",
  "BlazeFace 0.1.0 mit Modellgewichten": "BlazeFace 0.1.0 with model weights",
  "Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis": "Current settings, instructions, and component list",
@@ -1016,6 +1113,7 @@ function captureInterface(){
  }
 }
 const SETTING_HELP={
+ "printAssistant":["Berechnet Pixelmaße und erreichbare Druckauflösung einschließlich Beschnitt. Prüft auch die Auflösung einzelner Fotos.","Calculates pixel dimensions and achievable print resolution including bleed. Also checks the resolution of individual photos."],
  "mainPosition":["Legt fest, wo das Hauptmotiv auch nach dem Mischen liegt. Mitte braucht mindestens drei verwendete Fotos. Fixierte Positionen haben Vorrang.","Keeps the main subject at the chosen position when shuffling. Center requires at least three photos in the layout. Pinned positions take precedence."],
  "mainSize":["Legt den Anteil des Hauptbilds an der gesamten Collage fest. 0 bedeutet automatisch. Im automatischen Stil wähle zuerst ein Sternbild. Bei fixierten Fotos sowie in Gleichmäßig und Fotogitter ist der Regler gesperrt.","Sets the main photo’s share of the collage. 0 means automatic. In Automatic layout, star a photo first. The control is locked when photos are pinned or in Equal and Photo Grid layouts."],
  "blendShape":["Geschwungen rundet Fotoecken ab und verbindet die Bilder mit weichen Kurven. Die Stärke steuert „Weiche Übergänge“. Gerade folgt dem Kachelrand. Bei 0 % bleiben beide Formen scharf.","Curved rounds photo corners and blends adjacent images along soft curves. Soft transitions controls their strength. Straight follows the tile edge. At 0%, both produce sharp edges."],
@@ -1367,6 +1465,7 @@ function restoreGroups(groups,files){
 }
 let groupDraft=[],currentGroup=0;
 function showSeparation(){
+ $('similarityNote').textContent='';
  groupDraft=cleanGroups(app.separations).map(group=>new Set(group));
  if(!groupDraft.length)groupDraft.push(new Set());
  currentGroup=0;$('separationFilter').value='';
@@ -1409,6 +1508,36 @@ function renderGroups(){
  }
  if(!grid.childElementCount)grid.append(createEl('span','sub',trUI('Keine Fotos entsprechen dem Filter.')));
 }
+// Match burst frames by local brightness patterns and color. Comparing all
+// members keeps a chain of small changes from merging unrelated scenes.
+function similarFrames(a,b){
+ if(!a.pattern||!b.pattern||Math.abs(Math.log((a.w/a.h)/(b.w/b.h)))>.18)return false;
+ const color=Math.hypot(...a.mean.map((v,k)=>v-b.mean[k]));
+ if(color>66)return false;
+ let error=0,energy=0;
+ for(let i=0;i<a.pattern.length;i++){
+  const x=a.pattern[i],y=b.pattern[i];
+  error+=(x-y)**2;energy+=x*x+y*y;
+ }
+ if(energy<128*12**2)return color<12&&error<64*3**2;
+ return error<energy*.115&&error<64*26**2;
+}
+$('suggestGroups').onclick=()=>{
+ const clusters=[];
+ for(const p of app.photos){
+  const cluster=clusters.find(list=>list.every(q=>similarFrames(p,q)));
+  if(cluster)cluster.push(p);else clusters.push([p]);
+ }
+ const matches=clusters.filter(list=>list.length>1&&!groupDraft.some(g=>list.every(p=>g.has(p.id))));
+ if(matches.length){
+  groupDraft=groupDraft.filter(g=>g.size);const start=groupDraft.length;
+  for(const list of matches.slice(0,200-start))groupDraft.push(new Set(list.map(p=>p.id)));
+  currentGroup=Math.min(start,groupDraft.length-1);
+  $('separationFilter').value='';renderGroups();
+  $('separationGroups').children[currentGroup]?.scrollIntoView({block:'nearest',inline:'nearest'});
+  $('similarityNote').textContent=trUI('Neue Gruppen zum Prüfen')+' · '+(groupDraft.length-start)+'. '+trUI('Prüfe die Vorschläge und wähle dann „Übernehmen“.');
+ }else $('similarityNote').textContent=trUI('Keine weiteren ähnlichen Fotos gefunden.');
+};
 $('separatePhotos').onclick=$('editSeparation').onclick=showSeparation;
 $('separationFilter').oninput=renderGroups;
 $('addSeparation').onclick=()=>{
@@ -1457,7 +1586,13 @@ function statsFrom(im){const d=dimensions(im),sc=Math.min(1,112/Math.max(d.w,d.h
 for(let i=0;i<w*h;i++){const j=i*4,r=px[j],gg=px[j+1],b=px[j+2];g[i]=.2126*r+.7152*gg+.0722*b;sat[i]=(Math.max(r,gg,b)-Math.min(r,gg,b))/255;const alpha=px[j+3]/255;red+=r*alpha;green+=gg*alpha;blue+=b*alpha;opacity+=alpha;bright+=g[i]}
 let sum=0,sx=0,sy=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,edge=(Math.abs(g[i+1]-g[i-1])+Math.abs(g[i+w]-g[i-w]))/2;sharp+=edge;const xn=x/(w-1),yn=y/(h-1),central=Math.exp(-((xn-.5)**2+(yn-.44)**2)*4.7),v=(3+edge+sat[i]*16)*central;sum+=v;sx+=v*xn;sy+=v*yn}
 const total=w*h,focus={x:clamp(sum?sx/sum:.5,.15,.85),y:clamp(sum?sy/sum:.5,.12,.88)},mean=opacity?[red/opacity,green/opacity,blue/opacity]:[255,255,255],quality=clamp(sharp/total/23,0,1)*.52+clamp(Math.log2(Math.max(100,d.w*d.h)/300000)/5,0,1)*.32+(1-Math.abs(bright/total-128)/128)*.16;
-return {focus,mean,quality}}
+const pattern=new Float32Array(64),counts=new Uint16Array(64);
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+ const k=Math.floor(y*8/h)*8+Math.floor(x*8/w);
+ pattern[k]+=g[y*w+x];counts[k]++;
+}
+for(let i=0;i<64;i++)pattern[i]=counts[i]?pattern[i]/counts[i]-bright/total:0;
+return {focus,mean,quality,pattern,sharpness:sharp/total}}
 // Region coordinates are normalized to the original, oriented source image.
 function normalizeRegion(r,kind){
  if(!r||![r.x,r.y,r.w,r.h].every(Number.isFinite))return null;
@@ -1689,7 +1824,7 @@ async function makePhoto(file,meta={}){
  const sc=Math.min(1,900/Math.max(d.w,d.h)),t=cv(Math.max(1,Math.round(d.w*sc)),Math.max(1,Math.round(d.h*sc))),tc=t.getContext('2d');
  tc.fillStyle='#20262e';tc.fillRect(0,0,t.width,t.height);tc.drawImage(im,0,0,t.width,t.height);const id=app.nextId++;
  const focus=meta.focus&&Number.isFinite(meta.focus.x)&&Number.isFinite(meta.focus.y)?{x:clamp(meta.focus.x,0,1),y:clamp(meta.focus.y,0,1)}:regionsManual.length?regionFocus(regionsManual,auto):auto;
- return {id,name:String(meta.name||file.name||trUI('Foto ')+id).slice(0,500),file,w:d.w,h:d.h,thumb:t.toDataURL('image/jpeg',.84),auto,focus,manual:!!meta.manual,contrastFocus:stats.focus,regionsAuto,regionsContrast,regionsManual,enabled:meta.enabled!==false,mean:stats.mean,quality:stats.quality,crop:normalizeCrop(meta.crop)};
+ return {id,name:String(meta.name||file.name||trUI('Foto ')+id).slice(0,500),file,w:d.w,h:d.h,thumb:t.toDataURL('image/jpeg',.84),auto,focus,manual:!!meta.manual,contrastFocus:stats.focus,regionsAuto,regionsContrast,regionsManual,enabled:meta.enabled!==false,mean:stats.mean,quality:stats.quality,pattern:stats.pattern,sharpness:stats.sharpness,crop:normalizeCrop(meta.crop)};
  }finally{release()}
 }
 async function addPhotos(files,meta=null){if(app.loading||app.exporting)return;let candidates=[...files].filter(isPic);const initialCount=candidates.length;let skipped=0;if(!meta&&$('skipDuplicates').checked){const sig=f=>[f.name,f.size,f.lastModified].join('|'),seen=new Set(app.photos.map(p=>sig(p.file)));candidates=candidates.filter(f=>{const k=sig(f);if(seen.has(k))return false;seen.add(k);return true});skipped=initialCount-candidates.length}liveText('importNote',()=>skipped?skipped+trUI(' Datei(en) mit identischem Namen, Größe und Datum übersprungen.'):'');if(!candidates.length){setStatus(skipped?trUI('Keine neuen Fotos hinzugefügt – Duplikate übersprungen.'):trUI('Keine unterstützten Fotodateien gefunden.'));return}const allowed=candidates.slice(0,200-app.photos.length);if(!allowed.length){setStatus(trUI('Maximal 200 Fotos pro Projekt.'));return}app.job++;app.loading=true;app.scanCancel=false;updateButtons();let errors=[],count=0;for(let i=0;i<allowed.length;i++){setStatus(trUI('Foto ')+(i+1)+trUI(' von ')+allowed.length+trUI(' wird eingelesen …'));progress(i/allowed.length);try{const p=await makePhoto(allowed[i],meta?.[i]);app.photos.push(p);count++}catch(e){errors.push(allowed[i].name)}if(i%3===0)await sleep()}app.loading=false;progress(null);updateList();setStatus(count+trUI(' Fotos hinzugefügt')+(errors.length?' · '+errors.length+trUI(' nicht lesbar: ')+errors.slice(0,3).join(', '):'')+(allowed.length<candidates.length?trUI(' · Limit 200 erreicht'):'')+'.');queuePreview()}
@@ -2954,6 +3089,7 @@ function toggleRegionOverlay(){
  if($('showRegions').checked)annotateRegions(canvas,source.protectionReport);
 }
 function queuePreview(delay=180){
+ scheduleBackup();
  editHistory.current=editSnapshot();clearTimeout(app.previewTimer);app.job++;
  discardPreview();syncUI();
  if(app.loading||app.exporting)return;
@@ -3265,6 +3401,122 @@ const HANDOFF_CAPABILITY='<meta name="mosaumio-project-handoff" content="1">';
 const HANDOFF_PREFIX='mosaumio-project=';
 let handingOff=false;
 function setUpdateProjectStatus(key){liveText('updateProjectStatus',()=>key?trUI(key):'')}
+// One opt-in backup for this copy of Mosaumio. Store Files separately so a
+// slider edit does not serialize hundreds of originals again. A transaction
+// replaces the metadata and the changed files together, or neither.
+const backup={db:null,revision:null,timer:null,serial:Promise.resolve(),generation:0,waiting:false,restoring:false};
+function backupStatus(state,message='',time=null){
+ $('backupStatus').dataset.state=state;
+ liveText('backupStatus',()=>trUI(message)+(time?' · '+new Date(time).toLocaleTimeString(uiLanguage==='de'?'de-DE':'en-GB'):''));
+}
+function readBackup(withFiles=false){
+ return new Promise((resolve,reject)=>{
+  const tx=backup.db.transaction('project'),store=tx.objectStore('project'),request=store.get('current');
+  const files=[];
+  request.onsuccess=()=>{
+   if(withFiles&&request.result)for(const id of request.result.ids)files.push(store.get(id));
+  };
+  tx.oncomplete=()=>resolve({meta:request.result,files:files.map(r=>r.result)});
+  tx.onabort=()=>reject(tx.error);
+ });
+}
+async function initBackup(){
+ if(!document.documentElement?.dataset)return;
+ try{
+  backup.db=await new Promise((resolve,reject)=>{
+   const open=indexedDB.open('mosaumio-local-v1:'+location.pathname,1);
+   open.onupgradeneeded=()=>open.result.createObjectStore('project');
+   open.onsuccess=()=>resolve(open.result);
+   open.onerror=()=>reject(open.error);
+  });
+  const {meta}=await readBackup();
+  if(!meta){$('autoSave').disabled=false;backupStatus('off');return}
+  backup.revision=meta.revision;backup.waiting=true;
+  $('recoveryNotice').hidden=false;
+  liveText('recoveryInfo',()=>trUI('Lokale Sicherung')+' · '+meta.ids.length+' '+trUI('Fotos')+' · '+new Date(meta.time).toLocaleString(uiLanguage==='de'?'de-DE':'en-GB'));
+  backupStatus('available');
+ }catch{backupStatus('error','Sicherung nicht verfügbar. Projekt als Datei speichern.')}
+}
+function writeBackup(clear,gen){
+ if(gen!==backup.generation||(!clear&&(app.loading||backup.restoring)))return;
+ const snapshot=clear?null:updateProjectSnapshot();
+ const ids=clear?[]:app.photos.map(p=>p.id),files=clear?[]:snapshot.photos.map(p=>p.file);
+ if(snapshot)for(const p of snapshot.photos)delete p.file;
+ const time=Date.now(),revision=ids.length?crypto.randomUUID():null;
+ return new Promise((resolve,reject)=>{
+  const tx=backup.db.transaction('project','readwrite'),store=tx.objectStore('project');
+  const request=store.get('current');let conflict=false;
+  request.onsuccess=()=>{
+   const previous=request.result;
+   if((previous?.revision??null)!==backup.revision){conflict=true;tx.abort();return}
+   if(!ids.length){store.clear();return}
+   const old=new Set(previous?.ids||[]);
+   // Numeric photo IDs are local to the session. After restore the metadata
+   // holds the previous session's IDs, so refresh all File records once.
+   if(backup.rewriteFiles){store.clear();old.clear()}
+   for(const id of old)if(!ids.includes(id))store.delete(id);
+   ids.forEach((id,i)=>{if(!old.has(id))store.put(files[i],id)});
+   store.put({snapshot,ids,time,revision},'current');
+  };
+  tx.onabort=()=>reject(new Error(conflict?'conflict':'write'));
+  tx.oncomplete=()=>{
+   backup.revision=revision;backup.rewriteFiles=false;
+   if(gen===backup.generation){
+    if(clear){
+     backup.waiting=false;$('recoveryNotice').hidden=true;$('autoSave').checked=false;
+     $('autoSave').disabled=false;backupStatus('off');
+    }else if(ids.length)backupStatus('saved','Mit Originalfotos gesichert',time);
+    else backupStatus('ready','Sichert Originalfotos und Bearbeitungen in diesem Browser.');
+   }
+   resolve();
+  };
+ });
+}
+function enqueueBackup(clear,gen){
+ backup.serial=backup.serial.then(()=>writeBackup(clear,gen)).catch(error=>{
+  if(gen!==backup.generation)return;
+  const conflict=error.message==='conflict';
+  backupStatus('error',conflict?'Sicherung in einem anderen Tab geändert. Projekt als Datei speichern und neu laden.':'Sicherung fehlgeschlagen. Speicherplatz prüfen und Projekt als Datei speichern.');
+  if(clear&&!backup.waiting){$('autoSave').disabled=false;$('autoSave').checked=true}
+ });
+}
+function scheduleBackup(){
+ if(!backup.db||backup.waiting||backup.restoring||!$('autoSave').checked||app.loading)return;
+ clearTimeout(backup.timer);const gen=++backup.generation;
+ backupStatus('pending','Lokale Sicherung wird aktualisiert …');
+ backup.timer=setTimeout(()=>enqueueBackup(false,gen),650);
+}
+function discardBackup(){
+ if(!confirm(trUI('Lokale Sicherung mit allen enthaltenen Fotos löschen? Die geöffneten Fotos bleiben erhalten.'))){
+  if(!backup.waiting)$('autoSave').checked=true;
+  return;
+ }
+ clearTimeout(backup.timer);$('autoSave').checked=false;$('autoSave').disabled=true;
+ enqueueBackup(true,++backup.generation);
+}
+$('autoSave').onchange=()=>{if($('autoSave').checked)scheduleBackup();else discardBackup()};
+$('discardBackup').onclick=discardBackup;
+$('restoreBackup').onclick=async()=>{
+ if(app.loading||app.exporting||backup.restoring)return;
+ if(app.photos.length&&!confirm(trUI('Das aktuell geöffnete Projekt ersetzen?')))return;
+ backup.restoring=true;$('restoreBackup').disabled=$('discardBackup').disabled=true;
+ try{
+  const {meta,files}=await readBackup(true);
+  if(!meta||meta.revision!==backup.revision||!validProject(meta.snapshot)||files.length!==meta.snapshot.photos.length||
+    !files.every(file=>file instanceof Blob&&file.size))throw Error('backup');
+  await restoreProject(meta.snapshot,files);
+  if(app.photos.length!==files.length)throw Error('partial');
+  backup.waiting=false;backup.rewriteFiles=true;$('recoveryNotice').hidden=true;
+  $('autoSave').disabled=false;$('autoSave').checked=true;
+  backupStatus('saved','Mit Originalfotos gesichert',meta.time);
+ }catch{backupStatus('error','Sicherung konnte nicht vollständig geladen werden.')}
+ finally{backup.restoring=false;$('restoreBackup').disabled=$('discardBackup').disabled=false}
+};
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&$('autoSave').checked&&$('backupStatus').dataset.state==='pending'){
+  clearTimeout(backup.timer);enqueueBackup(false,++backup.generation);
+ }
+});
 function updateProjectSnapshot(){
  return {
   version:2,app:'Mosaumio',settings:readSettings(),mainIndex:app.photos.findIndex(p=>p.id===app.main),pinSlots:savedPinSlots(),arrangedSlots:savedArrangement(),separations:savedGroups(),
@@ -3779,6 +4031,54 @@ function previewTileAt(e){
  const r=$('canvas').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
  return (app.layout||[]).find(t=>!t.fillOnly&&x>=t.x&&x<t.x+t.w&&y>=t.y&&y<t.y+t.h);
 }
+let pairDrag=null;
+function swapCandidate(source,target){
+ if(!source||!target||source===target)return {};
+ const fixed=pinIds();
+ if([source,target].some(t=>t.p.id===app.main||fixed.has(t.p.id)))return {error:'Fixierte Fotos und das Sternbild bleiben an ihrem Platz.'};
+ const tiles=app.layout.map(t=>t===source?{...t,p:target.p}:t===target?{...t,p:source.p}:t);
+ return violatesSeparation(tiles)?{error:'Tausch würde eine Trenngruppe verletzen.'}:{tiles};
+}
+function finishPairDrag(event){
+ const drag=pairDrag;
+ if(!drag||event.pointerId!==drag.id)return;
+ pairDrag=null;
+ if(!drag.started)return;
+ drag.from.remove();drag.to.remove();
+ if(event.type!=='pointerup')return;
+ ignorePinClick=true;
+ if(drag.job!==app.job||app.loading||app.exporting)return;
+ const {tiles,error}=swapCandidate(drag.source,previewTileAt(event));
+ if(error)setStatus(trUI(error));
+ if(!tiles)return;
+ rememberEdit();retainArrangement(tiles);
+ queuePreview(0);setStatus(trUI('Fotos getauscht.'));
+}
+$('canvas').addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||app.editPreview||app.pinPreview||app.cropMode||app.loading||app.exporting||cleanPreview?.job!==app.job)return;
+ const source=previewTileAt(e);if(!source)return;
+ clearTimeout(previewZoomTimer);ignorePinClick=false;
+ e.currentTarget.setPointerCapture(e.pointerId);
+ pairDrag={source,id:e.pointerId,x:e.clientX,y:e.clientY,job:app.job};
+});
+$('canvas').addEventListener('pointermove',e=>{
+ const d=pairDrag;
+ if(!d||d.id!==e.pointerId||d.job!==app.job)return;
+ if(!d.started){
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;
+  d.started=true;
+  d.from=createEl('span','swap-target source');d.to=createEl('span','swap-target');
+  $('previewPins').append(d.from,d.to);placePinIndicator(d.from,d.source);
+ }
+ const t=previewTileAt(e);
+ if(t===d.target)return;
+ d.target=t;d.to.hidden=!t||t===d.source;
+ if(!d.to.hidden){
+  placePinIndicator(d.to,t);
+  d.to.classList.toggle('blocked',!!swapCandidate(d.source,t).error);
+ }
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])$('canvas').addEventListener(type,finishPairDrag);
 $('editPreview').onclick=()=>setPreviewMode(app.editPreview?null:'edit');
 $('pinPreview').onclick=()=>setPreviewMode(app.pinPreview?null:'pin');
 $('clearPins').onclick=()=>{
@@ -3811,6 +4111,7 @@ $('canvas').onclick=e=>{
  rememberEdit();
  retainArrangement(app.layout);
  app.pinSlots=ids.size?app.layout.map(({p,x,y,w,h,fillOnly})=>({x,y,w,h,id:!fillOnly&&ids.has(p.id)?p.id:null})):null;
+ scheduleBackup();
  refreshLayoutFilter();
  drawPreviewPins();
  editHistory.current=editSnapshot();
@@ -3818,7 +4119,7 @@ $('canvas').onclick=e=>{
 };
 let previewZoomTimer;
 $('canvas').addEventListener('dblclick',event=>{
- if(app.loading||app.exporting||app.pinPreview||app.editPreview)return;
+ if(app.loading||app.exporting||app.pinPreview||app.editPreview||!cleanPreview)return;
  clearTimeout(previewZoomTimer);
  const tile=previewTileAt(event);
  if(!tile)return;
@@ -3857,6 +4158,7 @@ function bindSettingHistory(id,refresh){
  $(id).addEventListener('input',()=>{
   rememberSettingEdit(id);
   refresh();
+  scheduleBackup();
   editHistory.current=editSnapshot();
  });
  $(id).addEventListener('change',()=>{editHistory.group=null});
@@ -3875,7 +4177,7 @@ function stepHistory(stack,opposite){
 $('undoEdit').onclick=()=>stepHistory(editHistory.undo,editHistory.redo);
 $('redoEdit').onclick=()=>stepHistory(editHistory.redo,editHistory.undo);
 document.addEventListener('keydown',event=>{
- if(event.defaultPrevented||!$('focusDialog').hidden||$('workflowDialog').open||$('separationDialog').open||!$('zoomDialog').hidden||
+ if(event.defaultPrevented||!$('focusDialog').hidden||$('workflowDialog').open||$('separationDialog').open||$('printDialog').open||!$('zoomDialog').hidden||
   !(event.ctrlKey||event.metaKey)||event.altKey||event.target?.isContentEditable||
   ['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName))return;
  const key=event.key.toLowerCase();
@@ -4078,31 +4380,147 @@ async function previewAdvice(changes){
  workflowStatus(job,'Vorschauen werden berechnet …');
  if(await renderWorkflowCards(job,cards)){apply.disabled=false;workflowStatus(job,'')}
 }
+function hasClosedEyes(categories){
+ return ['eyeBlinkLeft','eyeBlinkRight'].every(name=>categories.some(c=>c.categoryName===name&&c.score>=.8));
+}
+async function loadEyeDetector(){
+ if(globalThis.navigator?.onLine===false)throw Error('offline');
+ const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304';
+ const {FilesetResolver,FaceLandmarker}=await import(base+'/vision_bundle.mjs');
+ const files=await FilesetResolver.forVisionTasks(base+'/wasm');
+ return FaceLandmarker.createFromOptions(files,{
+  baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},
+  runningMode:'IMAGE',numFaces:8,outputFaceBlendshapes:true
+ });
+}
+function photoWarnings(photo,{fill,clipped}){
+ const warnings=[];
+ if(clipped)warnings.push('crop');
+ if(fill)warnings.push('fill');
+ if(Number.isFinite(photo.sharpness)&&photo.sharpness<3)warnings.push('blur');
+ return warnings;
+}
 function reviewProblemPhotos(){
  if(app.loading||app.exporting)return;
  const settings=readSettings(),{w,h}=targetSize(settings),tiles=makeLayout(settings,w,h);
  const sc=Math.min(1,1280/Math.max(w,h)),W=Math.round(w*sc),H=Math.round(h*sc);
  const edge=settings.blendShape==='organic'?organicBlendEdge(tiles,W,H,settings.blend):sharedBlendEdge(tiles,W,H,settings.blend),referenceEdge=sharedBlendEdge(tiles,W,H,24);
- const issues=tiles.flatMap(tile=>{
-  if(tile.fillOnly)return [];
+ const issues=new Map();
+ for(const tile of tiles){
+  if(tile.fillOnly)continue;
   const b=tileBounds(tile,W,H,settings.blend,settings.blendShape==='organic'?Math.ceil(edge*1.5):edge,referenceEdge),plan=planPlacement(tile.p,b,settings);
   const fallback=hasPhotoFill(plan,b.r-b.x,b.b-b.y),{clipped}=plan;
-  return fallback||clipped?[{id:tile.p.id,fill:fallback,clipped}]:[];
- });
+  const warnings=photoWarnings(tile.p,{fill:fallback,clipped});
+  const previous=issues.get(tile.p.id)||new Set();
+  for(const warning of warnings)previous.add(warning);
+  issues.set(tile.p.id,previous);
+ }
  const job=openWorkflow('Problemfotos prüfen');
- workflowStatus(job,issues.length?'Wähle ein Foto. Der Motiv-Editor führt durch die Liste.':'Keine Problemfotos in der aktuellen Collage.');
- const nav=issues.map(issue=>issue.id);
- for(const {id,fill,clipped} of issues){
-  const photo=app.photos.find(p=>p.id===id);
-  if(!photo)continue;
-  const reasons=[...(clipped?[trUI('Motiv am Rand')]:[]),...(fill?[trUI('Hintergrundfüllung')]:[])];
+ const photos=app.photos.filter(p=>issues.has(p.id));
+ const labels={crop:'Motiv am Rand',fill:'Hintergrundfüllung',blur:'Geringe Schärfe oder wenig Details',eyes:'Möglicherweise geschlossene Augen'};
+ function renderIssues(){
+ $('workflowGrid').replaceChildren();
+ const rank=p=>['eyes','crop','blur','fill'].findIndex(key=>issues.get(p.id).has(key));
+ const ordered=photos.filter(p=>issues.get(p.id).size).sort((a,b)=>rank(a)-rank(b));
+ const nav=ordered.map(p=>p.id);
+ workflowStatus(job,nav.length?'Wähle ein Foto. Der Motiv-Editor führt durch die Liste.':'Keine Problemfotos in der aktuellen Collage.');
+ for(const photo of ordered){
+  const reasons=Array.from(issues.get(photo.id),key=>trUI(labels[key]));
   const {img,card}=workflowCard(photo.name+' · '+reasons.join(' · '),{kind:'workflow-card review-card',action:()=>{
    $('workflowDialog').close();openFocus(photo,nav);
   }});
-  img.src=photo.thumb;img.hidden=false;card.disabled=false;
+  if(rank(photo)<3)card.classList.add('warning');
+  img.loading='lazy';img.src=photo.thumb;img.hidden=false;card.disabled=false;
  }
+ }
+ renderIssues();
+ if(!photos.length)return;
+ $('workflowActions').append(createEl('span','sub',trUI('Lädt MediaPipe von jsDelivr und das Modell von Google. Fotos bleiben lokal.')));
+ const check=workflowButton('Augen prüfen',async()=>{
+  check.disabled=true;
+  workflowStatus(job,'Augenprüfung wird geladen …');
+  let detector,failed=0,detected=0,noFace=0,flagged=0;
+  try{
+   const loading=loadEyeDetector();
+   try{detector=await withTimeout(loading,45000)}
+   catch(error){loading.then(model=>model.close?.(),()=>{});throw error}
+   for(const [index,photo] of photos.entries()){
+    if(!workflowCurrent(job))return;
+    workflowStatus(job,trUI('Augen prüfen')+' · '+(index+1)+' / '+photos.length);
+    try{
+     const {im,release}=await decode(photo.file);
+     try{
+      if(!workflowCurrent(job))return;
+      const {w,h}=dimensions(im),scale=Math.min(1,1600/Math.max(w,h));
+      const input=scale===1?im:cv(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
+      if(input!==im)input.getContext('2d').drawImage(im,0,0,input.width,input.height);
+      const faces=detector.detect(input).faceBlendshapes;
+      if(input!==im)input.width=input.height=1;
+      detected+=faces.length;
+      if(!faces.length)noFace++;
+      const warnings=issues.get(photo.id);
+      warnings.delete('eyes');
+      if(faces.some(face=>hasClosedEyes(face.categories))){warnings.add('eyes');flagged++}
+     }finally{release()}
+    }catch{failed++}
+    await sleep();
+   }
+   if(!workflowCurrent(job))return;
+   renderIssues();
+   const summary=[trUI('Augenprüfung abgeschlossen'),trUI('Gesichter')+' '+detected,trUI('Auffällige Fotos')+' '+flagged];
+   if(noFace)summary.push(trUI('Ohne erkanntes Gesicht')+' '+noFace);
+   if(failed)summary.push(trUI('Nicht geprüft')+' '+failed);
+   workflowStatus(job,summary.join(' · '));
+   check.disabled=failed===0;
+  }catch{
+   workflowStatus(job,'Augenprüfung fehlgeschlagen. Internetverbindung prüfen und erneut versuchen.');
+   check.disabled=false;
+  }finally{detector?.close?.()}
+ });
+ check.id='checkEyes';
 }
 $('reviewSubjects').onclick=reviewProblemPhotos;
+const paperSizes={A5:[148,210],A4:[210,297],A3:[297,420],A2:[420,594],A1:[594,841],A0:[841,1189],photo:[100,150],poster:[300,400],large:[500,700]};
+let printTimer;
+function printPlan(){
+ if(!$('printForm').checkValidity())return null;
+ const [short,long]=paperSizes[$('paper').value],portrait=$('printOrientation').value==='portrait';
+ const extra=2*Number($('bleed').value),dpi=Number($('printDpi').value);
+ const width=(portrait?short:long)+extra,height=(portrait?long:short)+extra;
+ const effective=Math.min(dpi,8000*25.4/(long+extra));
+ return {width,height,w:Math.round(width*effective/25.4),h:Math.round(height*effective/25.4),effective,limited:effective<dpi};
+}
+function checkPrintSources(plan){
+ if(!$('printDialog').open||!app.photos.length)return;
+ const {w,h,effective}=plan,s={...readSettings(),ratio:'custom',customW:w,customH:h};
+ const tiles=makeLayout(s,w,h);
+ if(!tiles.length){$('printStock').textContent=tiles.separationFailed?trUI('Keine passende Anordnung gefunden'):'';return}
+ const edge=s.blendShape==='organic'?Math.ceil(1.5*organicBlendEdge(tiles,w,h,s.blend)):sharedBlendEdge(tiles,w,h,s.blend);
+ const reference=sharedBlendEdge(tiles,w,h,24);
+ const resolutions=tiles.filter(t=>!t.fillOnly).map(t=>{
+  const placement=planPlacement(t.p,tileBounds(t,w,h,s.blend,edge,reference),s);
+  return effective*Math.min(t.p.w/placement.w,t.p.h/placement.h);
+ });
+ const low=resolutions.filter(v=>v<effective-.5);
+ $('printStock').textContent=low.length?trUI('Fotos unter der Ausgabeauflösung')+' · '+low.length+' / '+resolutions.length+' · '+trUI('Niedrigste Fotoauflösung')+' ≈ '+Math.round(Math.min(...low))+' DPI':trUI('Die Originalfotos reichen für diese Auflösung aus.');
+}
+function refreshPrint(){
+ clearTimeout(printTimer);
+ const plan=printPlan();
+ $('applyPrint').disabled=!plan;$('printStock').textContent='';
+ if(!plan){$('printResult').textContent=trUI('Bitte 72–1200 DPI und 0–30 mm Beschnitt eingeben.');return}
+ const {width,height,w,h,effective,limited}=plan;
+ $('printResult').textContent=trUI('Außenmaß')+' '+width+' × '+height+' mm · '+w+' × '+h+' px · '+Math.round(effective)+' DPI'+(limited?' · '+trUI('Auf 8000 px begrenzt'):'');
+ printTimer=setTimeout(()=>checkPrintSources(plan),160);
+}
+$('printAssistant').onclick=()=>{$('printDialog').showModal();refreshPrint()};
+$('closePrint').onclick=()=>$('printDialog').close();
+$('printForm').oninput=refreshPrint;
+$('printForm').onsubmit=e=>{
+ e.preventDefault();const plan=printPlan();if(!plan)return;
+ rememberEdit();$('ratio').value='custom';$('customW').value=plan.w;$('customH').value=plan.h;
+ $('printDialog').close();queuePreview(0);
+};
 const outputPresets=[
  {id:'print',label:'Druck',w:4000,h:2667},
  {id:'square',label:'Quadrat',w:1080,h:1080},
@@ -4169,6 +4587,7 @@ if(typeof ResizeObserver==='function')new ResizeObserver(drawPreviewPins).observ
 document.addEventListener('keydown',e=>{if(handleFocusNavigation(e))return;if(!$('focusDialog').hidden&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoRegion').click();return}if(!$('focusDialog').hidden&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();if(!$('nextPhoto').disabled)moveFocus(1);else{commitFocus();$('focusDialog').hidden=true}return}if(!$('focusDialog').hidden&&e.key==='Enter'&&!['BUTTON','SELECT'].includes(e.target.tagName)){e.preventDefault();commitFocus();$('focusDialog').hidden=true;return}if(e.key==='Escape'){$('focusDialog').hidden=true;closeZoom()}});
 try{useSettings(JSON.parse((localStorage.getItem('mosaumioSettings')??localStorage.getItem('fotofusionSettings')))||FF_EMBEDDED.settings)}catch{}initPanels();initPanelResizers();initSettingHelp();syncUI();updateList();showUpdateState(updateState);receiveUpdateProject();editHistory.current=editSnapshot();
 try{if(localStorage.getItem(releaseNotesKey)!==releaseNotesIdentity)openReleaseNotes($('updatesBtn'))}catch{openReleaseNotes($('updatesBtn'))}
+initBackup();
 if(!FF_EMBEDDED.models&&typeof fetch==='function'){
  if(globalThis.navigator?.onLine===false)window.addEventListener('online',checkUpdates,{once:true});
  checkUpdates();

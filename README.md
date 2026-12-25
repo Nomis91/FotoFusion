@@ -24,6 +24,14 @@ Mit **Fotos trennen** kannst du ähnliche Fotos in einer oder mehreren Gruppen z
 
 Unter **Motive** wählst du die Priorität vor dem Zeichnen oder änderst sie direkt am markierten Bereich. P1 hat den höchsten Vorrang und bleibt auch bei freiem Zuschnitt geschützt. P9 hat den niedrigsten Vorrang.
 
+### Serienbilder, Prüfung und Sicherung
+
+- **Fotos trennen → Ähnliche Fotos finden** vergleicht Helligkeitsmuster und Farben lokal. Prüfe die Vorschläge und wähle **Übernehmen**. Manuelle Gruppen bleiben erhalten.
+- Ziehe in der normalen Vorschau ein Foto auf ein anderes. Ein grüner Rahmen erlaubt den Tausch. Ein roter Rahmen schützt das Sternbild, Fixierungen oder Trenngruppen. Mit **Rückgängig** lässt sich der Tausch zurücknehmen.
+- **Problemfotos prüfen** zeigt mögliche Unschärfe, angeschnittene Motive und Hintergrundfüllung. **Augen prüfen** lädt auf Klick MediaPipe von jsDelivr und ein Modell von Google, auch bei Pack & Go. Pro Foto werden bis zu acht Gesichter ausgewertet. Kleine oder verdeckte Gesichter können übersehen werden. Prüfe die Hinweise mit der Lupe.
+- **Automatisch lokal sichern** in der Fotoleiste speichert nach einer kurzen Bearbeitungspause die letzte Projektfassung mit Originalfotos in IndexedDB. Öffne dieselbe HTML-Datei im selben Browserprofil, um die Sicherung wiederherzustellen. Ausschalten löscht sie nach Bestätigung. Browserdaten können gelöscht werden und Speicherplatz kann knapp werden. Speichere wichtige Projekte zusätzlich als Datei.
+- **Format und Auflösung → Druckassistent** berechnet die Pixelmaße einschließlich Beschnitt. Prüfe die erreichbare Auflösung und die Hinweise zu einzelnen Fotos. Übernimm die Pixelmaße und exportiere die Collage. Stelle im Druckdialog das angezeigte Außenmaß ein. Der Assistent schreibt keine DPI-Metadaten.
+
 Ältere Projektdateien mit der Endung `.fotofusion` lassen sich weiterhin öffnen.
 
 Die Fotos werden lokal verarbeitet. Die optionale KI lädt beim ersten Aktivieren öffentliche Modelldateien. **Pack & Go** kann sie für den Offline-Betrieb in die HTML-Datei einbetten. Hilfe, Diagnose und der Sprachschalter befinden sich direkt in der Anwendung.
@@ -47,6 +55,14 @@ Hover over a photo in the photo panel or tab to its controls to highlight its po
 Use **Keep photos apart** to place similar photos in one or more groups. Photos in the same group can touch at corners but cannot share an edge. If there is a conflict, shuffle again, unpin photos or edit the group. Image export stays disabled until the conflict is resolved.
 
 Under **Subjects**, set the priority before drawing or change it on an existing mark. P1 has the highest priority and remains protected even with free cropping. P9 has the lowest priority.
+
+### Burst shots, review and backups
+
+- **Keep photos apart → Find similar photos** compares brightness patterns and colors locally. Review the suggestions and select **Apply**. Manual groups are preserved.
+- Drag a photo onto another in the normal preview. A green outline allows the swap. A red outline protects a starred or pinned photo or a separation group. Use **Undo** to reverse the swap.
+- **Review problem photos** flags possible blur, cropped subjects and background fill. **Check eyes** downloads MediaPipe from jsDelivr and a model from Google on demand, even in Pack & Go. It checks up to eight faces per photo and may miss small or obscured faces. Use the magnifier to verify the results.
+- **Save locally automatically** in the photo panel keeps the latest project and originals in IndexedDB after a short pause in editing. Reopen the same HTML file in the same browser profile to restore it. Turning off backups deletes the copy after confirmation. Browser storage can be cleared or run out of space. Save important projects as files too.
+- **Print assistant** calculates pixel dimensions including bleed. Check the achievable resolution and individual photo warnings, apply the dimensions and export. Set the indicated outer dimensions in your print dialog. The assistant does not write DPI metadata.
 
 You can still open older project files with the `.fotofusion` extension.
 
@@ -83,6 +99,10 @@ Node.js und npm werden nur für die Tests benötigt. Generierte Testdateien lieg
 Node.js and npm are only needed for tests. Generated files go to `tests/.artifacts/` and are ignored by Git. AI tests use simulated model output.
 
 ### Stockfoto-Szenarien / Stock photo scenarios
+
+`npm run test:features` prüft die fünf neuen Funktionen in Chrome mit lokal erzeugten Testbildern. Der Aufruf ist in `npm run test:stock` enthalten.
+
+`npm run test:features` checks the five new features in Chrome using locally generated fixtures. It also runs as part of `npm run test:stock`.
 
 `npm run test:stock` prüft 20 Bedienabläufe in Chrome. Für 10, 20, 30 und 50 Bilder gibt es jeweils fünf Fälle: Favorit und Mischen, Motivschutz und Tastatur, Übergänge und Format, Suche und Seitenleisten sowie Export und Projektdatei. Die Fotos kommen von [Lorem Picsum](https://picsum.photos/) und bleiben in der ignorierten Testablage. GitHub Actions speichert den Bericht und die Quellenliste.
 

@@ -1,5 +1,20 @@
 # Änderungen / Changelog
 
+## 2.17.0
+### Deutsch
+- „Fotos trennen“ findet auf Wunsch ähnliche Serienbilder. Prüfe die vorgeschlagenen Gruppen und übernimm sie für die nächste Anordnung.
+- Ziehe in der normalen Vorschau ein Foto auf ein anderes, um ihre Plätze zu tauschen. Fixierungen, Sternbild und Trenngruppen bleiben geschützt. Rückgängig und Wiederholen sind verfügbar.
+- „Problemfotos prüfen“ weist auf geringe Schärfe und ungünstige Ausschnitte hin. Die optionale Augenprüfung lädt ein zusätzliches Modell und sucht lokal nach möglicherweise geschlossenen Augen.
+- „Automatisch lokal sichern“ speichert nach dem Einschalten Originalfotos und Bearbeitungen im Browser. Beim nächsten Öffnen kannst du die Sicherung wiederherstellen oder löschen.
+- Der Druckassistent berechnet Pixelmaße mit Beschnitt, berücksichtigt die Grenze von 8000 Pixeln und prüft die Auflösung der einzelnen Fotos.
+
+### English
+- “Keep photos apart” can suggest groups of similar burst shots. Review and apply the groups to separate those photos in the layout.
+- Drag one photo onto another in the normal preview to swap their positions. Pins, the starred photo and separation rules are respected. Undo and redo are supported.
+- “Review problem photos” flags low sharpness and problematic crops. The optional eye check downloads an additional model to look for potentially closed eyes locally.
+- Enable automatic local saving to keep originals and edits in your browser. Restore or delete the backup the next time you open the app.
+- The print assistant calculates pixel dimensions including bleed, accounts for the 8000-pixel limit and checks individual photo resolution.
+
 ## 2.16.0
 ### Deutsch
 - Große Collagen werden schneller neu gemischt. Mosaumio berechnet mögliche Aufteilungen effizienter und verwendet bereits berechnete Farben der Fotokanten erneut. Der Fortschrittsbalken zeigt auch Zwischenschritte an.
