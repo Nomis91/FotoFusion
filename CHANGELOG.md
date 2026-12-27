@@ -1,5 +1,12 @@
 # Änderungen / Changelog
 
+## 2.17.7
+### Deutsch
+- Die Fotoleiste scrollt nach der Auswahl zur markierten Zeile, auch wenn der Browser die Liste gerade neu aufbaut.
+
+### English
+- The photo list scrolls to the highlighted row even when the browser is rebuilding the list.
+
 ## 2.17.6
 ### Deutsch
 - Ein Klick auf ein Foto in der Collage zeigt und markiert es in der Fotoleiste. In der Vollbild-Vorschau führt der Klick zur Liste zurück. Bei aktiver Lupe fixiert oder löst er die Vergrößerung.

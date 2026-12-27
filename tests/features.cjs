@@ -29,17 +29,28 @@ const cases={
    await p.mouse.click(box.x+(x+w/2)*box.width,box.y+(y+h/2)*box.height);
   };
   await p.fill('#photoSearch','frame-');
-  await p.locator('#photoList').evaluate(list=>{
-   list.style.maxHeight='130px';
+  const sidebar=p.locator('#photoSidebar');
+  await sidebar.evaluate(panel=>{
+   const list=document.getElementById('photoList');
+   list.style.maxHeight='150px';
+   list.style.overflow='auto';
+   list.style.flexShrink='0';
+   panel.scrollTop=0;
    list.scrollTop=list.lastElementChild.dataset.photoId===String(app.layout[5].p.id)?0:list.scrollHeight;
   });
+  const inView=id=>{
+   const row=document.querySelector('#photoList [data-photo-id="'+id+'"]');
+   const box=row.getBoundingClientRect();
+   return [row.parentElement,document.getElementById('photoSidebar')].every(el=>{
+    const r=el.getBoundingClientRect();
+    return box.bottom>r.top&&box.top<r.bottom;
+   });
+  };
+  assert.equal(await p.evaluate(inView,id),false);
   await clickTile('#canvas',before[5]);
   const selected=p.locator('#photoList .photo[aria-current="true"]');
   assert.equal(await selected.locator('img').getAttribute('alt'),name);
-  assert.ok(await selected.evaluate(row=>{
-   const list=row.parentElement.getBoundingClientRect(),box=row.getBoundingClientRect();
-   return box.bottom>list.top&&box.top<list.bottom;
-  }));
+  await p.waitForFunction(inView,id);
   assert.equal(await p.inputValue('#photoSearch'),'frame-');
   await p.waitForTimeout(500);
   assert.ok(await p.isHidden('#zoomDialog'));
