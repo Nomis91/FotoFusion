@@ -20,6 +20,58 @@ const files=Array.from({length:6},(_,i)=>fixture(i));
 const ready=p=>p.waitForFunction(()=>app.layout?.length===6&&cleanPreview?.job===app.job);
 const layout=p=>p.evaluate(()=>app.layout.map(t=>[t.p.id,t.x,t.y,t.w,t.h]));
 const cases={
+ async selection(p){
+  const before=await layout(p);
+  const [id]=before[5];
+  const name=await p.evaluate(id=>app.photos.find(p=>p.id===id).name,id);
+  const clickTile=async(selector,tile)=>{
+   const box=await p.locator(selector).boundingBox(),[,x,y,w,h]=tile;
+   await p.mouse.click(box.x+(x+w/2)*box.width,box.y+(y+h/2)*box.height);
+  };
+  await p.fill('#photoSearch','frame-');
+  await p.locator('#photoList').evaluate(list=>{
+   list.style.maxHeight='130px';
+   list.scrollTop=list.lastElementChild.dataset.photoId===String(app.layout[5].p.id)?0:list.scrollHeight;
+  });
+  await clickTile('#canvas',before[5]);
+  const selected=p.locator('#photoList .photo[aria-current="true"]');
+  assert.equal(await selected.locator('img').getAttribute('alt'),name);
+  assert.ok(await selected.evaluate(row=>{
+   const list=row.parentElement.getBoundingClientRect(),box=row.getBoundingClientRect();
+   return box.bottom>list.top&&box.top<list.bottom;
+  }));
+  assert.equal(await p.inputValue('#photoSearch'),'frame-');
+  await p.waitForTimeout(500);
+  assert.ok(await p.isHidden('#zoomDialog'));
+  await p.fill('#photoSearch',name);
+  await p.selectOption('#photoFilter','omitted');
+  await p.click('#togglePhotos');
+  await p.click('#zoom');
+  await p.locator('#zoomImg').evaluate(img=>img.decode());
+  await clickTile('#zoomImg',before[0]);
+  await p.locator('#photoSidebar').waitFor();
+  await selected.waitFor();
+  assert.equal(await p.inputValue('#photoSearch'),'');
+  assert.equal(await p.inputValue('#photoFilter'),'all');
+  assert.ok(await p.isHidden('#zoomDialog'));
+  const expected=await p.evaluate(id=>app.photos.find(p=>p.id===id).name,before[0][0]);
+  assert.equal(await selected.locator('img').getAttribute('alt'),expected);
+  await p.fill('#photoSearch','frame');
+  assert.equal(await selected.locator('img').getAttribute('alt'),expected);
+  await p.selectOption('#photoFilter','used');
+  await clickTile('#canvas',before[3]);
+  assert.equal(await p.inputValue('#photoFilter'),'used');
+  assert.equal(await p.inputValue('#photoSearch'),'frame');
+  await clickTile('#canvas',before[0]);
+  await p.click('#zoom');await p.click('#zoomToggle');
+  await clickTile('#zoomImg',before[5]);
+  assert.ok(await p.evaluate(()=>loupe.pinned));
+  await p.keyboard.press('Escape');
+  assert.equal(await selected.locator('img').getAttribute('alt'),expected);
+  assert.equal(await p.locator('#photoList input:checked').count(),6);
+  assert.deepEqual(await layout(p),before);
+  assert.equal(await p.evaluate(()=>app.main),null);
+ },
  async similarity(p){
   await p.click('#separatePhotos');
   await p.click('#suggestGroups');

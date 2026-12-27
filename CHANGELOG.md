@@ -1,5 +1,12 @@
 # Änderungen / Changelog
 
+## 2.17.6
+### Deutsch
+- Ein Klick auf ein Foto in der Collage zeigt und markiert es in der Fotoleiste. In der Vollbild-Vorschau führt der Klick zur Liste zurück. Bei aktiver Lupe fixiert oder löst er die Vergrößerung.
+
+### English
+- Click a photo in the collage to reveal and highlight it in the photo list. In full screen, clicking returns to the list. With the magnifier active, clicking pins or releases the lens.
+
 ## 2.17.5
 ### Deutsch
 - Der automatische Offline-Test prüft die fertige Release-Datei mit den eingebetteten KI-Modellen. Die Entwicklungsversion meldet fehlende Augenprüfungsdateien bei getrennter Verbindung sofort.
