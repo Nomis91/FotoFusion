@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.18.1
+### Deutsch
+- Mosaumio gibt es als Windows-App für x64. Entpacke die ZIP-Datei vollständig und starte Mosaumio.exe. Die KI läuft lokal über die mitgelieferten Modelle.
+- Der Windows-Build kompiliert die App in einem eigenen Arbeitsordner und protokolliert Compilerfehler.
+
+### English
+- Mosaumio is available as a Windows x64 app. Extract the complete ZIP and launch Mosaumio.exe. AI runs locally with the included models.
+- The Windows build compiles the app in its own working directory and reports compiler diagnostics.
+
 ## 2.18.0
 ### Deutsch
 - Mosaumio gibt es als Windows-App für x64. Entpacke die ZIP-Datei vollständig und starte Mosaumio.exe. Die KI läuft lokal über die mitgelieferten Modelle.

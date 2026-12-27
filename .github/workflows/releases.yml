@@ -113,8 +113,10 @@ jobs:
                   writeFileSync(join(dir,path),git('show',sha+':'+path));
                 }
                 const zip=join(work,brand+'-'+version+'-Windows-x64.zip');
+                const windowsEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>
+                  /^(PATH|SystemRoot|windir|SystemDrive|ComSpec|ProgramFiles|ProgramFiles\(x86\)|ProgramW6432|ProgramData|USERPROFILE|APPDATA|LOCALAPPDATA|TEMP|TMP|PROCESSOR_ARCHITECTURE|PATHEXT|PSModulePath|NUMBER_OF_PROCESSORS|OS|USERNAME)$/i.test(key)));
                 execFileSync('pwsh',['-NoProfile','-File',join(dir,'desktop','build.ps1'),'-Html',asset,'-OutputZip',zip],{
-                  env:{PATH:process.env.PATH,SystemRoot:process.env.SystemRoot,TEMP:work,TMP:work,USERPROFILE:process.env.USERPROFILE,LOCALAPPDATA:process.env.LOCALAPPDATA,APPDATA:process.env.APPDATA},
+                  env:windowsEnv,
                   stdio:'inherit'
                 });
                 assets.push(zip);
