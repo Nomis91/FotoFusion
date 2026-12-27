@@ -1,5 +1,13 @@
 # Mosaumio
 
+## Windows-App / Windows desktop
+
+**Deutsch** · Unter [Releases](https://github.com/Nomis91/FotoFusion/releases/latest) die Datei `Mosaumio-<Version>-Windows-x64.zip` laden. Alle Dateien in einen eigenen Ordner entpacken und **Mosaumio.exe** starten. Die DLLs und Mosaumio.html gehören zusammen in diesen Ordner. Die App verwendet Windows 10 oder 11 (x64), .NET Framework 4.8 und die [WebView2-Laufzeit](https://developer.microsoft.com/microsoft-edge/webview2/). Die KI funktioniert offline. Speichere dein Projekt vor einem Update und öffne es nach dem Entpacken in der neuen Version. Für Updates und GitHub-Links wird eine Internetverbindung benötigt.
+
+**English** · Download `Mosaumio-<version>-Windows-x64.zip` from [Releases](https://github.com/Nomis91/FotoFusion/releases/latest). Extract all files into one folder and run **Mosaumio.exe**. Keep the DLLs and Mosaumio.html together. The app uses Windows 10 or 11 (x64), .NET Framework 4.8 and the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). AI works offline. Save your project before updating and reopen it in the newly extracted version. Updates and GitHub links use the internet.
+
+**Build** · Windows x64, Node.js 22, PowerShell · `npm run build:windows`. The build verifies the WebView2 SDK checksum and includes its license and notices in the ZIP.
+
 **Offline-Release** · Die Datei `Mosaumio.html` aus den Release-Downloads funktioniert eigenständig. Der Quellstand im Repository lädt bei Bedarf externe Dateien nach. `npm run build` erzeugt `Mosaumio-offline.html` mit Node.js 22 und prüft alle Downloads anhand von `scripts/assets.json`. Mit einem Testporträt aus `npm run test:catalog` und Chrome prüft `npm run test:offline` die KI ohne Netz. Nur für den bewussten Wechsel von Abhängigkeiten die Quellen prüfen und die Prüfsummen mit `node scripts/embed.cjs Mosaumio-offline.html --lock` erneuern.
 
 **Offline release** · Download the standalone `Mosaumio.html` from Releases. The development source fetches missing files on demand. With Node.js 22, `npm run build` verifies every download against `scripts/assets.json` and creates `Mosaumio-offline.html`. Run `npm run test:catalog` followed by `npm run test:offline` to test local inference in Chrome. Only regenerate the lock after reviewing upstream changes.

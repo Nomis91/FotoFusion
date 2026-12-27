@@ -36,6 +36,14 @@ if(requests.length!==1||!requests[0].endsWith('/releases/latest'))throw Error('U
 const filename='Mosaumio-'+nextVersion+'.html';
 const asset={name:filename,state:'uploaded',browser_download_url:download.replace('Mosaumio.html',filename)};
 latest.assets.unshift(asset);
+context.chrome={webview:{}};
+if((await t.findUpdate(undefined,installedVersion)).state!=='noAsset')throw Error('Desktop offered a browser file');
+const desktopName='Mosaumio-'+nextVersion+'-Windows-x64.zip';
+latest.assets.push({name:desktopName,state:'uploaded',browser_download_url:download.replace('Mosaumio.html',desktopName)});
+const desktop=await t.findUpdate(undefined,installedVersion);
+if(desktop.filename!==desktopName||!desktop.download.endsWith('/'+desktopName))throw Error('Desktop ZIP missing');
+latest.assets.pop();
+delete context.chrome;
 await t.checkUpdates();
 if(E.get('downloadUpdate').href!==asset.browser_download_url||E.get('downloadUpdate').download!==filename)throw Error('Versioned release was not preferred');
 latest.assets.shift();

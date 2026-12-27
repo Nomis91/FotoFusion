@@ -11,7 +11,7 @@ permissions:
 jobs:
   release:
     if: github.ref == 'refs/heads/main' && !github.event.deleted
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - name: Check out commit history
         uses: actions/checkout@v4
@@ -55,6 +55,7 @@ jobs:
               const file=brand+'.html';
               if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Invalid release version');
               const asset=join(work,brand+'-'+version+'.html');
+              const assets=[asset];
               const source=git('show',sha+':'+file);
               const marker='<meta id="ffReleaseBuild" name="mosaumio-release" content="">';
               const html=source.toString('utf8');
@@ -97,22 +98,36 @@ jobs:
                 }
                 writeFileSync(join(dir,file),releaseAsset);
                 execFileSync(process.execPath,[join(dir,'scripts/embed.cjs'),asset],{
-                  env:{PATH:process.env.PATH},stdio:'inherit'
+                  env:{PATH:process.env.PATH,SystemRoot:process.env.SystemRoot,TEMP:work,TMP:work},stdio:'inherit'
                 });
                 const built=readFileSync(asset,'utf8');
                 if(!built.includes('id="ffPackData" type="application/json">{"libs":')||
                    !built.includes('"vision_wasm_nosimd_internal":')||!built.includes('"task":"'))
                   throw Error('Incomplete offline release');
               }else writeFileSync(asset,releaseAsset);
+              if(spawnSync('git',['cat-file','-e',sha+':desktop/build.ps1']).status===0){
+                const dir=join(work,sha);
+                const {mkdirSync}=require('node:fs');
+                mkdirSync(join(dir,'desktop'),{recursive:true});
+                for(const path of ['desktop/build.ps1','desktop/Mosaumio.cs']){
+                  writeFileSync(join(dir,path),git('show',sha+':'+path));
+                }
+                const zip=join(work,brand+'-'+version+'-Windows-x64.zip');
+                execFileSync('pwsh',['-NoProfile','-File',join(dir,'desktop','build.ps1'),'-Html',asset,'-OutputZip',zip],{
+                  env:{PATH:process.env.PATH,SystemRoot:process.env.SystemRoot,TEMP:work,TMP:work,USERPROFILE:process.env.USERPROFILE,LOCALAPPDATA:process.env.LOCALAPPDATA,APPDATA:process.env.APPDATA},
+                  stdio:'inherit'
+                });
+                assets.push(zip);
+              }
               const notes=join(work,'notes.md');
               writeFileSync(notes,releaseNotes);
 
               const latest=gh('api','repos/'+GH_REPO+'/git/ref/heads/main','--jq','.object.sha').trim()===sha;
               if(existing.status===0){
-                gh('release','upload',tag,asset,'--clobber');
+                gh('release','upload',tag,...assets,'--clobber');
                 gh('release','edit',tag,'--draft=false','--notes-file',notes,'--latest='+latest);
               }else{
-                gh('release','create',tag,asset,'--target',sha,
+                gh('release','create',tag,...assets,'--target',sha,
                   '--title',brand+' '+version+' ('+sha.slice(0,7)+')',
                   '--notes-file',notes,'--latest='+latest);
               }
