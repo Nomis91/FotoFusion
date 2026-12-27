@@ -1,5 +1,12 @@
 # Änderungen / Changelog
 
+## 2.17.8
+### Deutsch
+- Die HTML-Datei im Release trägt jetzt die Versionsnummer im Dateinamen.
+
+### English
+- The release HTML filename now includes the version number.
+
 ## 2.17.7
 ### Deutsch
 - Die Fotoleiste scrollt nach der Auswahl zur markierten Zeile, auch wenn der Browser die Liste gerade neu aufbaut.

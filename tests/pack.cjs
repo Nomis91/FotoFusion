@@ -33,6 +33,12 @@ context.fetch=async (url,options)=>{
 await t.checkUpdates();
 if(E.get('updatesBtn').textContent!=='Update available'||E.get('downloadUpdate').hidden||E.get('downloadUpdate').href!==download)throw Error('Update download was not offered');
 if(requests.length!==1||!requests[0].endsWith('/releases/latest'))throw Error('Update was downloaded before user approval');
+const filename='Mosaumio-'+nextVersion+'.html';
+const asset={name:filename,state:'uploaded',browser_download_url:download.replace('Mosaumio.html',filename)};
+latest.assets.unshift(asset);
+await t.checkUpdates();
+if(E.get('downloadUpdate').href!==asset.browser_download_url||E.get('downloadUpdate').download!==filename)throw Error('Versioned release was not preferred');
+latest.assets.shift();
 if(E.get('updateNotice').hidden||E.get('updateNoticeText').textContent!=='Mosaumio '+nextVersion+' is available.')throw Error('Missing update notice');
 if((await t.findUpdate(undefined,'999.0.0',oldBuild)).state!=='current')throw Error('A downgrade was offered');
 if((await t.findUpdate(undefined,nextVersion,newBuild)).state!=='current')throw Error('The installed build was offered again');

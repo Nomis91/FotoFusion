@@ -53,7 +53,8 @@ jobs:
               const {name,version}=JSON.parse(git('show',sha+':package.json'));
               const brand=name==='mosaumio'?'Mosaumio':'FotoFusion';
               const file=brand+'.html';
-              const asset=join(work,file);
+              if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Invalid release version');
+              const asset=join(work,brand+'-'+version+'.html');
               const source=git('show',sha+':'+file);
               const marker='<meta id="ffReleaseBuild" name="mosaumio-release" content="">';
               const html=source.toString('utf8');
