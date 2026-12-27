@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.17.4
+### Deutsch
+- Die Release-Datei enthält die KI-Bibliotheken, Modelle und die Augenprüfung inklusive WebAssembly. Alle Analysen funktionieren schon beim ersten Start offline.
+- Pack & Go übernimmt die eingebetteten Dateien direkt. Auch bei der Projektübergabe aus einem vollständigen Release bleiben sie verfügbar.
+
+### English
+- The release includes all AI libraries, models and eye checks with WebAssembly. Analysis works offline from the first launch.
+- Pack & Go reuses the embedded files. Project handoff from a complete release also carries them forward.
+
 ## 2.17.3
 ### Deutsch
 - Randfotos schließen direkt mit der Außenkante ab. Nur zwischen benachbarten Fotos bleiben weiche Übergänge und ein Sicherheitsabstand.

@@ -33,7 +33,7 @@ jobs:
           const {join}=require('node:path');
           const {BEFORE='',AFTER,GH_REPO}=process.env;
 
-          const git=(...args)=>execFileSync('git',args);
+          const git=(...args)=>execFileSync('git',args,{maxBuffer:128*1024*1024});
           const gh=(...args)=>execFileSync('gh',args,{encoding:'utf8'});
           const commits=(!BEFORE||/^0+$/.test(BEFORE))
             ? [AFTER]
@@ -85,7 +85,24 @@ jobs:
                     '\n\n### English\n\n'+localized.en.map(line=>'- '+line).join('\n')+'\n\n'+commitNotes;
                 }
               }
-              writeFileSync(asset,releaseAsset);
+              // Use the builder, lock and version from the commit being released.
+              // Download code runs without the release credential.
+              if(spawnSync('git',['cat-file','-e',sha+':scripts/embed.cjs']).status===0){
+                const {mkdirSync,readFileSync}=require('node:fs');
+                const dir=join(work,sha);
+                mkdirSync(join(dir,'scripts'),{recursive:true});
+                for(const path of ['scripts/embed.cjs','scripts/assets.json','package.json']){
+                  writeFileSync(join(dir,path),git('show',sha+':'+path));
+                }
+                writeFileSync(join(dir,file),releaseAsset);
+                execFileSync(process.execPath,[join(dir,'scripts/embed.cjs'),asset],{
+                  env:{PATH:process.env.PATH},stdio:'inherit'
+                });
+                const built=readFileSync(asset,'utf8');
+                if(!built.includes('id="ffPackData" type="application/json">{"libs":')||
+                   !built.includes('"vision_wasm_nosimd_internal":')||!built.includes('"task":"'))
+                  throw Error('Incomplete offline release');
+              }else writeFileSync(asset,releaseAsset);
               const notes=join(work,'notes.md');
               writeFileSync(notes,releaseNotes);
 

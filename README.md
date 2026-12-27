@@ -1,5 +1,9 @@
 # Mosaumio
 
+**Offline-Release** · Die Datei `Mosaumio.html` aus den Release-Downloads funktioniert eigenständig. Der Quellstand im Repository lädt bei Bedarf externe Dateien nach. `npm run build` erzeugt `Mosaumio-offline.html` mit Node.js 22 und prüft alle Downloads anhand von `scripts/assets.json`. Mit einem Testporträt aus `npm run test:catalog` und Chrome prüft `npm run test:offline` die KI ohne Netz. Nur für den bewussten Wechsel von Abhängigkeiten die Quellen prüfen und die Prüfsummen mit `node scripts/embed.cjs Mosaumio-offline.html --lock` erneuern.
+
+**Offline release** · Download the standalone `Mosaumio.html` from Releases. The development source fetches missing files on demand. With Node.js 22, `npm run build` verifies every download against `scripts/assets.json` and creates `Mosaumio-offline.html`. Run `npm run test:catalog` followed by `npm run test:offline` to test local inference in Chrome. Only regenerate the lock after reviewing upstream changes.
+
 **Portable Fotocollagen mit Motivschutz und weichen Übergängen.**
 
 **Portable photo collages with subject protection and soft blending.**
@@ -28,13 +32,13 @@ Unter **Motive** wählst du die Priorität vor dem Zeichnen oder änderst sie di
 
 - **Fotos trennen → Ähnliche Fotos finden** vergleicht Helligkeitsmuster und Farben lokal. Prüfe die Vorschläge und wähle **Übernehmen**. Manuelle Gruppen bleiben erhalten.
 - Ziehe in der normalen Vorschau ein Foto auf ein anderes. Ein grüner Rahmen erlaubt den Tausch. Ein roter Rahmen schützt das Sternbild, Fixierungen oder Trenngruppen. Mit **Rückgängig** lässt sich der Tausch zurücknehmen.
-- **Problemfotos prüfen** zeigt mögliche Unschärfe, angeschnittene Motive und Hintergrundfüllung. **Augen prüfen** lädt auf Klick MediaPipe von jsDelivr und ein Modell von Google, auch bei Pack & Go. Pro Foto werden bis zu acht Gesichter ausgewertet. Kleine oder verdeckte Gesichter können übersehen werden. Prüfe die Hinweise mit der Lupe.
+- **Problemfotos prüfen** zeigt mögliche Unschärfe, angeschnittene Motive und Hintergrundfüllung. **Augen prüfen** verwendet das eingebettete MediaPipe-Modell. Pro Foto werden bis zu acht Gesichter ausgewertet. Kleine oder verdeckte Gesichter können übersehen werden. Prüfe die Hinweise mit der Lupe.
 - **Automatisch lokal sichern** in der Fotoleiste speichert nach einer kurzen Bearbeitungspause die letzte Projektfassung mit Originalfotos in IndexedDB. Öffne dieselbe HTML-Datei im selben Browserprofil, um die Sicherung wiederherzustellen. Ausschalten löscht sie nach Bestätigung. Browserdaten können gelöscht werden und Speicherplatz kann knapp werden. Speichere wichtige Projekte zusätzlich als Datei.
 - **Format und Auflösung → Druckassistent** berechnet die Pixelmaße einschließlich Beschnitt. Prüfe die erreichbare Auflösung und die Hinweise zu einzelnen Fotos. Übernimm die Pixelmaße und exportiere die Collage. Stelle im Druckdialog das angezeigte Außenmaß ein. Der Assistent schreibt keine DPI-Metadaten.
 
 Ältere Projektdateien mit der Endung `.fotofusion` lassen sich weiterhin öffnen.
 
-Die Fotos werden lokal verarbeitet. Die optionale KI lädt beim ersten Aktivieren öffentliche Modelldateien. **Pack & Go** kann sie für den Offline-Betrieb in die HTML-Datei einbetten. Hilfe, Diagnose und der Sprachschalter befinden sich direkt in der Anwendung.
+Die Fotos werden lokal verarbeitet. Die HTML-Datei aus dem Release enthält TensorFlow.js, COCO-SSD, BlazeFace, MediaPipe und alle Modelle einschließlich beider WebAssembly-Varianten. Auch Pack & Go funktioniert vom ersten Start an offline. Hilfe, Diagnose und der Sprachschalter befinden sich direkt in der Anwendung.
 
 Beim Start prüft Mosaumio auf GitHub nach Updates und zeigt eine verfügbare Version in der Kopfleiste an. Der Download startet erst auf Klick und speichert eine separate HTML-Datei. Ein Offline-Paket prüft Updates nur, wenn du den Update-Dialog öffnest oder dort erneut prüfst.
 
@@ -60,13 +64,13 @@ Under **Subjects**, set the priority before drawing or change it on an existing 
 
 - **Keep photos apart → Find similar photos** compares brightness patterns and colors locally. Review the suggestions and select **Apply**. Manual groups are preserved.
 - Drag a photo onto another in the normal preview. A green outline allows the swap. A red outline protects a starred or pinned photo or a separation group. Use **Undo** to reverse the swap.
-- **Review problem photos** flags possible blur, cropped subjects and background fill. **Check eyes** downloads MediaPipe from jsDelivr and a model from Google on demand, even in Pack & Go. It checks up to eight faces per photo and may miss small or obscured faces. Use the magnifier to verify the results.
+- **Review problem photos** flags possible blur, cropped subjects and background fill. **Check eyes** uses the embedded MediaPipe model. It checks up to eight faces per photo and may miss small or obscured faces. Use the magnifier to verify the results.
 - **Save locally automatically** in the photo panel keeps the latest project and originals in IndexedDB after a short pause in editing. Reopen the same HTML file in the same browser profile to restore it. Turning off backups deletes the copy after confirmation. Browser storage can be cleared or run out of space. Save important projects as files too.
 - **Print assistant** calculates pixel dimensions including bleed. Check the achievable resolution and individual photo warnings, apply the dimensions and export. Set the indicated outer dimensions in your print dialog. The assistant does not write DPI metadata.
 
 You can still open older project files with the `.fotofusion` extension.
 
-Photos are processed locally. The optional AI downloads public model files when first enabled. **Pack & Go** can embed them in the HTML file for offline use. Help, diagnostics, and the language selector are built into the app.
+Photos are processed locally. The release HTML includes TensorFlow.js, COCO-SSD, BlazeFace, MediaPipe and their models, including both WebAssembly variants. Pack & Go also works offline on first launch. Help, diagnostics, and the language selector are built into the app.
 
 Mosaumio checks for updates on GitHub at startup and shows any available version in the header. The download starts only after you click and saves a separate HTML file. An offline bundle checks for updates only when you open the update dialog or check again from there.
 
@@ -94,9 +98,9 @@ npm install
 npm test
 ```
 
-Node.js und npm werden nur für die Tests benötigt. Generierte Testdateien liegen in `tests/.artifacts/` und werden von Git ignoriert. Die KI-Tests verwenden simulierte Modellausgaben.
+Node.js und npm werden für den Release-Build und die Tests benötigt. Generierte Testdateien liegen in `tests/.artifacts/` und werden von Git ignoriert. Die Tests in `npm test` verwenden simulierte Modellergebnisse. `npm run test:offline` nutzt die eingebetteten Modelle.
 
-Node.js and npm are only needed for tests. Generated files go to `tests/.artifacts/` and are ignored by Git. AI tests use simulated model output.
+Node.js and npm are used for building releases and running tests. Generated files go to `tests/.artifacts/` and are ignored by Git. The default suite uses simulated AI results. The offline test runs the embedded models.
 
 ### Stockfoto-Szenarien / Stock photo scenarios
 

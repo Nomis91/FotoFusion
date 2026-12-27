@@ -1,9 +1,12 @@
 {
   "name": "mosaumio",
-  "version": "2.17.3",
+  "version": "2.17.4",
   "private": true,
   "description": "Portable Fotocollagen mit Motivschutz / Portable photo collages with subject protection",
   "scripts": {
+    "build": "node scripts/embed.cjs Mosaumio-offline.html",
+    "test:offline": "node tests/offline.cjs Mosaumio-offline.html",
+    "test:catalog": "node tests/support/stock-catalog.cjs",
     "test": "node tests/fixtures.cjs && node tests/protection.cjs && node tests/pack.cjs",
     "test:features": "node tests/features.cjs",
     "test:catalog": "node tests/support/stock-catalog.cjs",
