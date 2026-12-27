@@ -1,5 +1,12 @@
 # Änderungen / Changelog
 
+## 2.18.2
+### Deutsch
+- Die Windows-App heißt Mosaumio-2.18.2.exe. Die Dateieigenschaften zeigen die Datei- und Produktversion.
+
+### English
+- The Windows app is named Mosaumio-2.18.2.exe. File properties show the file and product versions.
+
 ## 2.18.1
 ### Deutsch
 - Mosaumio gibt es als Windows-App für x64. Entpacke die ZIP-Datei vollständig und starte Mosaumio.exe. Die KI läuft lokal über die mitgelieferten Modelle.

@@ -6,6 +6,7 @@ const {join,resolve}=require('node:path');
 const assert=require('node:assert/strict');
 const {artifact}=require('./support/paths.cjs');
 const version=require('../package.json').version;
+assert.equal(require('node:path').basename(process.argv[2]),'Mosaumio-'+version+'.exe');
 (async()=>{
  const profile=await fs.mkdtemp(artifact('desktop-'));
  const child=spawn(resolve(process.argv[2]),[],{windowsHide:true,env:{...process.env,

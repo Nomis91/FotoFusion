@@ -26,13 +26,25 @@ try {
     Copy-Item "$work/sdk/LICENSE.txt" "$dist/WebView2-LICENSE.txt"
     Copy-Item "$work/sdk/NOTICE.txt" "$dist/WebView2-NOTICE.txt"
     Copy-Item -LiteralPath $Html -Destination "$dist/Mosaumio.html"
-    Set-Content "$work/version.cs" -Encoding ASCII -Value "[assembly:System.Reflection.AssemblyVersion(""$version.0"")]"
+    $exe = "Mosaumio-$version.exe"
+    Set-Content "$work/version.cs" -Encoding ASCII -Value @"
+using System.Reflection;
+[assembly: AssemblyTitle("Mosaumio")]
+[assembly: AssemblyProduct("Mosaumio")]
+[assembly: AssemblyVersion("$version.0")]
+[assembly: AssemblyFileVersion("$version.0")]
+[assembly: AssemblyInformationalVersion("$version")]
+"@
     Copy-Item "$PSScriptRoot/Mosaumio.cs" "$work/Mosaumio.cs"
     Push-Location $work
     try {
-        $diagnostics = & $compiler /nologo /target:winexe /platform:x64 /codepage:65001 /optimize+ /out:dist\Mosaumio.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:dist\Microsoft.Web.WebView2.Core.dll /r:dist\Microsoft.Web.WebView2.WinForms.dll version.cs Mosaumio.cs 2>&1
+        $diagnostics = & $compiler /nologo /target:winexe /platform:x64 /codepage:65001 /optimize+ "/out:dist\$exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:dist\Microsoft.Web.WebView2.Core.dll /r:dist\Microsoft.Web.WebView2.WinForms.dll version.cs Mosaumio.cs 2>&1
         if ($LASTEXITCODE -ne 0) { throw "Windows compilation failed ($LASTEXITCODE) $diagnostics" }
     } finally { Pop-Location }
+    $info = (Get-Item -LiteralPath (Join-Path $dist $exe)).VersionInfo
+    if ($info.FileVersion -ne "$version.0" -or $info.ProductVersion -ne $version -or $info.OriginalFilename -ne $exe) {
+        throw "Unexpected Windows version metadata for $exe"
+    }
     Compress-Archive -Path "$dist/*" -DestinationPath $OutputZip -Force
 } finally {
     if ((Split-Path $work -Leaf) -match '^mosaumio-[a-f0-9-]{36}$') { Remove-Item -LiteralPath $work -Recurse -Force }
