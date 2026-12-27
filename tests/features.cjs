@@ -65,7 +65,7 @@ const cases={
   await p.context().setOffline(true);
   await p.waitForFunction(()=>!navigator.onLine);
   await p.click('#checkEyes');
-  assert.match(await p.locator('#workflowStatus').innerText(),/fehlgeschlagen/i);
+  await p.locator('#workflowStatus').filter({hasText:/fehlgeschlagen/i}).waitFor();
   assert.ok(await p.isEnabled('#checkEyes'));
   await p.context().setOffline(false);
   await p.evaluate(()=>{window.mockCalls=0;loadEyeDetector=async()=>({detect:()=>({faceBlendshapes:[{categories:['eyeBlinkLeft','eyeBlinkRight'].map(categoryName=>({categoryName,score:++window.mockCalls<=2?.95:.01}))}]})})});

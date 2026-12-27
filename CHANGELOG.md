@@ -1,5 +1,12 @@
 # Änderungen / Changelog
 
+## 2.17.5
+### Deutsch
+- Der automatische Offline-Test prüft die fertige Release-Datei mit den eingebetteten KI-Modellen. Die Entwicklungsversion meldet fehlende Augenprüfungsdateien bei getrennter Verbindung sofort.
+
+### English
+- The automated offline test checks the built HTML with its embedded AI models. The development version now reports missing eye-check assets immediately when offline.
+
 ## 2.17.4
 ### Deutsch
 - Die Release-Datei enthält die KI-Bibliotheken, Modelle und die Augenprüfung inklusive WebAssembly. Alle Analysen funktionieren schon beim ersten Start offline.
