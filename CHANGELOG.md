@@ -1,5 +1,16 @@
 # Änderungen / Changelog
 
+## 2.19.1
+### Deutsch
+- Die kompakte Werkzeugleiste lässt mehr Platz für die Collage. Zeige auf ein Symbol oder fokussiere es mit der Tabulatortaste, um seine Funktion zu lesen.
+- Nach dem Import rücken die Fotos in der Leiste nach oben. Die Bedienhinweise lassen sich aufklappen.
+- Die Fotoleiste markiert das angeklickte Bild auch bei zufälliger Anordnung. Der Test prüft gezielt das letzte Foto der Liste.
+
+### English
+- The compact toolbar gives your collage more room. Hover over an icon or focus it with Tab to see its action.
+- After import, photos appear higher in the panel. Expand the tips for guidance.
+- The photo selection test now checks the last entry in the list across randomized layouts.
+
 ## 2.19.0
 ### Deutsch
 - Die kompakte Werkzeugleiste lässt mehr Platz für die Collage. Zeige auf ein Symbol oder fokussiere es mit der Tabulatortaste, um seine Funktion zu lesen.

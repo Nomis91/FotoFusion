@@ -52,7 +52,9 @@ const cases={
  },
  async selection(p){
   const before=await layout(p);
-  const [id]=before[5];
+  // Shuffling changes tile order. Target the actual last list entry.
+  const id=await p.evaluate(()=>app.photos.at(-1).id);
+  const lastTile=before.find(t=>t[0]===id);
   const name=await p.evaluate(id=>app.photos.find(p=>p.id===id).name,id);
   const clickTile=async(selector,tile)=>{
    const box=await p.locator(selector).boundingBox(),[,x,y,w,h]=tile;
@@ -66,7 +68,7 @@ const cases={
    list.style.overflow='auto';
    list.style.flexShrink='0';
    panel.scrollTop=0;
-   list.scrollTop=list.lastElementChild.dataset.photoId===String(app.layout[5].p.id)?0:list.scrollHeight;
+   list.scrollTop=0;
   });
   const inView=id=>{
    const row=document.querySelector('#photoList [data-photo-id="'+id+'"]');
@@ -77,7 +79,7 @@ const cases={
    });
   };
   assert.equal(await p.evaluate(inView,id),false);
-  await clickTile('#canvas',before[5]);
+  await clickTile('#canvas',lastTile);
   const selected=p.locator('#photoList .photo[aria-current="true"]');
   assert.equal(await selected.locator('img').getAttribute('alt'),name);
   await p.waitForFunction(inView,id);
