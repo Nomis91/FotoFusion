@@ -16,6 +16,8 @@ Die Anwendung enthält unter anderem Layout- und Motivgrößensteuerung, ein- un
 
 ## Arbeitsweise
 
+- Für jede Aufgabe die installierten ECC-Konventionen (`ecc-conventions`) und die zur Aufgabe passenden ECC-Skills verwenden. Bei Änderungen der Oberfläche zusätzlich `ui-ux-pro-max` einsetzen. Vor Änderungen zuerst die betroffenen Abläufe mit Tests abdecken.
+
 - Nutzeranweisungen haben Vorrang. Der Nutzer wünscht automatische Commits und Pushes auf `main` sowie ein GitHub-Release für jeden Commit.
 - Vor einer Veröffentlichung Arbeitsbaum, Branch und aktuellen Remote-Head prüfen. Fremde oder parallel entstandene Änderungen erhalten und niemals zurücksetzen.
 - Anwendung, Versionsnummer, `package.json`, Changelog und Tests gemeinsam aktualisieren. Changelog-Einträge auf Deutsch und Englisch formulieren.

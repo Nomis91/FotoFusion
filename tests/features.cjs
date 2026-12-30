@@ -20,6 +20,36 @@ const files=Array.from({length:6},(_,i)=>fixture(i));
 const ready=p=>p.waitForFunction(()=>app.layout?.length===6&&cleanPreview?.job===app.job);
 const layout=p=>p.evaluate(()=>app.layout.map(t=>[t.p.id,t.x,t.y,t.w,t.h]));
 const cases={
+ async workspace(p){
+  for(const [width,height] of [[1280,720],[375,812],[812,375],[1024,768],[1440,900]]){
+   await p.setViewportSize({width,height});
+   for(const language of ['de','en']){
+    await p.selectOption('#language',language);
+    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+    const sizes=await p.evaluate(()=>{
+     const box=s=>document.querySelector(s).getBoundingClientRect();
+     const clipped=['.top','.preview-controls','.toolbar','.workflow-toolbar'].filter(s=>{
+      const el=document.querySelector(s);
+      return el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1;
+     });
+     return {clipped,width:box('#canvas').width,height:box('#canvas').height,header:box('.top').height};
+    });
+    assert.deepEqual(sizes.clipped,[],width+' '+language+' toolbar overflow '+JSON.stringify(sizes));
+    assert.ok(sizes.header<=112&&sizes.width>=Math.min(300,width*.76),JSON.stringify(sizes));
+    await p.getByRole('button',{name:language==='de'?'Rückgängig':'Undo',exact:true}).first().waitFor();
+    const full=p.locator('#zoom');
+    await full.focus();
+    await p.keyboard.press('Shift+Tab');
+    await p.keyboard.press('Tab');
+    await p.locator('#actionHint').waitFor();
+    assert.equal(await p.innerText('#actionHint'),(await full.innerText()).trim());
+    await p.keyboard.press('Escape');
+    await p.locator('#actionHint').waitFor({state:'hidden'});
+    assert.ok(await p.locator('#stopScan').isHidden());
+    assert.ok(await p.locator('#clearPins').isHidden());
+   }
+  }
+ },
  async selection(p){
   const before=await layout(p);
   const [id]=before[5];

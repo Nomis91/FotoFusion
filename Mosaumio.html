@@ -257,6 +257,253 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 #zoomHint{text-align:center;color:var(--muted);padding:7px 12px;font-size:13px}
 #photoList .photo[aria-current="true"]{background:#173942;box-shadow:inset 4px 0 #75e5c4,inset 0 0 0 1px #75e5c4}
 #photoList .photo[aria-current="true"] .name{color:#a7ffeb;font-weight:700}
+/* Workspace: one project bar, two fixed tool rows and a flexible canvas. */
+:root{--accent:#70e1c0;--muted:#b0becd;--panel:#1b222a;--line:#35414c;--control:#252e38;--studio:#11171d;color-scheme:dark}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+body .top{background:#161c23;gap:12px;padding:10px 18px;align-items:center}
+.top .brand{gap:9px;white-space:nowrap;letter-spacing:-.55px}
+.brand .version{font-size:12px;color:#acbdcd;margin:0;font-variant-numeric:tabular-nums}
+.top .actions{align-items:center;gap:6px;min-width:0}
+.top .actions button,.photo-tools button,.preview-controls :is(.toolbar,.workflow-toolbar) button,#emptyAdd{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.2;min-height:36px;border-radius:7px;white-space:nowrap;padding:7px 10px;font-size:13px;font-weight:550;flex:none
+}
+.action-icon{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+.action-label{pointer-events:none}
+body :is(button,input,summary,select,a,[tabindex]):focus-visible{outline:2px solid #90f4d8;outline-offset:2px}
+body :is(button,select,input[type=search],input[type=number]){border-radius:7px}
+body button:not(:disabled){transition:background-color .14s,border-color .14s,color .14s}
+body button:disabled{opacity:.6}
+.top .actions :is(#updatesBtn,#helpBtn,#packBtn),.preview-controls :is(.toolbar,.workflow-toolbar) button{
+ border-color:transparent;background:transparent;color:#dae4ee
+}
+.top .actions :is(#updatesBtn,#helpBtn,#packBtn):enabled:hover,.preview-controls :is(.toolbar,.workflow-toolbar) button:enabled:hover{background:#313e49;color:white}
+body button.primary,body #emptyAdd{color:#0a2722;background:var(--accent);border-color:transparent;font-weight:700}
+body button.primary:enabled:hover,body #emptyAdd:enabled:hover{background:#97f2d5}
+.top #saveProject{margin-right:5px}
+.top #openProject{margin-left:7px}
+.top #language{padding:7px 8px;min-height:36px}
+.top #updatesBtn.on{color:var(--accent);border-color:var(--accent)}
+.work .sidebar{background:var(--panel);padding:14px 8px 12px 14px}
+.work .sidebar>.resizable-panel-body{padding-right:7px}
+.photo-heading h2{margin:0;font-size:17px}
+#photoDock{font-size:12px;min-height:32px;padding:5px 7px}
+.photo-tools #addFiles{flex:1;background:#25403e;border-color:#427369;color:#a6f5dd}
+.photo-tools #addFiles:hover{background:#2c5550}
+.photo-tools #addFolder{flex:0 1 auto}
+#drop{background:#182028;border-color:#536979;padding:15px 6px;border-radius:8px;margin:12px 0}
+#drop:hover,#drop:focus-visible{border-color:var(--accent);background:#1f3638}
+.has-photos #drop{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px;margin:9px 0;font-size:12px}
+.has-photos #drop .plus{font-size:17px;line-height:1;margin:0}
+.has-photos #drop .sub{display:none}
+.photo-guide{color:var(--muted);font-size:12px;margin:8px 0}
+.photo-guide summary{cursor:pointer}
+.photo-guide summary:hover{color:var(--accent)}
+#photoList .photo{padding:8px;gap:9px;background:#202933;border-radius:7px}
+#photoList .photo img{width:56px;height:52px}
+#photoList .photo .details{font-size:12px;color:#b9c9d6}
+#photoList .photo .name{font-size:13px}
+#photoList .photo .mini-actions{gap:4px;flex-wrap:wrap}
+#photoList .photo .mini-actions button{min-width:24px;min-height:26px}
+#photoList .photo .mini-actions .remove{position:static;margin-left:auto}
+.settings-group{background:#1e2730;border-color:var(--line);margin-bottom:9px}
+.settings-group summary{padding:12px 0;font-size:14px}
+.settings-group[open]>summary{color:#ecf4fa}
+.settings-group .mode{background:#192028;gap:5px;min-height:66px;justify-content:center}
+.settings-group .mode.active{background:#1b3c3b;color:#9cf4db;border-color:var(--accent)}
+.mode .layout-icon{width:36px;height:23px}
+.work .field output{color:var(--accent);font-variant-numeric:tabular-nums}
+.work input{accent-color:var(--accent)}
+.work .middle{container:editor / inline-size;background:var(--studio)}
+.work .view{background-color:var(--studio);background-image:radial-gradient(#2c3640 .8px,transparent .8px);background-size:20px 20px;padding:12px}
+.view .stage canvas{outline:1px solid #ffffff26;box-shadow:0 4px 18px #0004}
+.view .empty{width:min(100%,410px);padding:12px 16px}
+.welcome-art{width:min(200px,55%,36cqh);height:auto}
+.view .empty h1{font-size:clamp(20px,4cqw,26px);line-height:1.2;margin:16px 0 8px;letter-spacing:-.55px}
+.view .empty p{font-size:14px;line-height:1.55;margin:6px auto 14px;max-width:38ch;color:var(--muted)}
+body #emptyAdd{min-height:44px;padding:10px 19px;font-size:15px;margin-top:3px}
+.middle .preview-controls{background:#1b222a;border-bottom:1px solid var(--line);max-height:42%;padding:0}
+.middle .preview-controls :is(.toolbar,.workflow-toolbar){display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow:visible;margin:0;padding:6px 10px;background:transparent;border:0}
+.middle .preview-controls .toolbar{border-bottom:1px solid var(--line)}
+.middle .preview-controls .workflow-toolbar{padding-block:4px;background:#181f27}
+.middle .toolbar .spacer{display:block;flex:1;min-width:0}
+.middle .toolbar .panel-toggles{gap:4px;flex-wrap:nowrap}
+.middle .preview-controls :is(.toolbar,.workflow-toolbar) button{padding:6px 9px;min-width:34px;min-height:34px}
+.middle .workflow-toolbar #undoEdit{margin-left:auto}
+.middle .preview-controls button:is([aria-pressed=true],.on),.middle .panel-toggles button[aria-expanded=true]{background:#263e40;border-color:#46786d;color:#99efd6}
+.middle .preview-controls #shuffle:enabled{color:var(--accent)}
+#separationCount:not(:empty){font-weight:700;color:var(--accent)}
+.middle .statusbar{background:#161d24;color:#c0ccda;padding:7px 12px;font-size:12px}
+.preview-info{color:#b4c2cf;font-size:12px}
+.work:not(.has-photos) :is(.workflow-toolbar,.toolbar>button:disabled,.batch-tools,.filter-tools,.photo-guide,.photo-summary){display:none}
+.work:not(.has-photos) .toolbar{border-bottom:0}
+@media(min-width:1001px){
+ .top #openProject{margin-left:12px}
+ .top #language{margin-right:6px}
+}
+@media(max-width:1110px){
+ .top{padding:8px 10px}
+ .top .actions{gap:4px}
+ .top .actions :is(#updatesBtn,#helpBtn,#packBtn,#openProject,#saveProject) .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .top .actions button{min-width:38px;padding-inline:8px}
+ .top .brand{font-size:18px}
+}
+@container editor (max-width:1240px){
+ .preview-controls :is(#undoEdit,#redoEdit,#editPreview,#pinPreview,#zoom,#clearPins,#stopScan) .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@container editor (max-width:1000px){
+ .preview-controls :is(#togglePhotos,#toggleSettings,#swapPhotos,#separatePhotos,#reviewSubjects) .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .preview-controls :is(#togglePhotos,#toggleSettings,#swapPhotos,#separatePhotos,#reviewSubjects){position:relative}
+ #separationCount:not(:empty){position:absolute;top:-2px;right:0;background:#112722;color:#94eed4;font-size:11px}
+}
+@container editor (max-width:720px){
+ .preview-controls :is(#compareRemixes,#cropPreview,#autoFocus) .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar){gap:4px;padding:4px 5px}
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar) button{padding:5px 6px;min-width:32px}
+ .middle .statusbar>span:last-child{display:none}
+}
+@container editor (max-width:435px){
+ .preview-controls #shuffle .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar){justify-content:space-between}
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar) button{flex:1;padding:5px 3px}
+ .middle .toolbar .spacer{display:none}
+ .middle .toolbar .panel-toggles{flex:2}
+ .middle .workflow-toolbar #undoEdit{margin:0}
+ .view .empty p,.welcome-art{display:none}
+ .work .view{padding:5px}
+ .middle .statusbar{font-size:12px;padding:6px}
+}
+@media(max-width:700px){
+ body .top{gap:3px;padding:5px 8px}
+ body .top .brand{font-size:16px}
+ .brand .brandmark{width:26px;height:26px}
+ body .top .actions{flex:1 0 100%;display:flex;flex-wrap:nowrap;gap:4px;justify-content:space-between}
+ .top .actions :is(#openProject,#saveProject){margin:0}
+ .top .actions button{flex:1;min-width:32px;padding:5px 3px}
+ .top #language{min-width:0;width:88px;font-size:14px}
+ #exportTop .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:490px){
+ body .work:not([data-photos="top"],[data-photos="bottom"]):not(:has(>.sidebar[hidden])){grid-template-rows:minmax(0,2.4fr) repeat(2,minmax(0,1fr))}
+}
+@media(max-height:500px){
+ body .top{padding:3px 6px;flex-wrap:nowrap}
+ body .top .actions{flex:1 1 auto}
+ .top .brand .version,.middle .statusbar>span:last-child{display:none}
+ .work .view{padding:3px}
+ .middle .preview-controls{max-height:50%}
+ .welcome-art,.view .empty p{display:none}
+}
+@media(pointer:coarse){
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar) button,.top .actions button,.top #language,.sidebar button:not(.setting-help-toggle),.sidebar select,.sidebar input[type=search]{min-height:44px;min-width:44px}
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar){gap:4px;padding:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* Compact labels adapt to the width left by the two resizable panels. */
+body .preview-controls button[hidden],body .top button[hidden]{display:none}
+.work .photo-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.work .photo-tools button{padding-inline:6px;font-size:12px;gap:4px}
+.work .photo-tools .action-icon{width:16px;height:16px}
+#photoSidebar{container:library / inline-size}
+@container library (max-width:209px){
+ .photo-tools #addFolder .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #photoList .photo img{width:44px;height:44px}
+}
+#photoList .photo .mini-actions button{padding:3px 4px;line-height:1;font-size:12px}
+#photoList .photo .mini-actions{gap:3px}
+#photoList .photo .mini-actions input{margin-inline:0 2px}
+#photoList .photo{grid-template-columns:52px minmax(0,1fr);padding:6px;gap:6px}
+#photoList .photo img{width:52px;height:48px}
+#photoList .photo .mini-actions label{gap:2px}
+#photoList .photo .mini-actions .remove{margin-left:0}
+#photoSidebar #photoList .photo .name{font-size:12px}
+#photoSidebar .photo-summary{margin-top:11px}
+#photoSidebar .batch-tools{margin:6px 0}
+#photoSidebar .filter-tools{margin-bottom:9px}
+.work .settings-group summary{list-style:none;display:flex;align-items:center;gap:8px}
+.work .settings-group summary:before{content:"";flex:none;width:7px;height:7px;border:solid #a2b3c5;border-width:0 1.7px 1.7px 0;transform:rotate(-45deg);margin:0 4px 0 2px}
+.work .settings-group[open]>summary:before{transform:rotate(45deg);border-color:var(--accent);margin-bottom:4px}
+.work .settings-group summary::-webkit-details-marker{display:none}
+.work .settings-group .field{margin-bottom:13px}
+.work .settings-group .field>label{font-size:13px}
+.middle .preview-controls .toolbar #stopScan{color:#ffafa7;border-color:#a75350}
+.middle .preview-controls :is(#undoEdit,#redoEdit){min-width:34px}
+.middle .preview-controls .workflow-toolbar button{min-height:32px}
+.middle .preview-controls .workflow-toolbar .action-icon{width:17px;height:17px}
+@container editor (min-width:640px){
+ .middle .preview-controls #autoFocus .action-label{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+ .middle .preview-controls .workflow-toolbar :is(#compareRemixes,#cropPreview,#reviewSubjects) .action-label{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+ .middle .preview-controls .workflow-toolbar button{font-size:12px;gap:6px;padding:5px 7px}
+}
+@container editor (min-width:780px){
+ .middle .preview-controls :is(#togglePhotos,#toggleSettings,#swapPhotos,#separatePhotos) .action-label{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+}
+@container editor (min-width:780px) and (max-width:920px){
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar) button{font-size:12px;padding:5px 6px;gap:5px}
+}
+@container editor (min-width:980px){
+ .middle .preview-controls :is(#zoom,#pinPreview) .action-label{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+}
+.work .preview-controls [aria-pressed=true]:enabled{background:#1d4843;border-color:var(--accent);color:#afffe8}
+body .top #updatesBtn{min-width:36px;padding:6px}
+body .top #updatesBtn:before{content:"";width:18px;height:18px;display:block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10a8 8 0 1 0 0 5M20 4v6h-6'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:1110px){
+ body .top #updatesBtn{font-size:0;gap:0}
+ body .top #updatesBtn.on{box-shadow:inset 0 0 0 2px var(--accent)}
+}
+@media(max-width:490px){
+ body .top .actions :is(button,#language){padding:4px 2px;min-width:0}
+ body .top .actions #language{width:82px}
+ .work .middle .preview-controls :is(.toolbar,.workflow-toolbar){gap:3px;padding:4px}
+}
+@media(max-height:500px){
+ .middle .preview-info,.middle .statusbar>span:last-child{display:none}
+ .middle .statusbar{padding:4px 6px;font-size:12px}
+}
+@media(pointer:coarse){
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar) button{min-height:44px;min-width:44px}
+ .work .preview-controls .toolbar{gap:3px}
+ .top .actions #updatesBtn{min-height:44px}
+ .work .sidebar .setting-help-toggle{min-width:30px;min-height:32px}
+ #photoList .photo .mini-actions button{min-height:40px;min-width:40px}
+}
+@media(min-width:801px) and (max-width:900px){
+ .work{--default-photos-width:213px;--default-settings-width:242px}
+}
+@media(max-height:500px){
+ .middle .statusbar{min-height:0;padding:3px 6px}
+ .middle .statusbar #status{line-height:1.2}
+ .middle .preview-controls :is(.toolbar,.workflow-toolbar){padding-block:2px}
+}
+@media(max-width:490px) and (max-height:500px){
+ body .top .brand{display:none}
+ .top .actions #language{max-width:75px}
+}
+#actionHint{position:fixed;z-index:500;pointer-events:none;max-width:min(290px,90vw);border-radius:6px;padding:6px 10px;color:#0d1d25;background:#edf6fb;font:600 13px/1.4 "Segoe UI",sans-serif;box-shadow:0 2px 10px #0005}
+#photoList .photo{position:relative}
+#photoList .photo .mini-actions .remove{position:absolute;top:3px;right:4px;background:transparent;color:#ffaca7;border:0;font-size:16px}
+#photoList .photo .mini-actions .remove:hover{background:#633238;color:#fff}
+#photoList .photo .name{padding-right:23px}
+@media(pointer:coarse){
+ #photoList .photo .name{padding-right:36px}
+ #photoList .photo .mini-actions .remove{top:0;right:1px}
+ .work .middle .preview-controls :is(.toolbar,.workflow-toolbar) button{min-width:0;min-height:44px}
+}
+@media(max-width:349px) and (pointer:coarse){
+ .work .middle .preview-controls :is(.toolbar,.workflow-toolbar) button{min-width:0}
+ .top .actions #language{width:77px}
+}
+@media(max-width:490px) and (min-height:501px){
+ body .top .brand .brandmark{width:24px;height:24px}
+}
+.top .actions button,.work .preview-controls button{touch-action:manipulation}
+.work .settings-group .mode{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.work .preview-controls .toolbar #stopScan:not([hidden]){background:#502c34}
+.work .preview-controls .toolbar:has(#stopScan:not([hidden])) #autoFocus{display:none}
+.work .preview-controls .toolbar:has(#clearPins:not([hidden])) #pinPreview .action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.middle .preview-controls :is(.toolbar,.workflow-toolbar) button:focus-visible{outline-offset:-2px}
+.top .actions #updatesBtn:focus:not(:focus-visible){outline:none}
 </style>
 </head>
 <body>
@@ -266,19 +513,19 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
     <button class="primary small" id="viewUpdate" aria-haspopup="dialog">Update ansehen</button>
     <button class="small" id="dismissUpdate">Später</button>
   </div>
-  <div class="brand"><a class="brand-link" href="https://github.com/Nomis91/FotoFusion" target="_blank" rel="noopener noreferrer" aria-label="Mosaumio auf GitHub öffnen" title="Mosaumio auf GitHub öffnen"><img class="brandmark" alt="" width="36" height="36" src="data:image/png;base64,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"></a>Mosaumio <span class="version">2.18.2</span></div><div class="spacer"></div>
-  <div class="actions"><select id="language" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select><button id="updatesBtn" aria-haspopup="dialog">Updates</button><button id="helpBtn" title="Anleitung, Diagnose und Fehlerbehebung">? Hilfe</button><button id="packBtn" title="Portable Offline-ZIP erstellen">Pack &amp; Go</button><button id="openProject">Projekt öffnen</button><button id="saveProject" disabled>Projekt speichern</button><button id="exportTop" class="primary" disabled>Bild exportieren</button></div>
+  <div class="brand"><a class="brand-link" href="https://github.com/Nomis91/FotoFusion" target="_blank" rel="noopener noreferrer" aria-label="Mosaumio auf GitHub öffnen" title="Mosaumio auf GitHub öffnen"><img class="brandmark" alt="" width="36" height="36" src="data:image/png;base64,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"></a>Mosaumio <span class="version">2.19.0</span></div><div class="spacer"></div>
+  <div class="actions"><select id="language" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select><button id="updatesBtn" aria-haspopup="dialog" title="Updates">Updates</button><button id="helpBtn" title="Anleitung, Diagnose und Fehlerbehebung"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></svg><span class="action-label">Hilfe</span></button><button id="packBtn" title="Portable Offline-ZIP erstellen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M8 5l9 4"/></svg><span class="action-label">Pack &amp; Go</span></button><button id="openProject" title="Projekt öffnen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg><span class="action-label">Projekt öffnen</span></button><button id="saveProject" disabled title="Projekt speichern"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M4 3h12l4 4v14H4zM8 3v6h8V3M8 21v-7h8v7"/></svg><span class="action-label">Projekt speichern</span></button><button id="exportTop" class="primary" disabled title="Bild exportieren"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span class="action-label">Bild exportieren</span></button></div>
 </header>
 <main class="work" id="workspace">
 <aside class="sidebar left" id="photoSidebar" aria-label="Fotoleiste">
 <div class="resizable-panel-body">
   <div class="photo-heading"><h2>Fotos</h2><select id="photoDock" aria-label="Position der Fotoleiste"><option value="left">Links</option><option value="bottom">Unten</option><option value="right">Rechts</option><option value="top">Oben</option></select></div>
-  <div class="photo-tools"><button id="addFiles">Fotos hinzufügen</button><button id="addFolder" title="Einen Ordner mit Bildern auswählen">Ordner</button></div>
+  <div class="photo-tools"><button id="addFiles" title="Fotos hinzufügen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="action-label">Fotos hinzufügen</span></button><button id="addFolder" title="Einen Ordner mit Bildern auswählen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg><span class="action-label">Ordner</span></button></div>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Fotos auswählen oder hierher ziehen"><div class="plus">+</div><strong>Fotos hierher ziehen</strong><span class="sub">JPG, PNG, WebP, AVIF …</span></div>
   <label class="backup-control" title="Eine lokale Sicherung inklusive Originalfotos im Browser. Beim Ausschalten wird sie gelöscht."><input type="checkbox" id="autoSave" disabled> Automatisch lokal sichern</label>
   <div class="tip" id="backupStatus" role="status"></div>
   <label class="check" style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)"><input id="skipDuplicates" type="checkbox" checked> Doppelte Dateien überspringen</label><div id="importNote" class="tip" role="status"></div><div class="photo-summary"><span id="photoCount" class="sub">Keine Fotos</span><button class="small danger" id="clear" disabled>Alle entfernen</button></div>
-  <div class="tip" id="photoHint">Bewege die Maus über ein Foto, um es in der Collage zu finden. Ein Klick öffnet den Motivschutz. Der Stern wählt das Hauptmotiv.</div>
+  <details class="photo-guide"><summary>Tipps zur Fotoleiste</summary><div class="tip" id="photoHint">Bewege die Maus über ein Foto, um es in der Collage zu finden. Ein Klick öffnet den Motivschutz. Der Stern wählt das Hauptmotiv.</div></details>
   <div class="batch-tools"><button id="selectAll">Alle wählen</button><button id="selectNone">Alle abwählen</button></div>
   <div class="filter-tools"><input id="photoSearch" type="search" placeholder="Fotos suchen …" aria-label="Fotos suchen"><select id="photoFilter" aria-label="Fotos filtern"><option value="all">Alle Fotos</option><option value="enabled">Ausgewählte Fotos</option><option value="used">In der Collage</option><option value="omitted">Ausgewählt, aber nicht verwendet</option><option value="pinned">Fixierte Fotos</option><option value="separated">In Trenngruppen</option><option value="manual">Manuell markierte Fotos</option><option value="unmarked">Ohne manuelle Markierung</option><option value="detected">Erkannte Personen / Tiere / Objekte</option></select><button class="small" id="resetPhotoFilter" hidden>Alle Fotos anzeigen</button></div>
   <div id="photoList" class="photo-list"></div>
@@ -291,12 +538,12 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 <section class="middle">
   <div id="recoveryNotice" hidden><span id="recoveryInfo"></span><button id="restoreBackup" class="primary">Wiederherstellen</button><button id="discardBackup" class="danger">Sicherung löschen</button></div>
   <div class="preview-controls">
-  <div class="toolbar"><div class="panel-toggles"><button id="togglePhotos" aria-controls="photoSidebar" aria-expanded="true">Fotoleiste</button><button id="toggleSettings" aria-controls="settingsSidebar" aria-expanded="true">Einstellungen</button></div><button id="shuffle" disabled>↻ Neu mischen</button><button id="autoFocus" disabled>Motive analysieren</button><div class="spacer"></div><button id="stopScan" class="danger" hidden>Analyse stoppen</button><button id="editPreview" disabled title="Ein Foto direkt in der Collage anklicken und bearbeiten">Motiv anklicken</button><button id="pinPreview" aria-pressed="false" disabled>Position fixieren</button><button id="clearPins" hidden>Fixierungen lösen</button><button id="zoom" disabled>Vollbild-Vorschau</button></div>
+  <div class="toolbar"><div class="panel-toggles"><button id="togglePhotos" aria-controls="photoSidebar" aria-expanded="true" title="Fotoleiste"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16"/></svg><span class="action-label">Fotoleiste</span></button><button id="toggleSettings" aria-controls="settingsSidebar" aria-expanded="true" title="Einstellungen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 4h18v16H3zM15 4v16"/></svg><span class="action-label">Einstellungen</span></button></div><button id="shuffle" disabled title="↻ Neu mischen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-4m4-4q2-4 4-4h3m-3-3 3 3-3 3"/></svg><span class="action-label">Neu mischen</span></button><button id="autoFocus" disabled title="Motive analysieren"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M8 11a4 4 0 1 1 8 0a4 4 0 1 1-8 0M15 14l3 3"/></svg><span class="action-label">Motive analysieren</span></button><div class="spacer"></div><button id="stopScan" class="danger" hidden title="Analyse stoppen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span class="action-label">Analyse stoppen</span></button><button id="editPreview" disabled title="Ein Foto direkt in der Collage anklicken und bearbeiten"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8m-4 0h4v4"/></svg><span class="action-label">Motiv anklicken</span></button><button id="pinPreview" aria-pressed="false" disabled title="Position fixieren"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M8 3h8l-1 7 4 4v1H5v-1l4-4zM12 15v6"/></svg><span class="action-label">Position fixieren</span></button><button id="clearPins" hidden title="Fixierungen lösen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M8 3h8l-1 7 4 4v1H5v-1l4-4zM12 15v6M3 3l18 18"/></svg><span class="action-label">Fixierungen lösen</span></button><button id="zoom" disabled title="Vollbild-Vorschau"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span class="action-label">Vollbild-Vorschau</span></button></div>
   <div class="workflow-toolbar">
-    <button id="compareRemixes" disabled>Varianten vergleichen</button><button id="swapPhotos" disabled>Nur Fotos tauschen</button>
-    <button id="separatePhotos" disabled><span>Fotos trennen</span><span id="separationCount"></span></button>
-    <button id="cropPreview" aria-pressed="false" disabled>Bildausschnitt</button><button id="reviewSubjects" disabled>Problemfotos prüfen</button>
-    <button id="undoEdit" disabled>Rückgängig</button><button id="redoEdit" disabled>Wiederholen</button>
+    <button id="compareRemixes" disabled title="Varianten vergleichen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 4h18v16H3zM12 2v20M3 15l4-4 5 5m0-4 4-4 5 5"/></svg><span class="action-label">Varianten vergleichen</span></button><button id="swapPhotos" disabled title="Nur Fotos tauschen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M3 7h17l-4-4m4 14H3l4 4"/></svg><span class="action-label">Nur Fotos tauschen</span></button>
+    <button id="separatePhotos" disabled title="Fotos trennen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M12 3v18M9 12H2l3-3m-3 3 3 3M15 12h7l-3-3m3 3-3 3"/></svg><span class="action-label"><span>Fotos trennen</span><span id="separationCount"></span></span></button>
+    <button id="cropPreview" aria-pressed="false" disabled title="Bildausschnitt"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M6 3v15h15M3 6h15v15"/></svg><span class="action-label">Bildausschnitt</span></button><button id="reviewSubjects" disabled title="Problemfotos prüfen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg><span class="action-label">Problemfotos prüfen</span></button>
+    <button id="undoEdit" disabled title="Rückgängig"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></svg><span class="action-label">Rückgängig</span></button><button id="redoEdit" disabled title="Wiederholen"><svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true"><path d="M15 5l6 6-6 6m6-6H10q-7 0-7 8"/></svg><span class="action-label">Wiederholen</span></button>
   </div>
   <div class="crop-tools" id="cropTools" hidden>
     <span id="cropPhoto" class="sub"></span><label for="cropScale">Zoom</label><input id="cropScale" type="range" min="1" max="3" value="1" step=".05" disabled>
@@ -311,7 +558,13 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
   </details>
   <div class="view" id="view">
     <div class="preview-wrap"><div class="stage">
-      <div class="empty" id="empty"><div class="empty-art" aria-hidden="true"><span></span><span></span><span></span></div><h1>Aus Fotos wird eine Collage.</h1><p>Wähle deine Bilder aus. Mosaumio findet automatisch eine Anordnung und verbindet die Bilder mit weichen Übergängen.</p><button class="primary" id="emptyAdd">Fotos auswählen</button></div>
+      <div class="empty" id="empty"><svg class="welcome-art" aria-hidden="true" viewBox="0 0 220 132" fill="none">
+       <g transform="rotate(-12 108 70)"><rect x="17" y="16" width="118" height="90" rx="8" fill="#263e50" stroke="#69849a" stroke-width="2"/><path d="M25 92 66 40l48 52Z" fill="#4a697a"/></g>
+       <g transform="rotate(10 139 62)"><rect x="85" y="14" width="115" height="94" rx="8" fill="#23484a" stroke="#89c8bd" stroke-width="2"/><path d="m93 94 61-61 38 48v13Z" fill="#377b76"/></g>
+       <rect x="47" y="32" width="126" height="91" rx="8" fill="#15242c" stroke="#d4e5e9" stroke-width="2"/>
+       <rect x="55" y="40" width="110" height="75" rx="3" fill="#9adbd4"/><circle cx="130" cy="61" r="13" fill="#ffe2a0"/>
+       <path d="m55 95 35-33 38 40 37-30v43H55Z" fill="#327e77"/><path d="m55 106 23-19 20 12 32-19 35 23v12H55Z" fill="#184b51"/>
+      </svg><h1>Aus Fotos wird eine Collage.</h1><p>Wähle deine Bilder aus. Mosaumio findet automatisch eine Anordnung und verbindet die Bilder mit weichen Übergängen.</p><button class="primary" id="emptyAdd">Fotos auswählen</button></div>
       <div id="separationError" hidden role="alert"><h2>Keine passende Anordnung gefunden</h2><p>Diese Fotos sollen getrennt bleiben. Mische erneut, löse Fixierungen oder ändere die Gruppen. Der Bildexport ist bis dahin gesperrt.</p><button id="editSeparation" class="primary">Gruppen bearbeiten</button></div>
       <canvas id="canvas" title="Klick zeigt das Foto in der Fotoleiste. Zum Tauschen ein Foto auf ein anderes ziehen. Doppelklick für den Ausschnitt." hidden></canvas><div id="previewPins"></div>
     </div><div class="preview-info sub"><span id="usedCount">0 Fotos verwendet</span><span id="dimensionInfo"></span></div></div>
@@ -435,7 +688,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 </dialog>
 
 <div class="overlay" id="helpDialog" hidden><div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
- <div class="dialog-top"><h2 id="helpTitle">Mosaumio 2.18.2 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
+ <div class="dialog-top"><h2 id="helpTitle">Mosaumio 2.19.0 – Hilfe &amp; Diagnose</h2><button id="helpClose">Schließen</button></div>
  <div class="help-body"><section><input id="helpSearch" class="help-search" type="search" placeholder="Hilfe durchsuchen …" aria-label="Hilfe durchsuchen">
  <h3>Schnellstart</h3>
  <details open><summary>1. Fotos importieren und Collage erstellen</summary><p>Fotos oder einen Ordner hinzufügen. Wähle den Stil und die gewünschte Anzahl Fotos, danach „Neu mischen“. Mit Stern markierst du ein Hauptmotiv. Das Bildlimit bestimmt, wie viele ausgewählte Fotos tatsächlich verwendet werden.</p></details>
@@ -471,7 +724,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
  </div></div>
 <div class="overlay" id="packDialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="packTitle"><div class="dialog-top"><h2 id="packTitle">Pack &amp; Go – Offline-ZIP</h2><button id="packClose">Schließen</button></div>
  <p class="sub">Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.</p>
- <div class="pack-summary"><strong>Enthalten</strong><ul><li>Mosaumio 2.18.2 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
+ <div class="pack-summary"><strong>Enthalten</strong><ul><li>Mosaumio 2.19.0 mit integrierter Hilfe</li><li>TensorFlow.js 4.22.0</li><li>COCO-SSD 2.2.2 mit Modellgewichten</li><li>BlazeFace 0.1.0 mit Modellgewichten</li><li>Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis</li></ul></div>
  <label class="pack-check"><input id="packIncludeProject" type="checkbox"> <span>Aktuelles Projekt einschließlich aller Originalfotos und Markierungen mitnehmen <span id="packPhotoCount" class="sub"></span></span></label>
  <p class="tip">Die Release-Datei enthält alle KI-Komponenten. Fotos bleiben lokal. Auf dem Zielgerät ZIP entpacken und Mosaumio.html öffnen. Bei großen Fotoprojekten am PC exportieren.</p>
  <div class="pack-progress"><div id="packBar"></div></div><p id="packStatus" class="pack-status" role="status">Bereit.</p><div class="buttons"><button id="packStart" class="primary">Offline-ZIP erstellen</button></div></div></div>
@@ -505,14 +758,17 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 <div id="settingHelpBubble" class="setting-help-bubble" aria-hidden="true" hidden></div>
 
 <script id="ffPackData" type="application/json">{}</script>
-<script id="ffReleaseNotes" type="application/json">{"de":["Die Windows-App heißt Mosaumio-2.18.2.exe. Die Dateieigenschaften zeigen die Datei- und Produktversion."],"en":["The Windows app is named Mosaumio-2.18.2.exe. File properties show the file and product versions."]}</script>
+<script id="ffReleaseNotes" type="application/json">{"de":["Die kompakte Werkzeugleiste lässt mehr Platz für die Collage. Zeige auf ein Symbol oder fokussiere es mit der Tabulatortaste, um seine Funktion zu lesen.","Nach dem Import rücken die Fotos in der Leiste nach oben. Die Bedienhinweise lassen sich aufklappen."],"en":["The compact toolbar gives your collage more room. Hover over an icon or focus it with Tab to see its action.","After import, photos appear higher in the panel. Expand the tips for guidance."]}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const FF_VERSION='2.18.2';
+const FF_VERSION='2.19.0';
 const FF_EMBEDDED=(()=>{try{return JSON.parse($('ffPackData').textContent||'{}')}catch{return {}}})();
 const FF_SOURCE=document.documentElement?'<!doctype html>\n'+document.documentElement.outerHTML:'';
 const ENGLISH_UI={
+ "Hilfe":"Help",
+ "Tipps zur Fotoleiste":"Photo panel tips",
+ "Neu mischen":"Shuffle",
  "Serienbilder und Bildtausch":"Burst shots and swapping",
  "Unter „Fotos trennen“ sucht „Ähnliche Fotos finden“ nach ähnlichen Farben und Bildstrukturen. Prüfe jede Gruppe und bestätige mit „Übernehmen“. Ziehe in der normalen Vorschau ein Foto auf ein anderes. Rot markierte Ziele sind gesperrt, etwa durch eine Fixierung, das Sternbild oder eine Trenngruppe.":"Under “Keep photos apart”, “Find similar photos” compares colors and image structure. Review the groups and select “Apply”. Drag one photo onto another in the normal preview. Red targets are blocked by a pin, the starred photo or a separation group.",
  "Qualität und Augen prüfen":"Check quality and eyes",
@@ -834,7 +1090,7 @@ const ENGLISH_UI={
  "Lupe fixiert · Klick oder Eingabe zum Lösen": "Lens pinned · Click or press Enter to release",
  "Details nicht verfügbar · Vorschau aktiv": "Details unavailable · Using preview",
  "Vorschau schließen": "Close preview",
- "Mosaumio 2.18.2 – Hilfe & Diagnose": "Mosaumio 2.18.2 – Help & diagnostics",
+ "Mosaumio 2.19.0 – Hilfe & Diagnose": "Mosaumio 2.19.0 – Help & diagnostics",
  "Schließen": "Close",
  "Schnellstart": "Quick start",
  "1. Fotos importieren und Collage erstellen": "1. Import photos and create a collage",
@@ -862,7 +1118,7 @@ const ENGLISH_UI={
  "Pack & Go – Offline-ZIP": "Pack & Go – Offline ZIP",
  "Erstellt eine portable ZIP-Datei, die keine Installation benötigt. Bibliotheken und Modellgewichte werden vollständig in die enthaltene HTML-Datei eingebettet.": "Creates a portable ZIP that requires no installation. The included HTML file contains the libraries and model weights.",
  "Enthalten": "Included",
- "Mosaumio 2.18.2 mit integrierter Hilfe": "Mosaumio 2.18.2 with built-in help",
+ "Mosaumio 2.19.0 mit integrierter Hilfe": "Mosaumio 2.19.0 with built-in help",
  "COCO-SSD 2.2.2 mit Modellgewichten": "COCO-SSD 2.2.2 with model weights",
  "BlazeFace 0.1.0 mit Modellgewichten": "BlazeFace 0.1.0 with model weights",
  "Aktuelle Einstellungen, Anleitung und Komponentenverzeichnis": "Current settings, instructions, and component list",
@@ -1352,6 +1608,7 @@ function applyLanguage(language){
  for(const [node,source] of staticText)node.nodeValue=source.replace(source.trim(),text=>trUI(text));
  for(const [element,name,source] of staticAttributes)element.setAttribute(name,trUI(source));
  for(const [id,render] of localizedText)$(id).textContent=render();
+ if($('updatesBtn'))$('updatesBtn').title=$('updatesBtn').textContent;
  if($('releaseNotesDialog')&&!$('releaseNotesDialog').hidden)renderReleaseNotes();
  const advice=$('fillAdvice');
  if(advice&&!advice.hidden)advice.renderTips?.();
@@ -1422,7 +1679,7 @@ function syncUI(){const s=readSettings(),d=targetSize(s);
  $('faceScan').disabled=contrast||!s.aiFaces;
  $('headFallback').disabled=contrast||!s.aiFaces;
 $('blendValue').textContent=s.blend+' %';$('qualityValue').textContent=s.quality+' %';$('marginValue').textContent=s.protectMargin+' %';$('subjectPadValue').textContent=s.subjectPad+' %';$('presetField').classList.toggle('hidden',s.ratio==='custom');$('customField').classList.toggle('hidden',s.ratio!=='custom');$('qualityField').classList.toggle('hidden',s.format==='png');$('sizeLabel').textContent=d.w.toLocaleString(uiLanguage==='en'?'en-US':'de-DE')+' × '+d.h.toLocaleString(uiLanguage==='en'?'en-US':'de-DE')+' px · '+(d.w*d.h/1e6).toLocaleString(uiLanguage==='en'?'en-US':'de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' MP';for(const b of document.querySelectorAll('.mode')){b.classList.toggle('active',b.dataset.mode===app.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===app.mode))}try{localStorage.setItem('mosaumioSettings',JSON.stringify(s))}catch{}}
-function updateButtons(){syncSizeControls();const any=app.photos.some(p=>p.enabled),has=app.photos.length>0,blocked=app.loading||app.exporting;for(const k of ['shuffle','autoFocus','exportTop','export','compareRemixes','previewExports'])$(k).disabled=!any||blocked;for(const k of ['clear','saveProject'])$(k).disabled=!has||blocked;for(const k of ['zoom','editPreview','pinPreview','cropPreview','swapPhotos','reviewSubjects'])$(k).disabled=$('canvas').hidden||blocked;for(const k of ['addFiles','addFolder','emptyAdd','openProject'])$(k).disabled=blocked;for(const k of ['selectAll','selectNone'])$(k).disabled=blocked||!has;$('loadAI').disabled=blocked||app.aiLoading;$('analysisMode').disabled=blocked;$('packBtn').disabled=blocked||app.packing;
+function updateButtons(){syncSizeControls();const any=app.photos.some(p=>p.enabled),has=app.photos.length>0,blocked=app.loading||app.exporting;$('workspace').classList.toggle('has-photos',has);for(const k of ['shuffle','autoFocus','exportTop','export','compareRemixes','previewExports'])$(k).disabled=!any||blocked;for(const k of ['clear','saveProject'])$(k).disabled=!has||blocked;for(const k of ['zoom','editPreview','pinPreview','cropPreview','swapPhotos','reviewSubjects'])$(k).disabled=$('canvas').hidden||blocked;for(const k of ['addFiles','addFolder','emptyAdd','openProject'])$(k).disabled=blocked;for(const k of ['selectAll','selectNone'])$(k).disabled=blocked||!has;$('loadAI').disabled=blocked||app.aiLoading;$('analysisMode').disabled=blocked;$('packBtn').disabled=blocked||app.packing;
  $('separatePhotos').disabled=blocked||app.photos.length<2;
  if(!$('separationError').hidden)for(const id of ['exportTop','export','previewExports'])$(id).disabled=true;
  updateHistoryButtons();}
@@ -1736,7 +1993,33 @@ function initPanelResizers(){
  window.addEventListener('resize',refreshPanelResizers);
  refreshPanelResizers();
 }
+// Buttons keep their translated text as their accessible name at every width.
+function initToolHints(){
+ if(!document.querySelectorAll||!document.body)return;
+ const hint=createEl('div');
+ hint.id='actionHint';hint.hidden=true;hint.setAttribute('aria-hidden','true');
+ document.body.append(hint);
+ const hide=()=>{hint.hidden=true};
+ for(const button of document.querySelectorAll('.top .actions button,.photo-tools button,.preview-controls button')){
+  const show=()=>{
+   const label=button.querySelector('.action-label');
+   if(label?label.getBoundingClientRect().width>1:getComputedStyle(button).fontSize!=='0px')return;
+   const box=button.getBoundingClientRect();
+   hint.textContent=button.textContent.trim();
+   hint.hidden=false;
+   hint.style.left=clamp(box.left+(box.width-hint.offsetWidth)/2,6,innerWidth-hint.offsetWidth-6)+'px';
+   hint.style.top=(box.bottom+hint.offsetHeight+8>innerHeight?box.top-hint.offsetHeight-6:box.bottom+6)+'px';
+  };
+  button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))show()});
+  button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show()});
+  for(const type of ['blur','pointerleave','click'])button.addEventListener(type,hide);
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ window.addEventListener('resize',hide);
+ document.addEventListener('scroll',hide,true);
+}
 function initPanels(){
+ initToolHints();
  const toggles=[['togglePhotos','photoSidebar'],['toggleSettings','settingsSidebar']];
  const groups=[...document.querySelectorAll('[data-settings-group]')];
  let state={};
@@ -3530,6 +3813,7 @@ function showUpdateState(next){
  updateState=next;
  const available=next.state==='available';
  liveText('updatesBtn',()=>trUI(available?'Update verfügbar':'Updates'));
+ $('updatesBtn').title=$('updatesBtn').textContent;
  $('updatesBtn').classList.toggle('on',available);
  const showNotice=available&&next.tag!==dismissedUpdateTag&&$('updateDialog').hidden;
  $('updateNotice').hidden=!showNotice;
