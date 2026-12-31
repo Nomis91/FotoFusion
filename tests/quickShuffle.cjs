@@ -108,6 +108,7 @@ async function run(){
     samples.push({normal,fast,preparation,before,after});
    }
    assert.ok(samples.some(s=>s.after.crop<s.before.crop-.001),'No crop improvement');
+   if(ai)assert.ok(median(samples.map(s=>s.after.uncovered))<=.10,'AI filler exceeds 10%');
    const med=fn=>median(samples.map(fn));
    const summary={count,normal:med(s=>s.normal.elapsed),fast:med(s=>s.fast.elapsed),
     frameBefore:med(s=>s.normal.frame),frameAfter:med(s=>s.fast.frame),prepare:med(s=>s.preparation),

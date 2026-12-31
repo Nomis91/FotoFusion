@@ -1,5 +1,16 @@
 # Änderungen / Changelog
 
+## 2.21.0
+### Deutsch
+- Vergleiche zwei Varianten im Vollbild nebeneinander oder per Überblendregler. Die Lupen zeigen denselben Ausschnitt. Ein Klick markiert das Foto in beiden Varianten.
+- Jeder Entwurf zeigt Beschnitt, Füllfläche und angeschnittene Motive. Über die Zahl bei „Problemfotos prüfen“ gelangst du zur vergrößerten Prüfung mit Pfeiltasten und Motiv-Editor.
+- Die automatische KI-Anordnung passt Kacheln an Gruppenfotos an. Neu mischen verarbeitet Bildränder schneller. Bei ausgeblendetem Fenster pausiert die Vorbereitung und der Bildspeicher wird geleert.
+
+### English
+- Compare two full-screen layouts side by side or with the crossfade slider. Linked magnifiers show the same area. Click a photo to highlight it in both layouts.
+- Each layout shows crop, fill and clipped subjects. Open the count on Review problem photos to inspect details with the arrow keys and edit subjects.
+- Automatic AI layouts adjust tiles to fit group photos. Shuffle processes photo edges faster. Hiding the window pauses preparation and releases cached images.
+
 ## 2.20.0
 ### Deutsch
 - Unter „Collage-Stil“ kannst du „Schnell mischen (Prototyp)“ einschalten. Sobald „Nächste Variante bereit“ erscheint, zeigt „Neu mischen“ die vorbereitete Vorschau direkt an.

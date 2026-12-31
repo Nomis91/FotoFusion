@@ -1,6 +1,6 @@
 {
   "name": "mosaumio",
-  "version": "2.20.0",
+  "version": "2.21.0",
   "private": true,
   "description": "Portable Fotocollagen mit Motivschutz / Portable photo collages with subject protection",
   "scripts": {
@@ -9,11 +9,12 @@
     "test:offline": "node tests/offline.cjs Mosaumio-offline.html",
     "test:catalog": "node tests/support/stock-catalog.cjs",
     "test": "node tests/fixtures.cjs && node tests/protection.cjs && node tests/pack.cjs",
-    "test:features": "node tests/features.cjs",
+    "test:features": "node tests/features.cjs && node tests/comparison.cjs",
+    "test:timing": "node tests/shuffleTiming.cjs",
     "test:shuffle": "node tests/quickShuffle.cjs",
     "test:extended": "node tests/extended-stock.cjs",
     "test:stock:ai": "node tests/extended-stock.cjs --ai",
-    "test:stock": "node tests/features.cjs && node tests/stock-scenarios.cjs && node tests/extended-stock.cjs"
+    "test:stock": "npm run test:features && node tests/stock-scenarios.cjs && node tests/extended-stock.cjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",

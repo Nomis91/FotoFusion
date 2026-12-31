@@ -20,6 +20,37 @@ const files=Array.from({length:6},(_,i)=>fixture(i));
 const ready=p=>p.waitForFunction(()=>app.layout?.length===6&&cleanPreview?.job===app.job);
 const layout=p=>p.evaluate(()=>app.layout.map(t=>[t.p.id,t.x,t.y,t.w,t.h]));
 const cases={
+ async reviewZoom(p){
+  await p.evaluate(()=>{for(const photo of app.photos)photo.sharpness=1;queuePreview(0)});
+  await ready(p);
+  assert.equal(await p.innerText('#problemCount'),'6');
+  await p.click('#reviewSubjects');
+  await p.locator('.review-card').first().click();
+  await p.waitForSelector('#zoomLens');
+  const first=await p.evaluate(()=>currentListPhoto.id);
+  await p.keyboard.press('ArrowRight');
+  assert.notEqual(await p.evaluate(()=>currentListPhoto.id),first);
+  await p.keyboard.press('ArrowLeft');
+  assert.equal(await p.evaluate(()=>currentListPhoto.id),first);
+  await p.click('#reviewEdit');
+  await p.click('#wholePhoto');
+  await p.click('#doneFocus');
+  await ready(p);await p.waitForSelector('#zoomLens');
+  assert.notEqual(await p.evaluate(()=>currentListPhoto.id),first);
+  await p.keyboard.press('Escape');
+ },
+ async pauseShuffle(p){
+  await p.check('#quickShuffle');
+  await p.waitForFunction(()=>quickShuffle.ready);
+  await p.evaluate(()=>{
+   Object.defineProperty(document,'hidden',{value:true,configurable:true});
+   document.dispatchEvent(new Event('visibilitychange'));
+   if(quickShuffle.ready||quickShuffle.pending||quickShuffle.pixels)throw Error('Hidden cache retained');
+   delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await p.waitForFunction(()=>quickShuffle.ready);
+  assert.ok(await p.evaluate(()=>quickShuffle.pixels>0));
+ },
  async quickShuffle(p){
   await p.selectOption('#language','en');
   await p.getByRole('checkbox',{name:'Quick shuffle (prototype)'}).check();
