@@ -20,6 +20,42 @@ const files=Array.from({length:6},(_,i)=>fixture(i));
 const ready=p=>p.waitForFunction(()=>app.layout?.length===6&&cleanPreview?.job===app.job);
 const layout=p=>p.evaluate(()=>app.layout.map(t=>[t.p.id,t.x,t.y,t.w,t.h]));
 const cases={
+ async quickShuffle(p){
+  await p.selectOption('#language','en');
+  await p.getByRole('checkbox',{name:'Quick shuffle (prototype)'}).check();
+  await p.waitForFunction(()=>quickShuffle.ready);
+  assert.equal(await p.innerText('#quickState'),'Next layout ready');
+  const before=await layout(p);
+  await p.click('#shuffle');await ready(p);
+  const after=await layout(p);
+  await p.click('#undoEdit');await ready(p);assert.deepEqual(await layout(p),before);
+  await p.click('#redoEdit');await ready(p);assert.deepEqual(await layout(p),after);
+  // Hold a speculative draw in flight and promote it on click.
+  await p.evaluate(()=>{
+   const original=compose;
+   window.draws=0;
+   compose=async(...args)=>{
+    window.draws++;
+    await new Promise(resolve=>window.resumeDraw=resolve);
+    compose=original;
+    return original(...args);
+   };
+   scheduleQuickShuffle();
+  });
+  await p.waitForFunction(()=>window.resumeDraw);
+  await p.click('#shuffle');
+  assert.equal(await p.evaluate(()=>quickShuffle.pending?.foreground),true);
+  await p.evaluate(()=>window.resumeDraw());await ready(p);
+  assert.equal(await p.evaluate(()=>window.draws),1);
+  await p.click('#pinPreview');
+  const tile=(await layout(p))[0],box=await p.locator('#canvas').boundingBox();
+  await p.mouse.click(box.x+(tile[1]+tile[3]/2)*box.width,box.y+(tile[2]+tile[4]/2)*box.height);
+  await p.waitForFunction(()=>quickShuffle.ready);
+  await p.click('#shuffle');await ready(p);
+  assert.deepEqual((await layout(p)).find(t=>t[0]===tile[0]),tile);
+  await p.uncheck('#quickShuffle');
+  assert.equal(await p.evaluate(()=>quickShuffle.pixels),0);
+ },
  async workspace(p){
   for(const [width,height] of [[1280,720],[375,812],[812,375],[1024,768],[1440,900]]){
    await p.setViewportSize({width,height});
@@ -91,13 +127,15 @@ const cases={
   await p.click('#togglePhotos');
   await p.click('#zoom');
   await p.locator('#zoomImg').evaluate(img=>img.decode());
-  await clickTile('#zoomImg',before[0]);
+  // Target a different photo so the current search really excludes it.
+  const other=before.find(t=>t[0]!==id);
+  await clickTile('#zoomImg',other);
   await p.locator('#photoSidebar').waitFor();
   await selected.waitFor();
   assert.equal(await p.inputValue('#photoSearch'),'');
   assert.equal(await p.inputValue('#photoFilter'),'all');
   assert.ok(await p.isHidden('#zoomDialog'));
-  const expected=await p.evaluate(id=>app.photos.find(p=>p.id===id).name,before[0][0]);
+  const expected=await p.evaluate(id=>app.photos.find(p=>p.id===id).name,other[0]);
   assert.equal(await selected.locator('img').getAttribute('alt'),expected);
   await p.fill('#photoSearch','frame');
   assert.equal(await selected.locator('img').getAttribute('alt'),expected);
@@ -105,7 +143,7 @@ const cases={
   await clickTile('#canvas',before[3]);
   assert.equal(await p.inputValue('#photoFilter'),'used');
   assert.equal(await p.inputValue('#photoSearch'),'frame');
-  await clickTile('#canvas',before[0]);
+  await clickTile('#canvas',other);
   await p.click('#zoom');await p.click('#zoomToggle');
   await clickTile('#zoomImg',before[5]);
   assert.ok(await p.evaluate(()=>loupe.pinned));

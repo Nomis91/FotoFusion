@@ -20,6 +20,8 @@
 
 ## Deutsch
 
+**Schnell mischen (Prototyp)** findest du unter **Collage-Stil**. Nach 250 ms Ruhe bereitet Mosaumio eine weitere Vorschau vor und prüft, welche Fotos bei einem Platztausch besser in ihre Kacheln passen. Sobald **Nächste Variante bereit** erscheint, zeigt **Neu mischen** sie direkt an. Ein früherer Klick übernimmt eine laufende Berechnung oder startet das normale Mischen. Die Option gilt für die aktuelle Sitzung. Sie benötigt zusätzliche Rechenzeit und hält bis zu 64 MiB dekodierte Fotopixel plus eine fertige Vorschau im Speicher. Beim Export werden die Originale verwendet.
+
 Mosaumio läuft als einzelne HTML-Datei im Browser. Du kannst Motive per KI oder Bildkontrast erkennen lassen, wichtige Bereiche von Hand schützen und die Collage als JPG, PNG oder WebP mit bis zu 8.000 Pixeln pro Seite exportieren.
 
 1. [Mosaumio.html](Mosaumio.html) herunterladen und lokal in Chrome oder Edge öffnen.
@@ -51,6 +53,8 @@ Die Fotos werden lokal verarbeitet. Die HTML-Datei aus dem Release enthält Tens
 Beim Start prüft Mosaumio auf GitHub nach Updates und zeigt eine verfügbare Version in der Kopfleiste an. Der Download startet erst auf Klick und speichert eine separate HTML-Datei. Ein Offline-Paket prüft Updates nur, wenn du den Update-Dialog öffnest oder dort erneut prüfst.
 
 ## English
+
+Enable **Quick shuffle (prototype)** under **Collage style**. After a 250 ms pause, Mosaumio prepares one more preview and checks whether swapping photos improves their fit. Once **Next layout ready** appears, click **Shuffle** to display it immediately. Clicking earlier continues a render in progress or starts a regular shuffle. This session-only option uses extra processing time and caches up to 64 MiB of decoded photo pixels plus one finished preview. Export uses the originals.
 
 Mosaumio runs as a single HTML file in your browser. Detect subjects using AI or local contrast, protect important areas by hand, and export your collage as JPG, PNG, or WebP at up to 8,000 pixels per side.
 
@@ -111,6 +115,10 @@ Node.js und npm werden für den Release-Build und die Tests benötigt. Generiert
 Node.js and npm are used for building releases and running tests. Generated files go to `tests/.artifacts/` and are ignored by Git. The default suite uses simulated AI results. The offline test runs the embedded models.
 
 ### Stockfoto-Szenarien / Stock photo scenarios
+
+`npm run test:shuffle` vergleicht pro Fotogruppe fünf identische Ausgangslagen mit 10, 20, 30 und 50 Fotos. Mit `-- --large` sind es 100 Fotos, mit `-- --ai` nach `npm run build` 20 Fotos mit eingebetteter KI. Die JSON-Berichte unter `tests/.artifacts/quick-shuffle*.json` trennen die Vorberechnung vom Klick bis zur Canvas-Aktualisierung und bis zum nächsten Animationsframe. Der Beschnitt beschreibt den Anteil des Originals außerhalb der jeweiligen Kernkachel. Die Überblendung kann Teile davon zeigen.
+
+`npm run test:shuffle` compares five matched starting points per set of 10, 20, 30 and 50 photos. Append `-- --large` for 100 photos or `-- --ai` after `npm run build` for 20 photos with embedded AI. Reports in `tests/.artifacts/quick-shuffle*.json` separate preparation time from click-to-canvas and next animation frame timings. Crop measures the fraction of each original outside its core tile. Some of it can remain visible in the blend.
 
 `npm run test:features` prüft die fünf neuen Funktionen in Chrome mit lokal erzeugten Testbildern. Der Aufruf ist in `npm run test:stock` enthalten.
 

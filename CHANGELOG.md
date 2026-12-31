@@ -1,5 +1,14 @@
 # Änderungen / Changelog
 
+## 2.20.0
+### Deutsch
+- Unter „Collage-Stil“ kannst du „Schnell mischen (Prototyp)“ einschalten. Sobald „Nächste Variante bereit“ erscheint, zeigt „Neu mischen“ die vorbereitete Vorschau direkt an.
+- Mosaumio prüft, ob ein Platztausch den Beschnitt oder die Füllflächen verkleinert. Fixierungen, Hauptmotiv und Trennregeln bleiben erhalten.
+
+### English
+- Enable Quick shuffle (prototype) under Collage style. When Next layout ready appears, click Shuffle to display the prepared preview immediately.
+- Mosaumio checks whether swapping photos reduces cropping or filler. Pinned photos, the main subject and separation rules stay in place.
+
 ## 2.19.1
 ### Deutsch
 - Die kompakte Werkzeugleiste lässt mehr Platz für die Collage. Zeige auf ein Symbol oder fokussiere es mit der Tabulatortaste, um seine Funktion zu lesen.
